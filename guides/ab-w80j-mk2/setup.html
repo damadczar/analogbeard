@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Set up · AB-W80J Mk II user guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- gen:nav --><header class="topbar">
+  <div class="bar"><a class="home" href="index.html"><span class="ab">Analog Beard</span><span><b>AB-W80J Mk II</b> <span class="long">user </span>guide</span></a>
+  <details class="pagemenu"><summary aria-label="Pages in this guide"><span>3</span>Set up<i aria-hidden="true">☰</i></summary><ol><li><a href="index.html"><span>0</span>Start here</a></li><li><a href="build.html"><span>1</span>Build the kit</a></li><li><a href="power-on.html"><span>2</span>Before power-on</a></li><li><a href="setup.html" aria-current="page"><span>3</span>Set up</a></li><li><a href="board.html"><span>4</span>The board</a></li><li><a href="games.html"><span>5</span>Games</a></li><li><a href="trouble.html"><span>6</span>Troubleshooting</a></li></ol></details></div>
+  <nav class="tabs" aria-label="Guide"><a href="index.html"><span>0</span>Start here</a><a href="build.html"><span>1</span>Build the kit</a><a href="power-on.html"><span>2</span>Before power-on</a><a href="setup.html" aria-current="page"><span>3</span>Set up</a><a href="board.html"><span>4</span>The board</a><a href="games.html"><span>5</span>Games</a><a href="trouble.html"><span>6</span>Troubleshooting</a></nav>
+</header>
+<script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })();</script><!-- /gen:nav -->
+<main class="wrap">
+  <div class="pagehead">
+    <div class="eyebrow"><span class="num">3</span>Set up</div>
+    <h1>Set up</h1>
+    <p class="lede">Three ways to run a board set: on a JAMMA test rig, on a bench supply with a monitor, or in a JAMMA cabinet. Pick yours, then see <a href="#running">Running a game</a>.</p>
+  </div>
+
+  <h2 id="rig">On a JAMMA test rig</h2>
+  <div class="split">
+    <figure><!-- gen:fig-setup-rig --><svg class="bfig" viewBox="49.4 49.4 117.17 119.18" role="img" aria-label="Setting up on a rig"><rect x="49.4" y="49.4" width="117.17" height="119.18" fill="#fffdf7"/><rect x="51.39" y="158.61" width="113.21" height="9.29" rx="0.8" fill="#7fb2e5"/><rect x="86.55" y="92.35" width="5.88" height="8.41" rx="0.8" fill="#bf9be0"/><rect x="111.15" y="138.15" width="9.29" height="4.99" rx="0.8" fill="#63c7b8"/><rect x="140.15" y="139.15" width="9.29" height="4.99" rx="0.8" fill="#f7d154"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/><g class="badge"><circle cx="51.64" cy="158.86" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="51.64" y="159.79" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">A</text></g><g class="badge"><circle cx="86.8" cy="92.6" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="86.8" y="93.54" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">B</text></g><g class="badge"><circle cx="111.4" cy="138.4" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="111.4" y="139.34" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">C</text></g><g class="badge"><circle cx="140.4" cy="139.4" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="140.4" y="140.34" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">D</text></g></svg><!-- /gen:fig-setup-rig --><!-- gen:list-setup-rig --><ol class="keys"><li>JAMMA edge</li><li>RAM jumper</li><li>SPEAKER switch</li><li>STARTS switch</li></ol><!-- /gen:list-setup-rig --></figure>
+    <div>
+      <ol class="steps">
+        <li>Plug the board's fingers <span class="k" aria-label="part A">A</span> into the rig's JAMMA harness. Leave POWER IN empty.</li>
+        <li>Set <b>RAM</b> <span class="k" aria-label="part B">B</span> to match the CPU board's chips (<a href="power-on.html#ram">how</a>).</li>
+        <li><b>SPEAKER</b> <span class="k" aria-label="part C">C</span> to <b>CAB</b> to use the rig's speaker.</li>
+        <li><b>STARTS</b> <span class="k" aria-label="part D">D</span> toward your game: <b>ROB SPLAT</b> for Robotron and Splat!, <b>DEF STG JST BUB</b> for the rest (<a href="games.html">Games</a>).</li>
+        <li>Connect the board set to the matching headers with the bench leads (<a href="power-on.html#harness">which leads</a>).</li>
+        <li>Power on. All three rail lights come on. If RAM +12V stays dark, the rig has no −5V: the guard is protecting the RAM.</li>
+        <li>Play from the rig's panel. Its TEST button is ADVANCE, its coin buttons are the coins, SERVICE is the centre coin.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="bench">On a bench supply</h2>
+  <div class="split">
+    <figure><!-- gen:fig-setup-bench --><svg class="bfig" viewBox="49.4 49.4 117.17 119.18" role="img" aria-label="Setting up on a bench"><rect x="49.4" y="49.4" width="117.17" height="119.18" fill="#fffdf7"/><rect x="59.15" y="146.65" width="23.11" height="9.39" rx="0.8" fill="#f4a173"/><rect x="86.55" y="92.35" width="5.88" height="8.41" rx="0.8" fill="#bf9be0"/><rect x="84.15" y="146.05" width="28.37" height="10.8" rx="0.8" fill="#7fb2e5"/><rect x="111.15" y="138.15" width="9.29" height="4.99" rx="0.8" fill="#63c7b8"/><rect x="124.65" y="138.15" width="6.69" height="5.29" rx="0.8" fill="#ee8fa3"/><rect x="140.15" y="139.15" width="9.29" height="4.99" rx="0.8" fill="#f7d154"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/><g class="badge"><circle cx="59.4" cy="146.9" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="59.4" y="147.84" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">A</text></g><g class="badge"><circle cx="86.8" cy="92.6" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="86.8" y="93.54" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">B</text></g><g class="badge"><circle cx="84.4" cy="146.3" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="84.4" y="147.24" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">C</text></g><g class="badge"><circle cx="111.4" cy="138.4" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="111.4" y="139.34" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">D</text></g><g class="badge"><circle cx="124.9" cy="138.4" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="124.9" y="139.34" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">E</text></g><g class="badge"><circle cx="140.4" cy="139.4" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="140.4" y="140.34" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">F</text></g></svg><!-- /gen:fig-setup-bench --><!-- gen:list-setup-bench --><ol class="keys"><li>POWER IN</li><li>RAM jumper</li><li>VIDEO OUT</li><li>SPEAKER switch</li><li>SPKR 8Ω plug</li><li>STARTS switch</li></ol><!-- /gen:list-setup-bench --></figure>
+    <div>
+      <ol class="steps">
+        <li>Wire +5V, GND, +12V and −5V to the POWER IN plug <span class="k" aria-label="part A">A</span>, in the order printed on the board. All four are needed.</li>
+        <li>Set <b>RAM</b> <span class="k" aria-label="part B">B</span> to match the CPU board's chips.</li>
+        <li>A monitor on <b>VIDEO OUT</b> <span class="k" aria-label="part C">C</span>. Pins 1–6 are R, G, B, GND, +V and +H, in the CPU board's own video connector order, so a Williams monitor's own video plug goes straight on. A JAMMA-style monitor takes R, G, B, GND and pin 7, −C (negative composite sync).</li>
+        <li><b>SPEAKER</b> <span class="k" aria-label="part D">D</span> to <b>LOCAL</b>, with an 8 Ω speaker on the <b>SPKR 8Ω</b> plug <span class="k" aria-label="part E">E</span>.</li>
+        <li>Connect the board set with the bench leads and power on.</li>
+        <li>For controls, wire a control panel to 3J2 and 3J3, or use a JAMMA panel on the edge with <b>STARTS</b> <span class="k" aria-label="part F">F</span> set for your game.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="cabinet">In a JAMMA cabinet</h2>
+  <div class="split">
+    <figure><!-- gen:fig-setup-cabinet --><svg class="bfig" viewBox="49.4 49.4 117.17 119.18" role="img" aria-label="Setting up on a cabinet"><rect x="49.4" y="49.4" width="117.17" height="119.18" fill="#fffdf7"/><rect x="86.55" y="92.35" width="5.88" height="8.41" rx="0.8" fill="#bf9be0"/><rect x="111.15" y="138.15" width="9.29" height="4.99" rx="0.8" fill="#63c7b8"/><rect x="71.15" y="129.15" width="11.82" height="6.39" rx="0.8" fill="#d8c08a"/><rect x="84.15" y="138.65" width="8.41" height="3.33" rx="0.8" fill="#bf9be0"/><rect x="140.15" y="139.15" width="9.29" height="4.99" rx="0.8" fill="#f7d154"/><rect x="131.15" y="106.65" width="22.92" height="10.07" rx="0.8" fill="#8fd18a"/><rect x="51.39" y="158.61" width="113.21" height="9.29" rx="0.8" fill="#7fb2e5"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/><g class="badge"><circle cx="86.8" cy="92.6" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="86.8" y="93.54" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">A</text></g><g class="badge"><circle cx="111.4" cy="138.4" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="111.4" y="139.34" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">B</text></g><g class="badge"><circle cx="71.4" cy="129.4" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="71.4" y="130.34" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">C</text></g><g class="badge"><circle cx="84.4" cy="138.9" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="84.4" y="139.84" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">D</text></g><g class="badge"><circle cx="140.4" cy="139.4" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="140.4" y="140.34" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">E</text></g><g class="badge"><circle cx="131.4" cy="106.9" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="131.4" y="107.84" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">F</text></g><g class="badge"><circle cx="51.64" cy="158.86" r="2.6" fill="#1c1714" stroke="#fffdf7" stroke-width=".5"/><text x="51.64" y="159.79" text-anchor="middle" font-size="2.73" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#fff">G</text></g></svg><!-- /gen:fig-setup-cabinet --><!-- gen:list-setup-cabinet --><ol class="keys"><li>RAM jumper</li><li>SPEAKER switch</li><li>−12V option</li><li>SND −V jumper</li><li>STARTS switch</li><li>emulator DIP switch</li><li>JAMMA edge</li></ol><!-- /gen:list-setup-cabinet --></figure>
+    <div>
+      <ol class="steps">
+        <li>Check the cabinet's supply has −5V. Most JAMMA supplies don't: the guard will hold the RAM's +12V off and the game won't run.</li>
+        <li>Set <b>RAM</b> <span class="k" aria-label="part A">A</span> to match the CPU board's chips.</li>
+        <li><b>SPEAKER</b> <span class="k" aria-label="part B">B</span> to <b>CAB</b>. For full volume, fit the −12V option <span class="k" aria-label="part C">C</span> and move <b>SND −V</b> <span class="k" aria-label="part D">D</span> to −12V: a JAMMA cabinet has no separate amplifier, the game board drives the speaker.</li>
+        <li><b>STARTS</b> <span class="k" aria-label="part E">E</span> for the game.</li>
+        <li>Emulator DIP switches <span class="k" aria-label="part F">F</span> <b>ALL OFF</b>, unless you're running Sinistar or Blaster from the 8-way stick.</li>
+        <li>Coins, service, test and tilt arrive on the edge <span class="k" aria-label="part G">G</span>, already wired to the coin-door lines.</li>
+      </ol>
+      <p>Robotron, Bubbles and one-player Splat! play just as on a commercial adapter. The other games use the control map on the <a href="games.html">Games</a> page.</p>
+    </div>
+  </div>
+
+  <h2 id="running">Running a game</h2>
+  <div class="cards">
+    <div class="card"><h3>Test mode</h3><p><b>AUTO/MANUAL</b> to UP, then press <b>ADVANCE</b>. On a rig, its TEST button does the same.</p></div>
+    <div class="card"><h3>Saving settings</h3><p><b>MEM PROTECT</b> to OFF (the coin door open), make the changes, then back to ON.</p></div>
+    <div class="card"><h3>Coins</h3><p>Press <b>COIN</b> on the bench, or the rig's coin buttons.</p></div>
+    <div class="card"><h3>High scores</h3><p><b>HS RESET</b> clears them.</p></div>
+    <div class="card"><h3>Volume</h3><p>Turn <b>VOLUME</b>, with the sound board's 10J4 lead on the VOLUME header.</p></div>
+    <div class="card"><h3>Something wrong?</h3><p>See <a href="trouble.html">Troubleshooting</a>.</p></div>
+  </div>
+
+  <!-- gen:pager --><nav class="pager" aria-label="Pages"><a class="prev" href="power-on.html"><small>Back</small>2 · Before power-on</a><a class="next" href="board.html"><small>Next</small>4 · The board</a></nav><!-- /gen:pager -->
+</main>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Games · AB-W80J Mk II user guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="guide.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<!-- gen:nav --><header class="topbar">
+  <div class="bar"><a class="home" href="index.html"><span class="ab">Analog Beard</span><span><b>AB-W80J Mk II</b> <span class="long">user </span>guide</span></a>
+  <details class="pagemenu"><summary aria-label="Pages in this guide"><span>5</span>Games<i aria-hidden="true">☰</i></summary><ol><li><a href="index.html"><span>0</span>Start here</a></li><li><a href="build.html"><span>1</span>Build the kit</a></li><li><a href="power-on.html"><span>2</span>Before power-on</a></li><li><a href="setup.html"><span>3</span>Set up</a></li><li><a href="board.html"><span>4</span>The board</a></li><li><a href="games.html" aria-current="page"><span>5</span>Games</a></li><li><a href="trouble.html"><span>6</span>Troubleshooting</a></li></ol></details></div>
+  <nav class="tabs" aria-label="Guide"><a href="index.html"><span>0</span>Start here</a><a href="build.html"><span>1</span>Build the kit</a><a href="power-on.html"><span>2</span>Before power-on</a><a href="setup.html"><span>3</span>Set up</a><a href="board.html"><span>4</span>The board</a><a href="games.html" aria-current="page"><span>5</span>Games</a><a href="trouble.html"><span>6</span>Troubleshooting</a></nav>
+</header>
+<script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })();</script><!-- /gen:nav -->
+<main class="wrap">
+  <div class="pagehead">
+    <div class="eyebrow"><span class="num">5</span>Games</div>
+    <h1>Games</h1>
+    <p class="lede">The Mk II has one fixed control map for every game: the standard Robotron-family layout. It plays Robotron, Bubbles and one-player Splat! exactly, and reaches every input of every other game for testing. Choose your game for its STARTS setting and what each JAMMA control does.</p>
+  </div>
+
+  <!-- jamma-controls:begin (tools/gen_jamma_controls.py) -->
+  <div class="gamesplit">
+  <nav class="gamenav" aria-label="Game">
+    <label class="gamesel" for="game-select">Game <select id="game-select"><option value="defender">Defender</option><option value="stargate">Stargate</option><option value="robotron">Robotron: 2084</option><option value="joust">Joust</option><option value="splat">Splat!</option><option value="bubbles">Bubbles</option><option value="sinistar">Sinistar</option><option value="blaster">Blaster</option></select></label>
+    <ul class="gamelist"><li><a href="#defender">Defender</a></li><li><a href="#stargate">Stargate</a></li><li><a href="#robotron">Robotron: 2084</a></li><li><a href="#joust">Joust</a></li><li><a href="#splat">Splat!</a></li><li><a href="#bubbles">Bubbles</a></li><li><a href="#sinistar">Sinistar</a></li><li><a href="#blaster">Blaster</a></li></ul>
+  </nav>
+  <div class="gamepanels">
+  <section class="gamepanel" id="defender" data-game="Defender">
+  <h3>Defender</h3>
+  <span class="starts">STARTS: DEF STG JST BUB</span>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>P1 up</td><td>Fire</td><td class="ref">3J3-1</td><td class="ref">18</td></tr>
+      <tr><td>P1 down</td><td>Thrust</td><td class="ref">3J3-2</td><td class="ref">19</td></tr>
+      <tr><td>P1 left</td><td>Smart bomb</td><td class="ref">3J3-3</td><td class="ref">20</td></tr>
+      <tr><td>P1 right</td><td>Hyperspace</td><td class="ref">3J3-4</td><td class="ref">21</td></tr>
+      <tr><td>P1 button 1</td><td>Reverse</td><td class="ref">3J3-7</td><td class="ref">22</td></tr>
+      <tr><td>P1 button 2</td><td>Down</td><td class="ref">3J3-8</td><td class="ref">23</td></tr>
+      <tr><td>P1 button 3</td><td>Up</td><td class="ref">3J2-1</td><td class="ref">24</td></tr>
+      <tr class="unused"><td>P1 button 4</td><td>not used</td><td class="ref">—</td><td class="ref">25</td></tr>
+      <tr class="unused"><td>P2 up</td><td>not used</td><td class="ref">—</td><td class="ref">V</td></tr>
+      <tr class="unused"><td>P2 down</td><td>not used</td><td class="ref">—</td><td class="ref">W</td></tr>
+      <tr class="unused"><td>P2 left</td><td>not used</td><td class="ref">—</td><td class="ref">X</td></tr>
+      <tr class="unused"><td>P2 right</td><td>not used</td><td class="ref">—</td><td class="ref">Y</td></tr>
+      <tr class="unused"><td>P2 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">Z</td></tr>
+      <tr class="unused"><td>P2 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">AA</td></tr>
+      <tr class="unused"><td>P2 button 3</td><td>not used</td><td class="ref">—</td><td class="ref">BB</td></tr>
+      <tr><td>1P start</td><td>1-player start</td><td class="ref">3J3-6</td><td class="ref">17</td></tr>
+      <tr><td>2P start</td><td>2-player start</td><td class="ref">3J3-5</td><td class="ref">U</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </section>
+
+  <section class="gamepanel" id="stargate" data-game="Stargate">
+  <h3>Stargate</h3>
+  <span class="starts">STARTS: DEF STG JST BUB</span>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>P1 up</td><td>Fire</td><td class="ref">3J3-1</td><td class="ref">18</td></tr>
+      <tr><td>P1 down</td><td>Thrust</td><td class="ref">3J3-2</td><td class="ref">19</td></tr>
+      <tr><td>P1 left</td><td>Smart bomb</td><td class="ref">3J3-3</td><td class="ref">20</td></tr>
+      <tr><td>P1 right</td><td>Hyperspace</td><td class="ref">3J3-4</td><td class="ref">21</td></tr>
+      <tr><td>P1 button 1</td><td>Reverse</td><td class="ref">3J3-7</td><td class="ref">22</td></tr>
+      <tr><td>P1 button 2</td><td>Down</td><td class="ref">3J3-8</td><td class="ref">23</td></tr>
+      <tr><td>P1 button 3</td><td>Up</td><td class="ref">3J2-1</td><td class="ref">24</td></tr>
+      <tr><td>P1 button 4</td><td>Inviso</td><td class="ref">3J3-9</td><td class="ref">25</td></tr>
+      <tr class="unused"><td>P2 up</td><td>not used</td><td class="ref">—</td><td class="ref">V</td></tr>
+      <tr class="unused"><td>P2 down</td><td>not used</td><td class="ref">—</td><td class="ref">W</td></tr>
+      <tr class="unused"><td>P2 left</td><td>not used</td><td class="ref">—</td><td class="ref">X</td></tr>
+      <tr class="unused"><td>P2 right</td><td>not used</td><td class="ref">—</td><td class="ref">Y</td></tr>
+      <tr class="unused"><td>P2 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">Z</td></tr>
+      <tr class="unused"><td>P2 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">AA</td></tr>
+      <tr><td>P2 button 3</td><td>Inviso</td><td class="ref">3J3-9</td><td class="ref">BB</td></tr>
+      <tr><td>1P start</td><td>1-player start</td><td class="ref">3J3-6</td><td class="ref">17</td></tr>
+      <tr><td>2P start</td><td>2-player start</td><td class="ref">3J3-5</td><td class="ref">U</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </section>
+
+  <section class="gamepanel" id="robotron" data-game="Robotron: 2084">
+  <h3>Robotron: 2084</h3>
+  <span class="starts">STARTS: ROB SPLAT</span>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>P1 up</td><td>Move up</td><td class="ref">3J3-1</td><td class="ref">18</td></tr>
+      <tr><td>P1 down</td><td>Move down</td><td class="ref">3J3-2</td><td class="ref">19</td></tr>
+      <tr><td>P1 left</td><td>Move left</td><td class="ref">3J3-3</td><td class="ref">20</td></tr>
+      <tr><td>P1 right</td><td>Move right</td><td class="ref">3J3-4</td><td class="ref">21</td></tr>
+      <tr><td>P1 button 1</td><td>Fire up</td><td class="ref">3J3-7</td><td class="ref">22</td></tr>
+      <tr><td>P1 button 2</td><td>Fire down</td><td class="ref">3J3-8</td><td class="ref">23</td></tr>
+      <tr><td>P1 button 3</td><td>Fire left</td><td class="ref">3J2-1</td><td class="ref">24</td></tr>
+      <tr><td>P1 button 4</td><td>Fire right</td><td class="ref">3J3-9</td><td class="ref">25</td></tr>
+      <tr class="unused"><td>P2 up</td><td>not used</td><td class="ref">—</td><td class="ref">V</td></tr>
+      <tr class="unused"><td>P2 down</td><td>not used</td><td class="ref">—</td><td class="ref">W</td></tr>
+      <tr class="unused"><td>P2 left</td><td>not used</td><td class="ref">—</td><td class="ref">X</td></tr>
+      <tr class="unused"><td>P2 right</td><td>not used</td><td class="ref">—</td><td class="ref">Y</td></tr>
+      <tr class="unused"><td>P2 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">Z</td></tr>
+      <tr class="unused"><td>P2 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">AA</td></tr>
+      <tr><td>P2 button 3</td><td>Fire right</td><td class="ref">3J3-9</td><td class="ref">BB</td></tr>
+      <tr><td>1P start</td><td>1-player start</td><td class="ref">3J3-5</td><td class="ref">17</td></tr>
+      <tr><td>2P start</td><td>2-player start</td><td class="ref">3J3-6</td><td class="ref">U</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </section>
+
+  <section class="gamepanel" id="joust" data-game="Joust">
+  <h3>Joust</h3>
+  <span class="starts">STARTS: DEF STG JST BUB</span>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>P1 up</td><td>Move left, player 1</td><td class="ref">3J3-1</td><td class="ref">18</td></tr>
+      <tr><td>P1 down</td><td>Move right, player 1</td><td class="ref">3J3-2</td><td class="ref">19</td></tr>
+      <tr><td>P1 left</td><td>Flap, player 1</td><td class="ref">3J3-3</td><td class="ref">20</td></tr>
+      <tr class="unused"><td>P1 right</td><td>not used</td><td class="ref">—</td><td class="ref">21</td></tr>
+      <tr class="unused"><td>P1 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">22</td></tr>
+      <tr class="unused"><td>P1 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">23</td></tr>
+      <tr class="unused"><td>P1 button 3</td><td>not used</td><td class="ref">—</td><td class="ref">24</td></tr>
+      <tr class="unused"><td>P1 button 4</td><td>not used</td><td class="ref">—</td><td class="ref">25</td></tr>
+      <tr><td>P2 up</td><td>Move left, player 2</td><td class="ref">3J2-2</td><td class="ref">V</td></tr>
+      <tr><td>P2 down</td><td>Move right, player 2</td><td class="ref">3J2-3</td><td class="ref">W</td></tr>
+      <tr><td>P2 left</td><td>Flap, player 2</td><td class="ref">3J2-4</td><td class="ref">X</td></tr>
+      <tr class="unused"><td>P2 right</td><td>not used</td><td class="ref">—</td><td class="ref">Y</td></tr>
+      <tr class="unused"><td>P2 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">Z</td></tr>
+      <tr class="unused"><td>P2 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">AA</td></tr>
+      <tr class="unused"><td>P2 button 3</td><td>not used</td><td class="ref">—</td><td class="ref">BB</td></tr>
+      <tr><td>1P start</td><td>1-player start</td><td class="ref">3J3-6</td><td class="ref">17</td></tr>
+      <tr><td>2P start</td><td>2-player start</td><td class="ref">3J3-5</td><td class="ref">U</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </section>
+
+  <section class="gamepanel" id="splat" data-game="Splat!">
+  <h3>Splat!</h3>
+  <span class="starts">STARTS: ROB SPLAT</span>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>P1 up</td><td>Walk up, player 1</td><td class="ref">3J3-1</td><td class="ref">18</td></tr>
+      <tr><td>P1 down</td><td>Walk down, player 1</td><td class="ref">3J3-2</td><td class="ref">19</td></tr>
+      <tr><td>P1 left</td><td>Walk left, player 1</td><td class="ref">3J3-3</td><td class="ref">20</td></tr>
+      <tr><td>P1 right</td><td>Walk right, player 1</td><td class="ref">3J3-4</td><td class="ref">21</td></tr>
+      <tr><td>P1 button 1</td><td>Throw up, player 1</td><td class="ref">3J3-7</td><td class="ref">22</td></tr>
+      <tr><td>P1 button 2</td><td>Throw down, player 1</td><td class="ref">3J3-8</td><td class="ref">23</td></tr>
+      <tr><td>P1 button 3</td><td>Throw left, player 1</td><td class="ref">3J2-1</td><td class="ref">24</td></tr>
+      <tr><td>P1 button 4</td><td>Throw right, player 1</td><td class="ref">3J3-9</td><td class="ref">25</td></tr>
+      <tr><td>P2 up</td><td>Walk up, player 2</td><td class="ref">3J2-2</td><td class="ref">V</td></tr>
+      <tr><td>P2 down</td><td>Walk down, player 2</td><td class="ref">3J2-3</td><td class="ref">W</td></tr>
+      <tr><td>P2 left</td><td>Walk left, player 2</td><td class="ref">3J2-4</td><td class="ref">X</td></tr>
+      <tr><td>P2 right</td><td>Walk right, player 2</td><td class="ref">3J2-5</td><td class="ref">Y</td></tr>
+      <tr class="unused"><td>P2 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">Z</td></tr>
+      <tr class="unused"><td>P2 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">AA</td></tr>
+      <tr><td>P2 button 3</td><td>Throw right, player 1</td><td class="ref">3J3-9</td><td class="ref">BB</td></tr>
+      <tr><td>1P start</td><td>1-player start</td><td class="ref">3J3-5</td><td class="ref">17</td></tr>
+      <tr><td>2P start</td><td>2-player start</td><td class="ref">3J3-6</td><td class="ref">U</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </section>
+
+  <section class="gamepanel" id="bubbles" data-game="Bubbles">
+  <h3>Bubbles</h3>
+  <span class="starts">STARTS: DEF STG JST BUB</span>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>P1 up</td><td>Move up</td><td class="ref">3J3-1</td><td class="ref">18</td></tr>
+      <tr><td>P1 down</td><td>Move down</td><td class="ref">3J3-2</td><td class="ref">19</td></tr>
+      <tr><td>P1 left</td><td>Move left</td><td class="ref">3J3-3</td><td class="ref">20</td></tr>
+      <tr><td>P1 right</td><td>Move right</td><td class="ref">3J3-4</td><td class="ref">21</td></tr>
+      <tr class="unused"><td>P1 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">22</td></tr>
+      <tr class="unused"><td>P1 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">23</td></tr>
+      <tr class="unused"><td>P1 button 3</td><td>not used</td><td class="ref">—</td><td class="ref">24</td></tr>
+      <tr class="unused"><td>P1 button 4</td><td>not used</td><td class="ref">—</td><td class="ref">25</td></tr>
+      <tr class="unused"><td>P2 up</td><td>not used</td><td class="ref">—</td><td class="ref">V</td></tr>
+      <tr class="unused"><td>P2 down</td><td>not used</td><td class="ref">—</td><td class="ref">W</td></tr>
+      <tr class="unused"><td>P2 left</td><td>not used</td><td class="ref">—</td><td class="ref">X</td></tr>
+      <tr class="unused"><td>P2 right</td><td>not used</td><td class="ref">—</td><td class="ref">Y</td></tr>
+      <tr class="unused"><td>P2 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">Z</td></tr>
+      <tr class="unused"><td>P2 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">AA</td></tr>
+      <tr class="unused"><td>P2 button 3</td><td>not used</td><td class="ref">—</td><td class="ref">BB</td></tr>
+      <tr><td>1P start</td><td>1-player start</td><td class="ref">3J3-6</td><td class="ref">17</td></tr>
+      <tr><td>2P start</td><td>2-player start</td><td class="ref">3J3-5</td><td class="ref">U</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </section>
+
+  <section class="gamepanel" id="sinistar" data-game="Sinistar">
+  <h3>Sinistar</h3>
+  <span class="starts">STARTS: either side</span>
+  <p class="note">This game&#x27;s starts have their own pins (3J2-13 and 14), so STARTS can be on either side.</p>
+  <p class="note">Play from the JAMMA 8-way stick with the emulator DIP switches ALL ON, or plug a real 49-way stick into the 49-WAY STICK plug with them ALL OFF.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>P1 up</td><td>the 49-way stick lines, through the emulator (DIP switches ALL ON)</td><td class="ref">3J2 1-6, 8, 9</td><td class="ref">18</td></tr>
+      <tr><td>P1 down</td><td>the 49-way stick lines, through the emulator (DIP switches ALL ON)</td><td class="ref">3J2 1-6, 8, 9</td><td class="ref">19</td></tr>
+      <tr><td>P1 left</td><td>the 49-way stick lines, through the emulator (DIP switches ALL ON)</td><td class="ref">3J2 1-6, 8, 9</td><td class="ref">20</td></tr>
+      <tr><td>P1 right</td><td>the 49-way stick lines, through the emulator (DIP switches ALL ON)</td><td class="ref">3J2 1-6, 8, 9</td><td class="ref">21</td></tr>
+      <tr class="unused"><td>P1 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">22</td></tr>
+      <tr class="unused"><td>P1 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">23</td></tr>
+      <tr><td>P1 button 3</td><td>Up-down switch A: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-1</td><td class="ref">24</td></tr>
+      <tr class="unused"><td>P1 button 4</td><td>not used</td><td class="ref">—</td><td class="ref">25</td></tr>
+      <tr><td>P2 up</td><td>Up-down switch B: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-2</td><td class="ref">V</td></tr>
+      <tr><td>P2 down</td><td>Up-down switch C: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-3</td><td class="ref">W</td></tr>
+      <tr><td>P2 left</td><td>Up-down direction: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-4</td><td class="ref">X</td></tr>
+      <tr><td>P2 right</td><td>Right-left switch A: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-5</td><td class="ref">Y</td></tr>
+      <tr><td>P2 button 1</td><td>Fire</td><td class="ref">3J2-10</td><td class="ref">Z</td></tr>
+      <tr><td>P2 button 2</td><td>Sinibomb</td><td class="ref">3J2-11</td><td class="ref">AA</td></tr>
+      <tr class="unused"><td>P2 button 3</td><td>not used</td><td class="ref">—</td><td class="ref">BB</td></tr>
+      <tr><td>1P start</td><td>1-player start</td><td class="ref">3J2-13</td><td class="ref">17</td></tr>
+      <tr><td>2P start</td><td>2-player start, not on the cockpit</td><td class="ref">3J2-14</td><td class="ref">U</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </section>
+
+  <section class="gamepanel" id="blaster" data-game="Blaster">
+  <h3>Blaster</h3>
+  <span class="starts">STARTS: either side</span>
+  <p class="note">This game&#x27;s starts have their own pins (3J2-13 and 14), so STARTS can be on either side.</p>
+  <p class="note">Play from the JAMMA 8-way stick with the emulator DIP switches ALL ON, or plug a real 49-way stick into the 49-WAY STICK plug with them ALL OFF.</p>
+  <p class="note">Blaster&#x27;s drawings disagree on which of 3J2 pins 10 and 11 is BLAST and which is THRUST (panel). If the game&#x27;s switch test shows them the other way round, P2 button 2 is BLAST.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>P1 up</td><td>the 49-way stick lines, through the emulator (DIP switches ALL ON)</td><td class="ref">3J2 1-6, 8, 9</td><td class="ref">18</td></tr>
+      <tr><td>P1 down</td><td>the 49-way stick lines, through the emulator (DIP switches ALL ON)</td><td class="ref">3J2 1-6, 8, 9</td><td class="ref">19</td></tr>
+      <tr><td>P1 left</td><td>the 49-way stick lines, through the emulator (DIP switches ALL ON)</td><td class="ref">3J2 1-6, 8, 9</td><td class="ref">20</td></tr>
+      <tr><td>P1 right</td><td>the 49-way stick lines, through the emulator (DIP switches ALL ON)</td><td class="ref">3J2 1-6, 8, 9</td><td class="ref">21</td></tr>
+      <tr class="unused"><td>P1 button 1</td><td>not used</td><td class="ref">—</td><td class="ref">22</td></tr>
+      <tr class="unused"><td>P1 button 2</td><td>not used</td><td class="ref">—</td><td class="ref">23</td></tr>
+      <tr><td>P1 button 3</td><td>Up-down switch A: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-1</td><td class="ref">24</td></tr>
+      <tr class="unused"><td>P1 button 4</td><td>not used</td><td class="ref">—</td><td class="ref">25</td></tr>
+      <tr><td>P2 up</td><td>Up-down switch B: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-2</td><td class="ref">V</td></tr>
+      <tr><td>P2 down</td><td>Up-down switch C: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-3</td><td class="ref">W</td></tr>
+      <tr><td>P2 left</td><td>Up-down direction: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-4</td><td class="ref">X</td></tr>
+      <tr><td>P2 right</td><td>Right-left switch A: shares a 49-way stick line, don&#x27;t press it</td><td class="ref">3J2-5</td><td class="ref">Y</td></tr>
+      <tr><td>P2 button 1</td><td>Blast</td><td class="ref">3J2-10</td><td class="ref">Z</td></tr>
+      <tr><td>P2 button 2</td><td>Thrust, panel</td><td class="ref">3J2-11</td><td class="ref">AA</td></tr>
+      <tr><td>P2 button 3</td><td>Thrust, joystick</td><td class="ref">3J2-12</td><td class="ref">BB</td></tr>
+      <tr><td>1P start</td><td>1-player start</td><td class="ref">3J2-13</td><td class="ref">17</td></tr>
+      <tr><td>2P start</td><td>2-player start, not on the cockpit</td><td class="ref">3J2-14</td><td class="ref">U</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </section>
+
+  </div>
+  </div>
+  <h2 id="door">Every game: coins, test and tilt</h2>
+  <div class="scroll">
+  <table class="door">
+    <thead><tr><th>JAMMA control</th><th>Does</th><th>Williams pin</th><th>Edge</th></tr></thead>
+    <tbody>
+      <tr><td>Coin 1</td><td>left coin</td><td class="ref">2J3-5</td><td class="ref">16</td></tr>
+      <tr><td>Coin 2</td><td>right coin</td><td class="ref">2J3-3</td><td class="ref">T</td></tr>
+      <tr><td>Service</td><td>centre coin</td><td class="ref">2J3-6</td><td class="ref">R</td></tr>
+      <tr><td>Test</td><td>ADVANCE</td><td class="ref">2J3-2</td><td class="ref">15</td></tr>
+      <tr><td>Tilt</td><td>slam tilt</td><td class="ref">2J3-7</td><td class="ref">S</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <!-- jamma-controls:end -->
+
+  <h2 id="notes">Good to know</h2>
+  <ul>
+    <li><b>Three-button panels:</b> player-2 button 3 also works as player-1 button 4.</li>
+    <li><b>Defender and Stargate</b> have six buttons against JAMMA's four, so their layout is for testing, not a long game.</li>
+    <li><b>Not reachable from JAMMA:</b> Splat!'s player-2 throws, which need a fourth stick.</li>
+    <li>"Williams pin" is where the bench sends each control; "Edge" is the JAMMA contact (numbers on the parts side, letters on the solder side).</li>
+  </ul>
+
+  <h2 id="sticks">Sinistar and Blaster sticks</h2>
+  <p>The 49-way stick sends eight lines into the 15-pin control header (3J2 on the bench, 3J3 on Sinistar's and Blaster's own interface board). Two ways to drive them from the bench:</p>
+  <div class="cards">
+    <div class="card"><h3>A real 49-way stick</h3><p>On the 49-WAY STICK plug. Keep the emulator DIP switches ALL OFF and leave the player-2 stick alone (it shares 3J2 pins 2–5).</p></div>
+    <div class="card"><h3>The JAMMA 8-way stick</h3><p>With the emulator option fitted and its DIP switches ALL ON. Full speed in eight directions, so the game plays and every line gets exercised. Partial speeds need a real stick.</p></div>
+  </div>
+
+  <!-- gen:pager --><nav class="pager" aria-label="Pages"><a class="prev" href="board.html"><small>Back</small>4 · The board</a><a class="next" href="trouble.html"><small>Next</small>6 · Troubleshooting</a></nav><!-- /gen:pager -->
+</main>
+<script>
+(() => {
+  const panels = [...document.querySelectorAll(".gamepanel")];
+  const links = [...document.querySelectorAll(".gamelist a")];
+  const select = document.getElementById("game-select");
+  function show(id) {
+    if (!panels.some(p => p.id === id)) id = panels[0].id;
+    panels.forEach(p => p.hidden = p.id !== id);
+    links.forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + id));
+    select.value = id;
+  }
+  links.forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); history.replaceState(null, "", a.hash); show(a.hash.slice(1)); }));
+  select.addEventListener("change", () => { history.replaceState(null, "", "#" + select.value); show(select.value); });
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

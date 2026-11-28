@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Before power-on · AB-W80J Mk II user guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- gen:nav --><header class="topbar">
+  <div class="bar"><a class="home" href="index.html"><span class="ab">Analog Beard</span><span><b>AB-W80J Mk II</b> <span class="long">user </span>guide</span></a>
+  <details class="pagemenu"><summary aria-label="Pages in this guide"><span>2</span>Before power-on<i aria-hidden="true">☰</i></summary><ol><li><a href="index.html"><span>0</span>Start here</a></li><li><a href="build.html"><span>1</span>Build the kit</a></li><li><a href="power-on.html" aria-current="page"><span>2</span>Before power-on</a></li><li><a href="setup.html"><span>3</span>Set up</a></li><li><a href="board.html"><span>4</span>The board</a></li><li><a href="games.html"><span>5</span>Games</a></li><li><a href="trouble.html"><span>6</span>Troubleshooting</a></li></ol></details></div>
+  <nav class="tabs" aria-label="Guide"><a href="index.html"><span>0</span>Start here</a><a href="build.html"><span>1</span>Build the kit</a><a href="power-on.html" aria-current="page"><span>2</span>Before power-on</a><a href="setup.html"><span>3</span>Set up</a><a href="board.html"><span>4</span>The board</a><a href="games.html"><span>5</span>Games</a><a href="trouble.html"><span>6</span>Troubleshooting</a></nav>
+</header>
+<script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })();</script><!-- /gen:nav -->
+<main class="wrap">
+  <div class="pagehead">
+    <div class="eyebrow"><span class="num">2</span>Before power-on</div>
+    <h1>Before power-on</h1>
+    <p class="lede">Five things to get right before a board set goes on. The first two protect the game's RAM, which is the expensive mistake.</p>
+  </div>
+
+  <h2 id="ram">1 · Set the RAM jumper</h2>
+  <div class="split">
+    <div class="figrow" style="margin-top:0">
+      <figure><!-- gen:fig-ram-4116 --><svg class="bfig detail" viewBox="83.4 87.7 30 16.21" role="img" aria-label="RAM jumper JP3 set for 4116"><rect x="83.4" y="87.7" width="30" height="16.21" fill="#fffdf7"/><rect x="86.55" y="92.35" width="5.88" height="8.41" rx="0.8" fill="#bf9be0"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/><rect x="87.06" y="92.86" width="2.3" height="4.84" rx=".7" fill="#1c1714" fill-opacity=".82" stroke="#1c1714" stroke-width=".3"/><rect x="89.6" y="92.86" width="2.3" height="4.84" rx=".7" fill="#1c1714" fill-opacity=".82" stroke="#1c1714" stroke-width=".3"/></svg><!-- /gen:fig-ram-4116 --><figcaption><b>4116</b> (as shipped): both shunts on the top pair.</figcaption></figure>
+      <figure><!-- gen:fig-ram-4164 --><svg class="bfig detail" viewBox="83.4 87.7 30 16.21" role="img" aria-label="RAM jumper JP3 set for 4164"><rect x="83.4" y="87.7" width="30" height="16.21" fill="#fffdf7"/><rect x="86.55" y="92.35" width="5.88" height="8.41" rx="0.8" fill="#bf9be0"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/><rect x="87.06" y="95.41" width="2.3" height="4.84" rx=".7" fill="#1c1714" fill-opacity=".82" stroke="#1c1714" stroke-width=".3"/><rect x="89.6" y="95.41" width="2.3" height="4.84" rx=".7" fill="#1c1714" fill-opacity=".82" stroke="#1c1714" stroke-width=".3"/></svg><!-- /gen:fig-ram-4164 --><figcaption><b>4164 / 41256</b>: both shunts on the bottom pair.</figcaption></figure>
+    </div>
+    <div>
+      <p>The RAM jumper (JP3) sets what the CPU board's two RAM supply pins get. <b>Look at the RAM chips on the CPU board first.</b></p>
+      <ul>
+        <li><b>4116</b>, the original Williams RAM: shunts on the top pair. The RAM gets −5V and the guarded +12V.</li>
+        <li><b>4164 or 41256</b>, on a converted CPU board: shunts on the bottom pair. The RAM gets +5V on both pins, as a 4116-to-4164 adapter does.</li>
+      </ul>
+      <div class="warn"><b>The wrong setting destroys the RAM, either way.</b>4164s get +12V on their +5V pin, or 4116s get +5V on their −5V pin.</div>
+      <p>If the CPU board came with its own 4116-to-4164 power adapter, plug the adapter in between the bench and the CPU board: then either setting is safe. A CPU board modified for 4164s (traces cut) doesn't care either.</p>
+    </div>
+  </div>
+
+  <h2 id="power">2 · One power source, with −5V</h2>
+  <div class="split">
+    <figure><!-- gen:fig-power --><svg class="bfig" viewBox="49.4 138.5 117.17 30.08" role="img" aria-label="Power comes from POWER IN or the JAMMA edge, never both"><rect x="49.4" y="138.5" width="117.17" height="30.08" fill="#fffdf7"/><rect x="59.15" y="146.65" width="23.11" height="9.39" rx="0.8" fill="#f4a173"/><rect x="51.39" y="158.61" width="113.21" height="9.29" rx="0.8" fill="#7fb2e5"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/></svg><!-- /gen:fig-power --><figcaption>Power comes in at <b>POWER IN</b> (orange, a bench supply) or the <b>JAMMA edge</b> (blue, a rig or cabinet). Never both.</figcaption></figure>
+    <div>
+      <p><b>Use one or the other, never both.</b> Two supplies joined through the board fight each other. The board says so above POWER IN.</p>
+      <p><b>−5V is not optional.</b> Every one of these games shipped with 4116 RAM, which is damaged by +12V without −5V. Many JAMMA supplies have no −5V, so check yours.</p>
+      <p>The bench guards the RAM for you: it won't pass +12V to the RAM until −5V is there. If the RAM +12V light stays dark, that's the guard working, and your supply is missing −5V (or +12V). The rest of the board set, the CPU board's reset circuit and the sound board, gets +12V either way.</p>
+      <h3>Wire for POWER IN</h3>
+      <ul>
+        <li><b>+5V and GND: 16 AWG</b>, no longer than about 1 m (3 ft). A board set's +5V draw isn't published; plan for 6–8 A.</li>
+        <li><b>+12V and −5V: 18 AWG.</b> They carry far less.</li>
+      </ul>
+      <p>At 8 A, 1 m of 16 AWG out and 1 m back drops about 0.2 V, so measure +5V at the board set and set the supply to make up the drop.</p>
+    </div>
+  </div>
+
+  <h2 id="first">3 · First power-on, with no boards</h2>
+  <div class="split">
+    <figure><!-- gen:fig-rails --><svg class="bfig detail" viewBox="49.5 101.5 43.29 26.09" role="img" aria-label="The rail LEDs and test points"><rect x="49.5" y="101.5" width="43.29" height="26.09" fill="#fffdf7"/><rect x="51.65" y="105.65" width="4.63" height="4.21" rx="0.8" fill="#ee8fa3"/><rect x="51.65" y="111.65" width="4.63" height="4.21" rx="0.8" fill="#ee8fa3"/><rect x="51.65" y="117.65" width="4.63" height="4.21" rx="0.8" fill="#ee8fa3"/><rect x="67.65" y="106.55" width="2.29" height="2.29" rx="0.8" fill="#f7d154"/><rect x="67.65" y="112.55" width="2.29" height="2.29" rx="0.8" fill="#f7d154"/><rect x="67.65" y="118.55" width="2.29" height="2.29" rx="0.8" fill="#f7d154"/><rect x="84.15" y="122.15" width="2.29" height="2.29" rx="0.8" fill="#f7d154"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/></svg><!-- /gen:fig-rails --><figcaption>The rail lights (pink) and test points (yellow). GND is the test point marked GND.</figcaption></figure>
+    <div>
+      <ol class="steps">
+        <li>Nothing plugged into the headers. Connect power.</li>
+        <li>Switch on. The <b>+5V</b>, <b>RAM +12V</b> and <b>−5V</b> lights come on.</li>
+        <li>Meter on volts, black lead on <b>GND</b>, red on each test point:
+          <ul>
+            <li><b>+5V</b>: 4.85 to 5.25 V.</li>
+            <li><b>+12V</b>: about 12 V. This is the supply's +12V, before the guard.</li>
+            <li><b>−5V</b>: about −5 V. It must be below about −4 V for the guard to pass the RAM's +12V.</li>
+          </ul>
+        </li>
+        <li>Switch off before plugging anything in.</li>
+      </ol>
+      <p>Wiring drops a little voltage at a few amps, so with the boards on, +5V at the board set reads a bit lower. Set the supply slightly high if it needs it.</p>
+      <div class="good"><b>All three lit and in range?</b> The board is ready for a board set.</div>
+    </div>
+  </div>
+
+  <h2 id="sndv">4 · The SND −V jumper</h2>
+  <div class="split">
+    <figure><!-- gen:fig-jp1 --><svg class="bfig detail" viewBox="73 132.5 30 15.63" role="img" aria-label="SND −V jumper JP1 on −5V"><rect x="73" y="132.5" width="30" height="15.63" fill="#fffdf7"/><rect x="84.15" y="138.65" width="8.41" height="3.33" rx="0.8" fill="#bf9be0"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/><rect x="87.2" y="139.16" width="4.84" height="2.3" rx=".7" fill="#1c1714" fill-opacity=".82" stroke="#1c1714" stroke-width=".3"/></svg><!-- /gen:fig-jp1 --><figcaption>JP1 on <b>−5V</b>, as shipped.</figcaption></figure>
+    <div>
+      <p>JP1 picks the sound board's negative supply. Leave it on <b>−5V</b> unless you fitted the −12V option.</p>
+      <p>With the −12V option fitted, move it to <b>−12V</b> for full volume. The −12V light comes on and the −12V test point reads about −12 V.</p>
+      <div class="warn"><b>Never on −12V without PS1 fitted.</b>The sound board then gets no negative supply at all.</div>
+    </div>
+  </div>
+
+  <h2 id="harness">5 · The leads</h2>
+  <div class="split">
+    <figure><!-- gen:fig-pin1 --><svg class="bfig detail" viewBox="57.5 50 40.59 20.1" role="img" aria-label="Pin 1 of a Williams header"><rect x="57.5" y="50" width="40.59" height="20.1" fill="#fffdf7"/><rect x="59.65" y="52.15" width="36.29" height="10.8" rx="0.8" fill="#a6b4c8"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/><circle cx="61.95" cy="57.66" r="3.4" fill="none" stroke="#c8402a" stroke-width=".8"/><text x="61.95" y="67.3" text-anchor="middle" font-size="3" font-weight="700" font-family="Saira, Helvetica, Arial, sans-serif" fill="#c8402a" stroke="#fffdf7" stroke-width=".9" paint-order="stroke">pin 1: square pad</text></svg><!-- /gen:fig-pin1 --><figcaption>Pin 1 of every header is the <b>square pad</b>, at the left end.</figcaption></figure>
+    <div>
+      <p>The bench connects to the board set with straight-through leads: a KK-396 (0.156") female housing at each end, pin 1 to pin 1. Each header is labelled with the Williams connector it serves (1J1, 2J3, 10J1 and so on) and has the same pins in the same order, so one lead goes from each header to the board connector of the same name.</p>
+      <p>Your cabinet's harness won't plug in. In the cabinet, each plug's other end goes to the power supply, the monitor, the speaker or the controls; none of those are here. Use the bench leads instead.</p>
+      <h3>The leads</h3>
+      <p>KK-396 crimp terminals for 18–22 AWG, about 45 cm (18") long. Load only the pins that carry a wire.</p>
+      <ul class="leads">
+        <li><b>CPU power</b> 9-pin, <b>18 AWG</b></li>
+        <li><b>ROM power</b> 6-pin, <b>18 AWG</b>; Defender and Stargate need a 6-to-4-pin lead</li>
+        <li><b>Sound power</b> 9-pin, <b>18 AWG</b></li>
+        <li><b>CPU video</b> 7-pin, 22 AWG</li>
+        <li><b>Coin door</b> 10-pin, 22 AWG</li>
+        <li><b>Speaker</b> 4-pin, 22 AWG</li>
+        <li><b>Volume</b> 4-pin, 22 AWG</li>
+        <li><b>Controls 3J3</b> 10-pin, 22 AWG (not Blaster)</li>
+        <li><b>Controls 3J2</b> 10-pin, 22 AWG; Sinistar and Blaster need a 15-pin lead across both 3J2 headers</li>
+        <li><b>Memory protect</b> 4-pin, 22 AWG, optional</li>
+      </ul>
+      <h3>Keyed headers</h3>
+      <figure><!-- gen:fig-keys --><svg class="bfig" viewBox="49.4 49.4 67 27" role="img" aria-label="The key pins pulled from the power headers"><rect x="49.4" y="49.4" width="67" height="27" fill="#fffdf7"/><rect x="59.65" y="52.15" width="36.29" height="10.8" rx="0.8" fill="#a6b4c8"/><rect x="77.15" y="65.15" width="36.29" height="10.8" rx="0.8" fill="#a6b4c8"/><rect x="51.15" y="65.15" width="24.41" height="10.8" rx="0.8" fill="#a6b4c8"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/><g stroke="#c8402a" stroke-width=".9" stroke-linecap="round"><circle cx="73.83" cy="57.66" r="2.6" fill="#fffdf7" fill-opacity=".6"/><path d="M71.93 55.76L75.73 59.55M75.73 55.76L71.93 59.55"/></g><g stroke="#c8402a" stroke-width=".9" stroke-linecap="round"><circle cx="103.22" cy="70.66" r="2.6" fill="#fffdf7" fill-opacity=".6"/><path d="M101.31 68.75L105.12 72.56M105.12 68.75L101.31 72.56"/></g><g stroke="#c8402a" stroke-width=".9" stroke-linecap="round"><circle cx="111.14" cy="70.66" r="2.6" fill="#fffdf7" fill-opacity=".6"/><path d="M109.23 68.75L113.04 72.56M113.04 68.75L109.23 72.56"/></g><g stroke="#c8402a" stroke-width=".9" stroke-linecap="round"><circle cx="57.41" cy="70.66" r="2.6" fill="#fffdf7" fill-opacity=".6"/><path d="M55.52 68.75L59.31 72.56M59.31 68.75L55.52 72.56"/></g><g stroke="#c8402a" stroke-width=".9" stroke-linecap="round"><circle cx="61.38" cy="70.66" r="2.6" fill="#fffdf7" fill-opacity=".6"/><path d="M59.48 68.75L63.27 72.56M63.27 68.75L59.48 72.56"/></g></svg><!-- /gen:fig-keys --><figcaption>The key pins pulled during the build (step 9).</figcaption></figure>
+      <p>Williams keys its power plugs: one pin is missing from the board's header and a key plug fills that hole in the housing. The bench's power headers have the same pins pulled: <b>1J1 CPU POWER</b> pin 4, <b>10J1 SOUND POWER</b> pins 7 and 9, <b>2J2 ROM POWER</b> pins 2 and 3.</p>
+      <p>Put a KK-396 key plug in the CPU power lead's cavity 4, and in the sound power lead's cavity 7 or 9 (whichever pin your sound board's header is missing). Then the two 9-pin power leads can't go on each other's header. Swapped, the CPU lead would put +12V on the sound board's ground.</p>
+      <p>The ribbons between the CPU, ROM and interface boards, and the ROM-to-sound cable, stay as they are in the board set.</p>
+    </div>
+  </div>
+
+  <!-- gen:pager --><nav class="pager" aria-label="Pages"><a class="prev" href="build.html"><small>Back</small>1 · Build the kit</a><a class="next" href="setup.html"><small>Next</small>3 · Set up</a></nav><!-- /gen:pager -->
+</main>
+</body>
+</html>

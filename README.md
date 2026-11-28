@@ -27,6 +27,17 @@ reduced motion get one random word and no flicker.
 | `tools/taglines.sh` | Previews the page with other tagline words: `tools/taglines.sh Uncanny Wondrous "Golden-age machinery"` screenshots each and opens them in Preview |
 | `tools/phone.html` | Open in Chrome to see the page at phone widths (390 and 320 px) |
 
+## Guides
+
+`guides/` holds the board user guides. They're unlisted for now: not linked from the home page, and every page has
+`noindex`. Don't edit them here: they're built in the analogbeard-pcbs repo and copied in with `make guide-export`
+there.
+
+| Path | What |
+|---|---|
+| `guides/ab-w80j-mk2/` | AB-W80J Mk II (Williams JAMMA Bench) user guide and its printable kit map (`kit-map.html`) |
+| `guides/manual.css`, `guides/brand/` | Shared by every guide (the pages link `../manual.css` and `../brand/`) |
+
 ## The logo
 
 The logo comes from the **bearded-logos** repo (`~/code/bearded-logos/analogbeard/web/`); don't edit
