@@ -1,28 +1,45 @@
 /* AB-W80J Mk II user guide: the Analog Beard look from ../manual.css, laid out for a phone first. */
-html { scroll-padding-top: 120px; }
+html { scroll-padding-top: 140px; }
 body { margin: 0; font-size: 17px; line-height: 1.65; }
 .wrap { padding-block: 28px 64px; }
 p, li { max-width: 66ch; }
 
-/* top bar: brand and the pages. Wide: all seven as a tab row. Narrow: one button naming the current page, which
-   opens the whole list (nothing ever hides off the edge). */
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-  background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
-.topbar .bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto;
-  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); }
-.topbar .home { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; text-decoration: none; color: var(--ink);
-  font-size: 14px; min-width: 0; }
-.topbar .ab { font: 800 15px var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--mask); }
-.topbar .home b { font-weight: 600; }
+/* the header band: its own colour, darker than the page in both themes */
+:root { --band: #2e231c; --band-line: color-mix(in srgb, #ffb347 55%, #2e231c); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --band: #2a211b; --band-line: #9c5800; } }
+:root[data-theme="light"] { --band: #2a211b; --band-line: #9c5800; }
+:root[data-theme="dark"] { --band: #2e231c; --band-line: color-mix(in srgb, #ffb347 55%, #2e231c); }
+
+/* header: one row. Left: the logo mark and name. Right: the pages as tabs where all seven fit (1000 px and up),
+   otherwise one button naming the current page that opens the whole list. */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band);
+  border-bottom: 2px solid var(--band-line); box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+.topbar .bar { display: flex; gap: 16px; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto;
+  min-height: 72px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.topbar .home { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); min-width: 0; }
+.topbar .mark { width: 38px; height: 50px; flex: none; }
+.topbar .name { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.topbar .ab { font: 800 19px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; color: #ffb347; white-space: nowrap; }
+.topbar .guide { font-size: 14px; line-height: 1; color: #d8c9b0; white-space: nowrap; }
+
+.tabs { display: none; align-self: stretch; gap: 2px; }
+/* the band is dark in both themes, so its text uses the dark theme's cream and amber directly */
+.tabs a { display: flex; align-items: center; padding: 0 12px; text-decoration: none; color: #b8a68c; font-size: 15px;
+  font-weight: 500; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: #f3e6cf; }
+.tabs a[aria-current="page"] { color: #f3e6cf; border-bottom-color: #ffb347; font-weight: 600; }
 
 .pagemenu { position: relative; flex: none; }
-.pagemenu summary { list-style: none; cursor: pointer; display: flex; gap: 8px; align-items: center; padding: 7px 12px;
-  border: 1px solid var(--rule); border-radius: 8px; font-size: 14px; font-weight: 600; background: var(--panel); white-space: nowrap; }
+.pagemenu summary { list-style: none; cursor: pointer; display: flex; gap: 8px; align-items: center; padding: 9px 14px;
+  border: 1px solid #4a3c32; border-radius: 8px; font-size: 15px; font-weight: 600; color: #f3e6cf; background: #3a2d24; white-space: nowrap; }
 .pagemenu summary::-webkit-details-marker { display: none; }
-.pagemenu summary span { font: 600 12px var(--mono); color: var(--mask); }
-.pagemenu summary i { font-style: normal; color: var(--muted); margin-left: 4px; }
-.pagemenu[open] summary { border-color: var(--mask); }
+.pagemenu summary b { font-weight: inherit; display: flex; gap: 8px; align-items: center; }
+.pagemenu summary .short { display: none; }
+@media (max-width: 560px) { .pagemenu summary .cur { display: none; } .pagemenu summary .short { display: flex; } }
+.pagemenu summary span { font: 600 12px var(--mono); color: #ffb347; }
+.pagemenu summary i { font-style: normal; color: #b8a68c; margin-left: 4px; }
+.pagemenu[open] summary { border-color: #ffb347; }
 .pagemenu ol { position: absolute; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px;
   min-width: 240px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
@@ -32,38 +49,44 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pagemenu li a:hover { background: var(--paper); }
 .pagemenu li a[aria-current="page"] { background: var(--mask); color: var(--on-mask); font-weight: 600; }
 .pagemenu li a[aria-current="page"] span { color: var(--on-mask); }
-
-.tabs { display: none; gap: 4px; max-width: 1040px; margin: 0 auto; padding: 0 max(12px, env(safe-area-inset-left, 0px)) 8px; }
-.tabs a { flex: none; display: flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 999px;
-  text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; border: 1px solid transparent; white-space: nowrap; }
-.tabs a span { font: 500 11px var(--mono); color: var(--mask); }
-.tabs a:hover { color: var(--ink); border-color: var(--rule); }
-.tabs a[aria-current="page"] { background: var(--mask); color: var(--on-mask); }
-.tabs a[aria-current="page"] span { color: var(--on-mask); opacity: .75; }
-@media (min-width: 1000px) {
-  .tabs { display: flex; }
-  .pagemenu { display: none; }
-  .topbar .bar { padding-bottom: 2px; }
+/* desktop: twice the height, a big mark (owner, 2026-11-28) */
+@media (min-width: 760px) {
+  .topbar .bar { min-height: 120px; }
+  .topbar .mark { width: 64px; height: 84px; }
+  .topbar .ab { font-size: 28px; }
+  .topbar .guide { font-size: 17px; }
+  .topbar .name { gap: 8px; }
 }
-@media (max-width: 420px) { .topbar .home .long { display: none; } }
+@media (min-width: 1100px) { .tabs { display: flex; } .pagemenu { display: none; } }
+@media (max-width: 420px) {
+  .topbar .mark { width: 30px; height: 40px; }
+  .topbar .ab { font-size: 16px; }
+  .pagemenu summary { padding: 8px 10px; font-size: 14px; }
+}
+
+/* Start page: the title block beside the board (stacked on a phone, title first) */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; margin: 12px 0 8px; }
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; margin-top: 28px; } }
+.hero h1 { font-size: clamp(34px, 5.2vw, 54px); line-height: 1.04; }
+.hero .tag { display: inline-block; margin: 14px 0 0; font: 600 13px var(--mono); letter-spacing: .03em; color: var(--mask);
+  border: 1px solid color-mix(in srgb, var(--mask) 45%, transparent); border-radius: 6px; padding: 3px 9px; }
+.hero .lede { margin: 16px 0 0; font-size: 19px; color: var(--ink); max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.actions .btn { margin-top: 0; }
+.hero-img { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; max-width: 440px; }
 
 /* page heading */
-.pagehead { margin: 18px 0 8px; }
+.pagehead { margin: 28px 0 8px; }
 .pagehead .eyebrow { display: flex; gap: 10px; align-items: center; }
 .pagehead .eyebrow .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
   background: var(--mask); color: var(--on-mask); font: 700 13px var(--mono); letter-spacing: 0; }
-.pagehead h1 { margin-top: 10px; }
+.pagehead h1 { display: flex; gap: 14px; align-items: center; }
+.pagehead h1 .num { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 9px;
+  background: var(--mask); color: var(--on-mask); font: 700 18px var(--mono); }
 .lede { font-size: 18px; max-width: 60ch; }
 h2 { font-size: 24px; margin-top: 52px; }
 h3 { font-size: 19px; }
 
-/* the Start page title block */
-.titleblock { display: grid; gap: 6px; margin: 8px 0 4px; }
-.titleblock .brand img { width: 220px; margin: 0 0 6px -4px; }
-.titleblock h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.02; }
-.titleblock .part { font: 600 15px var(--mono); letter-spacing: .06em; color: var(--mask); }
-.specs { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
-.hero { display: block; width: 100%; max-width: 760px; height: auto; margin: 22px 0 6px; border-radius: 8px; background: #000; }
 
 /* cards */
 /* breakpoints used throughout: phone < 640 px (one column), 640 and up (two), 900 and up (figure beside text) */
@@ -158,7 +181,7 @@ html:not(.js) .gamesel { display: none; }
 html:not(.js) .gamelist { display: block; border: 0; }
 @media (min-width: 900px) {
   .gamesplit { grid-template-columns: 200px minmax(0, 1fr); }
-  .gamenav { position: sticky; top: 90px; align-self: start; }
+  .gamenav { position: sticky; top: 140px; align-self: start; }
   .gamesel { display: none; }
   .gamelist { display: block; }
 }

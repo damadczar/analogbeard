@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Set up · AB-W80J Mk II user guide</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../manual.css">
@@ -12,15 +13,16 @@
 </head>
 <body>
 <!-- gen:nav --><header class="topbar">
-  <div class="bar"><a class="home" href="index.html"><span class="ab">Analog Beard</span><span><b>AB-W80J Mk II</b> <span class="long">user </span>guide</span></a>
-  <details class="pagemenu"><summary aria-label="Pages in this guide"><span>3</span>Set up<i aria-hidden="true">☰</i></summary><ol><li><a href="index.html"><span>0</span>Start here</a></li><li><a href="build.html"><span>1</span>Build the kit</a></li><li><a href="power-on.html"><span>2</span>Before power-on</a></li><li><a href="setup.html" aria-current="page"><span>3</span>Set up</a></li><li><a href="board.html"><span>4</span>The board</a></li><li><a href="games.html"><span>5</span>Games</a></li><li><a href="trouble.html"><span>6</span>Troubleshooting</a></li></ol></details></div>
-  <nav class="tabs" aria-label="Guide"><a href="index.html"><span>0</span>Start here</a><a href="build.html"><span>1</span>Build the kit</a><a href="power-on.html"><span>2</span>Before power-on</a><a href="setup.html" aria-current="page"><span>3</span>Set up</a><a href="board.html"><span>4</span>The board</a><a href="games.html"><span>5</span>Games</a><a href="trouble.html"><span>6</span>Troubleshooting</a></nav>
+  <div class="bar">
+    <a class="home" href="index.html"><img class="mark" src="../brand/analogbeard_lit.svg" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="guide">AB-W80J Mk II Guide</span></span></a>
+    <nav class="tabs" aria-label="Guide"><a href="index.html">Start</a><a href="build.html">Build</a><a href="power-on.html">Power-on</a><a href="setup.html" aria-current="page">Set up</a><a href="board.html">The board</a><a href="games.html">Supported games</a><a href="trouble.html">Troubleshooting</a></nav>
+    <details class="pagemenu"><summary aria-label="Pages in this guide"><b class="cur"><span>3</span>Set up</b><b class="short">Pages</b><i aria-hidden="true">☰</i></summary><ol><li><a href="index.html"><span>0</span>Start here</a></li><li><a href="build.html"><span>1</span>Build the kit</a></li><li><a href="power-on.html"><span>2</span>Before power-on</a></li><li><a href="setup.html" aria-current="page"><span>3</span>Set up</a></li><li><a href="board.html"><span>4</span>The board</a></li><li><a href="games.html"><span>5</span>Supported games</a></li><li><a href="trouble.html"><span>6</span>Troubleshooting</a></li></ol></details>
+  </div>
 </header>
 <script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })();</script><!-- /gen:nav -->
 <main class="wrap">
   <div class="pagehead">
-    <div class="eyebrow"><span class="num">3</span>Set up</div>
-    <h1>Set up</h1>
+    <h1><span class="num">3</span>Set up</h1>
     <p class="lede">Three ways to run a board set: on a JAMMA test rig, on a bench supply with a monitor, or in a JAMMA cabinet. Pick yours, then see <a href="#running">Running a game</a>.</p>
   </div>
 
@@ -32,7 +34,7 @@
         <li>Plug the board's fingers <span class="k" aria-label="part A">A</span> into the rig's JAMMA harness. Leave POWER IN empty.</li>
         <li>Set <b>RAM</b> <span class="k" aria-label="part B">B</span> to match the CPU board's chips (<a href="power-on.html#ram">how</a>).</li>
         <li><b>SPEAKER</b> <span class="k" aria-label="part C">C</span> to <b>CAB</b> to use the rig's speaker.</li>
-        <li><b>STARTS</b> <span class="k" aria-label="part D">D</span> toward your game: <b>ROB SPLAT</b> for Robotron and Splat!, <b>DEF STG JST BUB</b> for the rest (<a href="games.html">Games</a>).</li>
+        <li><b>STARTS</b> <span class="k" aria-label="part D">D</span> toward your game: <b>ROB SPLAT</b> for Robotron and Splat!, <b>DEF STG JST BUB</b> for the rest (<a href="games.html">Supported games</a>).</li>
         <li>Connect the board set to the matching headers with the bench leads (<a href="power-on.html#harness">which leads</a>).</li>
         <li>Power on. All three rail lights come on. If RAM +12V stays dark, the rig has no −5V: the guard is protecting the RAM.</li>
         <li>Play from the rig's panel. Its TEST button is ADVANCE, its coin buttons are the coins, SERVICE is the centre coin.</li>
@@ -67,7 +69,7 @@
         <li>Emulator DIP switches <span class="k" aria-label="part F">F</span> <b>ALL OFF</b>, unless you're running Sinistar or Blaster from the 8-way stick.</li>
         <li>Coins, service, test and tilt arrive on the edge <span class="k" aria-label="part G">G</span>, already wired to the coin-door lines.</li>
       </ol>
-      <p>Robotron, Bubbles and one-player Splat! play just as on a commercial adapter. The other games use the control map on the <a href="games.html">Games</a> page.</p>
+      <p>Robotron, Bubbles and one-player Splat! play just as on a commercial adapter. The other games use the control map on the <a href="games.html">Supported games</a> page.</p>
     </div>
   </div>
 
