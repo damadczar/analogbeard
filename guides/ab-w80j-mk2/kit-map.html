@@ -22,6 +22,8 @@
     border-bottom: 2px solid var(--ink); padding-bottom: 0.06in; }
   header img { height: 0.55in; width: auto; display: block; margin: -0.08in 0 -0.04in -0.06in; }
   header .t { text-align: right; }
+  header .url { flex: 1; text-align: center; font-size: 8pt; color: var(--muted); line-height: 1.3; padding: 0 0.2in; }
+  header .url b { display: block; font: 600 10.5pt "IBM Plex Mono", monospace; color: var(--ink); letter-spacing: .01em; }
   header h1 { font: 800 18pt/1 "Fraunces", Georgia, serif; margin: 0; }
   header .s { font: 600 9pt "IBM Plex Mono", monospace; color: var(--accent); margin-top: 4px; letter-spacing: .04em; }
   .map { min-height: 0; display: flex; align-items: flex-start; }
@@ -40,7 +42,6 @@
   ol.legend .it { white-space: nowrap; }
   ol.legend .o { color: var(--muted); }
   ol.legend .o i { font-style: normal; }
-  footer { margin-top: auto; font-size: 7.5pt; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
   @media print {
     html { background: none; }
     .sheet { margin: 0; box-shadow: none; }
@@ -52,6 +53,7 @@
 <div class="sheet">
   <header>
     <img src="../brand/analogbeard_lockup_horizontal_accent.svg" alt="Analog Beard">
+    <div class="url">Full guide, with a picture of every step<b>analogbeard.com/guides/ab-w80j-mk2</b></div>
     <div class="t"><h1>Williams JAMMA Bench</h1><div class="s">AB-W80J Mk II · rev X2 · KIT MAP</div></div>
   </header>
 
@@ -76,7 +78,6 @@
 <li style="--step:#a6b4c8"><span class="sw">9</span><div><h3>Connectors (KK-396 unless noted)</h3><p><span class="it"><b>1J1</b> 9-pin, pull pin 4</span> · <span class="it"><b>10J1</b> 9-pin, pull pins 7, 9</span> · <span class="it"><b>2J2</b> 6-pin, pull pins 2, 3</span> · <span class="it"><b>1J3, VIDEO OUT</b> 7-pin</span> · <span class="it"><b>2J3, 3J2, 3J3</b> 10-pin</span> · <span class="it"><b>3J2 (pins 11–15)</b> 5-pin, clear</span> · <span class="it"><b>10J2, 10J4, 1J2</b> 4-pin</span> · <span class="it"><b>49-WAY STICK</b> 12-pin, pull pin 10</span> · <span class="it"><b>POWER IN</b> socket</span></p></div></li>
 <li style="--step:#d0d0d0"><span class="sw">10</span><div><h3>Chip, shunts and plug (no soldering)</h3><p><span class="it"><b>U2</b> 74HCT86, notch to notch</span> · <span class="it"><b>JP3</b> two shunts, on the 4116 pair</span> · <span class="it"><b>JP1</b> one shunt, on −5V</span> · <span class="it"><b>POWER IN plug</b> for your supply&#x27;s wires</span></p></div></li>
 </ol><!-- /gen:kit-legend -->
-  <footer><span>Full guide, with a picture of every step: <b>analogbeard.com/guides/ab-w80j-mk2</b></span></footer>
   </div>
 </div>
 </body>
