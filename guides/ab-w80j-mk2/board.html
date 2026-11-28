@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../manual.css?v=11fda11d">
-<link rel="stylesheet" href="guide.css?v=a78f6104">
+<link rel="stylesheet" href="guide.css?v=76be8db3">
 </head>
 <body>
 <!-- gen:nav --><header class="topbar">
@@ -111,7 +111,7 @@
       <figure><!-- gen:zone-sync --><svg class="bfig detail" viewBox="81.5 103 36.19 56.5" role="img" aria-label="Sync chip and VIDEO OUT"><rect x="81.5" y="103" width="36.19" height="56.5" fill="#fffdf7"/><rect x="94.15" y="105.65" width="18.2" height="10.45" rx="0.8" fill="#7fb2e5"/><rect x="113.15" y="105.65" width="1.89" height="4.39" rx="0.8" fill="#7fb2e5"/><rect x="94.15" y="117.15" width="9.51" height="2.79" rx="0.8" fill="#7fb2e5"/><rect x="105.15" y="117.15" width="9.51" height="2.79" rx="0.8" fill="#7fb2e5"/><rect x="94.15" y="121.15" width="9.51" height="2.79" rx="0.8" fill="#7fb2e5"/><rect x="84.15" y="146.05" width="28.37" height="10.8" rx="0.8" fill="#7fb2e5"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/></svg><!-- /gen:zone-sync --></figure>
       <div>
         <p>Williams CPU boards put out separate positive vertical and horizontal sync. JAMMA monitors want negative composite sync. The sync chip (U2, a 74HCT86 in a socket) combines the two, keeping the horizontal pulses going through vertical sync so the monitor stays locked. Its output goes to the JAMMA edge and to VIDEO OUT pin 7.</p>
-        <p>There's no setting. It's right for every board in the family, including early Defender, and a board whose sync-polarity link was removed for a JAMMA conversion.</p>
+        <p>There's no setting. It works with every supported CPU board, including early Defender, and with boards that were modified for an earlier JAMMA conversion.</p>
         <dl class="settings">
           <dt>VIDEO OUT</dt><dd>Pins 1–6: R, G, B, GND, +V, +H, the CPU board's own video connector order. Pin 7: −C, negative composite sync, for a JAMMA-style monitor.</dd>
         </dl>
@@ -127,7 +127,7 @@
         <dl class="settings">
           <dt>VOLUME</dt><dd>Stands in for the cabinet's volume pot on 10J4. Plug the sound board's 10J4 lead in and turn it to set the level.</dd>
           <dt>SPEAKER: CAB / LOCAL</dt><dd>CAB: the sound goes to the JAMMA edge's speaker contacts (a rig or cabinet speaker). LOCAL: to the SPKR 8Ω plug, for an 8 Ω speaker of 2 W or more.</dd>
-          <dt>SND −V (JP1)</dt><dd>The sound board's negative supply. −5V as shipped: works, a little quieter. −12V only with the −12V option fitted.</dd>
+          <dt>SND −V (JP1)</dt><dd>The sound board's negative supply. It ships on −5V, which works but plays quieter. Move it to −12V only with the −12V option fitted.</dd>
           <dt>−12V option</dt><dd>PS1 makes −12V from +12V for full volume. Its light shows it's working.</dd>
         </dl>
       </div>
@@ -143,7 +143,7 @@
           <dt>MEM PROTECT</dt><dd>OFF = the coin door open: settings and high-score resets can be saved. Back to ON when done.</dd>
           <dt>AUTO/MANUAL</dt><dd>UP = auto-up, as on the coin door. For test mode: UP, then press ADVANCE.</dd>
           <dt>ADVANCE, HS RESET, COIN</dt><dd>The coin-door buttons.</dd>
-          <dt>STARTS</dt><dd>Puts the JAMMA start buttons on the pins your game reads: <b>DEF STG JST BUB</b> for Defender, Stargate, Joust and Bubbles; <b>ROB SPLAT</b> for Robotron and Splat!. Sinistar and Blaster work on either side. On the wrong side, 1-player start begins a two-player game, or nothing with one credit.</dd>
+          <dt>STARTS</dt><dd>Robotron and Splat! have the start buttons the other way round from the other games. Set <b>DEF STG JST BUB</b> for Defender, Stargate, Joust and Bubbles, <b>ROB SPLAT</b> for Robotron and Splat!, and either side for Sinistar and Blaster. On the wrong side, the 1-player button starts a two-player game, or nothing with one credit.</dd>
         </dl>
       </div>
     </div>
@@ -154,7 +154,7 @@
     <div class="split">
       <figure><!-- gen:zone-emu --><svg class="bfig detail" viewBox="125.5 104 41.47 22.83" role="img" aria-label="8-way → 49-way emulator"><rect x="125.5" y="104" width="41.47" height="22.83" fill="#fffdf7"/><rect x="131.15" y="106.65" width="22.92" height="10.07" rx="0.8" fill="#8fd18a"/><rect x="155.65" y="106.65" width="2.29" height="9.51" rx="0.8" fill="#8fd18a"/><rect x="159.15" y="106.65" width="2.29" height="9.51" rx="0.8" fill="#8fd18a"/><rect x="162.15" y="106.65" width="2.91" height="13.15" rx="0.8" fill="#8fd18a"/><rect x="128.15" y="119.65" width="6.89" height="4.53" rx="0.8" fill="#8fd18a"/><rect x="136.15" y="119.65" width="6.89" height="4.53" rx="0.8" fill="#8fd18a"/><rect x="144.15" y="119.65" width="6.89" height="4.53" rx="0.8" fill="#8fd18a"/><rect x="152.15" y="119.65" width="6.89" height="4.53" rx="0.8" fill="#8fd18a"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/></svg><!-- /gen:zone-emu --></figure>
       <div>
-        <p>Sinistar and Blaster use a 49-way joystick. With the emulator option fitted, the JAMMA player-1 stick drives the 49-way lines instead, at full speed in eight directions. The DIP switch connects it:</p>
+        <p>Sinistar and Blaster use a 49-way joystick. A real 49-way stick has slow and fast positions in each direction. With the emulator option fitted, the JAMMA player-1 stick drives the 49-way lines instead, giving the fast position in eight directions: enough to play, and to test every line. The DIP switch connects it:</p>
         <dl class="settings">
           <dt>ALL ON</dt><dd>Emulator on: Sinistar and Blaster from a JAMMA 8-way stick. Don't press the player-2 stick or player-1 button 3: they share 49-way lines.</dd>
           <dt>ALL OFF</dt><dd>Disconnected. For every other game, and whenever a real 49-way stick is on the 49-WAY STICK plug. Joust, Splat! and Robotron cocktail use the same lines for player 2.</dd>

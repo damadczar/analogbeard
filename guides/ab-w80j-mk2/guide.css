@@ -99,7 +99,7 @@ h3 { font-size: 19px; }
 a.card { display: block; text-decoration: none; color: inherit; transition: border-color .15s; }
 a.card:hover, a.card:focus-visible { border-color: var(--mask); }
 a.card h3 .n { font: 600 12px var(--mono); color: var(--mask); margin-right: 8px; }
-a.card .go { display: inline-block; margin-top: 10px; color: var(--mask); font-weight: 600; font-size: 14px; }
+a.card h3 .arrow { color: var(--mask); }
 ul.plainlist { margin: 12px 0 0; padding-left: 22px; }
 ul.plainlist li { margin: 2px 0; font-weight: 600; }
 

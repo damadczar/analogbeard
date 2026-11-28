@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../manual.css?v=11fda11d">
-<link rel="stylesheet" href="guide.css?v=a78f6104">
+<link rel="stylesheet" href="guide.css?v=76be8db3">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
 <main class="wrap">
   <div class="pagehead">
     <h1><span class="num">5</span>Supported games</h1>
-    <p class="lede">The Mk II has one fixed control map for every game: the standard Robotron-family layout. It plays Robotron, Bubbles and one-player Splat! exactly, and reaches every input of every other game for testing. Choose your game for its STARTS setting and what each JAMMA control does.</p>
+    <p class="lede">The bench wires the JAMMA controls the same way for every game, in Robotron's layout. Robotron, Bubbles and one-player Splat! play exactly as designed. The others can be played and every input tested, but some controls land on unusual buttons. Choose your game to see its STARTS setting and what each control does.</p>
   </div>
 
   <!-- jamma-controls:begin (tools/gen_jamma_controls.py) -->
@@ -288,7 +288,7 @@
   </div>
   <!-- jamma-controls:end -->
 
-  <h2 id="notes">Good to know</h2>
+  <h2 id="notes">Notes</h2>
   <ul>
     <li><b>Three-button panels:</b> player-2 button 3 also works as player-1 button 4.</li>
     <li><b>Defender and Stargate</b> have six buttons against JAMMA's four, so their layout is for testing, not a long game.</li>
@@ -300,7 +300,7 @@
   <p>The 49-way stick sends eight lines into the 15-pin control header (3J2 on the bench, 3J3 on Sinistar's and Blaster's own interface board). Two ways to drive them from the bench:</p>
   <div class="cards">
     <div class="card"><h3>A real 49-way stick</h3><p>On the 49-WAY STICK plug. Keep the emulator DIP switches ALL OFF and leave the player-2 stick alone (it shares 3J2 pins 2–5).</p></div>
-    <div class="card"><h3>The JAMMA 8-way stick</h3><p>With the emulator option fitted and its DIP switches ALL ON. Full speed in eight directions, so the game plays and every line gets exercised. Partial speeds need a real stick.</p></div>
+    <div class="card"><h3>The JAMMA 8-way stick</h3><p>With the emulator option fitted and its DIP switches ALL ON. It gives the fast position in eight directions, so the game plays and every line gets tested. The slow positions need a real 49-way stick.</p></div>
   </div>
 
   <!-- gen:pager --><nav class="pager" aria-label="Pages"><a class="prev" href="board.html"><small>Back</small>4 · The board</a><a class="next" href="trouble.html"><small>Next</small>6 · Troubleshooting</a></nav><!-- /gen:pager -->

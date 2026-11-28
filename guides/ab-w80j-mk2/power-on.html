@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../manual.css?v=11fda11d">
-<link rel="stylesheet" href="guide.css?v=a78f6104">
+<link rel="stylesheet" href="guide.css?v=76be8db3">
 </head>
 <body>
 <!-- gen:nav --><header class="topbar">
@@ -23,7 +23,7 @@
 <main class="wrap">
   <div class="pagehead">
     <h1><span class="num">2</span>Before power-on</h1>
-    <p class="lede">Five things to get right before a board set goes on. The first two protect the game's RAM, which is the expensive mistake.</p>
+    <p class="lede">Five things to get right before a board set goes on. The first two protect the RAM chips on the CPU board.</p>
   </div>
 
   <h2 id="ram">1 · Set the RAM jumper</h2>
@@ -39,7 +39,7 @@
         <li><b>4164 or 41256</b>, on a converted CPU board: shunts on the bottom pair. The RAM gets +5V on both pins, as a 4116-to-4164 adapter does.</li>
       </ul>
       <div class="warn"><b>The wrong setting destroys the RAM, either way.</b>4164s get +12V on their +5V pin, or 4116s get +5V on their −5V pin.</div>
-      <p>If the CPU board came with its own 4116-to-4164 power adapter, plug the adapter in between the bench and the CPU board: then either setting is safe. A CPU board modified for 4164s (traces cut) doesn't care either.</p>
+      <p>If the CPU board came with its own 4116-to-4164 power adapter, plug the adapter in between the bench and the CPU board: then either setting is safe. A CPU board already modified for 4164s (traces cut) works with either setting.</p>
     </div>
   </div>
 
@@ -47,15 +47,15 @@
   <div class="split">
     <figure><!-- gen:fig-power --><svg class="bfig" viewBox="49.4 138.5 117.17 30.08" role="img" aria-label="Power comes from POWER IN or the JAMMA edge, never both"><rect x="49.4" y="138.5" width="117.17" height="30.08" fill="#fffdf7"/><rect x="59.15" y="146.65" width="23.11" height="9.39" rx="0.8" fill="#f4a173"/><rect x="51.39" y="158.61" width="113.21" height="9.29" rx="0.8" fill="#7fb2e5"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/></svg><!-- /gen:fig-power --><figcaption>Power comes in at <b>POWER IN</b> (orange, a bench supply) or the <b>JAMMA edge</b> (blue, a rig or cabinet). Never both.</figcaption></figure>
     <div>
-      <p><b>Use one or the other, never both.</b> Two supplies joined through the board fight each other. The board says so above POWER IN.</p>
+      <p><b>Use one or the other, never both.</b> Two supplies connected through the board push current into each other. The board says so above POWER IN.</p>
       <p><b>−5V is not optional.</b> Every one of these games shipped with 4116 RAM, which is damaged by +12V without −5V. Many JAMMA supplies have no −5V, so check yours.</p>
       <p>The bench guards the RAM for you: it won't pass +12V to the RAM until −5V is there. If the RAM +12V light stays dark, that's the guard working, and your supply is missing −5V (or +12V). The rest of the board set, the CPU board's reset circuit and the sound board, gets +12V either way.</p>
       <h3>Wire for POWER IN</h3>
       <ul>
-        <li><b>+5V and GND: 16 AWG</b>, no longer than about 1 m (3 ft). A board set's +5V draw isn't published; plan for 6–8 A.</li>
+        <li><b>+5V and GND: 16 AWG</b>, no longer than about 1 m (3 ft). A board set draws a few amps on +5V.</li>
         <li><b>+12V and −5V: 18 AWG.</b> They carry far less.</li>
       </ul>
-      <p>At 8 A, 1 m of 16 AWG out and 1 m back drops about 0.2 V, so measure +5V at the board set and set the supply to make up the drop.</p>
+      <p>Even at 8 A, 1 m of 16 AWG out and 1 m back drops only about 0.2 V. Measure +5V at the board set and set the supply to make up any drop.</p>
     </div>
   </div>
 
@@ -75,8 +75,7 @@
         </li>
         <li>Switch off before plugging anything in.</li>
       </ol>
-      <p>Wiring drops a little voltage at a few amps, so with the boards on, +5V at the board set reads a bit lower. Set the supply slightly high if it needs it.</p>
-      <div class="good"><b>All three lit and in range?</b> The board is ready for a board set.</div>
+      <div class="good">If all three lights are on and the readings are in range, the bench is ready for a board set.</div>
     </div>
   </div>
 
