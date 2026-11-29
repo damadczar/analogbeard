@@ -295,6 +295,32 @@ dl.settings dt { font-weight: 700; margin-top: 12px; }
 dl.settings dt code { font-weight: 600; color: var(--mask); }
 dl.settings dd { margin: 2px 0 0; max-width: 66ch; }
 
+/* a game picker (a guide's supported games): one game at a time. Narrow: a dropdown above the table. Wide: the games as a list beside it. */
+.gamesplit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 32px; margin-top: 20px; }
+.gamesel { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+.gamesel select { flex: 1; max-width: 320px; font: 600 16px var(--body); color: var(--ink); background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+.gamelist { display: none; list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+.gamelist a { display: block; padding: 8px 14px; margin-left: -1px; border-left: 3px solid transparent; text-decoration: none;
+  color: var(--muted); font-weight: 600; }
+.gamelist a:hover { color: var(--ink); }
+.gamelist a[aria-current] { color: var(--ink); border-left-color: var(--mask); background: var(--panel); }
+html:not(.js) .gamesel { display: none; }
+html:not(.js) .gamelist { display: block; border: 0; }
+@media (min-width: 900px) {
+  .gamesplit { grid-template-columns: 200px minmax(0, 1fr); }
+  .gamenav { position: sticky; top: 24px; align-self: start; }
+  .gamesel { display: none; }
+  .gamelist { display: block; }
+}
+.js .gamepanel[hidden] { display: none; }
+.gamepanel h3 { font-size: 24px; margin-top: 8px; }
+.gamepanel + .gamepanel h3 { margin-top: 32px; }
+.gamepanel .starts { display: inline-block; margin-top: 8px; font: 600 13px var(--mono); background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 4px 10px; }
+.gamepanel table, table.door { min-width: 0; font-size: 14px; }
+.gamepanel tr.unused td { color: var(--muted); }
+
 /* troubleshooting */
 details.fix { border-top: 1px solid var(--rule); }
 details.fix:last-of-type { border-bottom: 1px solid var(--rule); }

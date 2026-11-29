@@ -8,46 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
-<style>
-  /* One US Letter sheet, landscape, printed and packed with the kit. Light only: it's paper. */
-  @page { size: letter landscape; margin: 0.35in; }
-  :root { --ink: #1c1714; --muted: #6e604e; --rule: #dccfb7; --accent: #9c5800; color-scheme: light; }
-  * { box-sizing: border-box; }
-  html { background: #e9e2d4; }
-  body { margin: 0; color: var(--ink); font: 9pt/1.35 "Saira", "Helvetica Neue", Arial, sans-serif; }
-  .sheet { width: 10.3in; height: 7.8in; margin: 24px auto; background: #fffdf7; padding: 0.25in;
-    box-shadow: 0 2px 18px rgba(0,0,0,.18); display: grid; grid-template-columns: 6.95in 1fr; grid-template-rows: auto 1fr;
-    gap: 0.12in 0.25in; overflow: hidden; }
-  header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end;
-    border-bottom: 2px solid var(--ink); padding-bottom: 0.06in; }
-  header img { height: 0.55in; width: auto; display: block; margin: -0.08in 0 -0.04in -0.06in; }
-  header .t { text-align: right; }
-  header .url { flex: 1; text-align: center; font-size: 8pt; color: var(--muted); line-height: 1.3; padding: 0 0.2in; }
-  header .url b { display: block; font: 600 10.5pt "IBM Plex Mono", monospace; color: var(--ink); letter-spacing: .01em; }
-  header h1 { font: 800 18pt/1 "Fraunces", Georgia, serif; margin: 0; }
-  header .s { font: 600 9pt "IBM Plex Mono", monospace; color: var(--accent); margin-top: 4px; letter-spacing: .04em; }
-  .map { min-height: 0; display: flex; align-items: flex-start; }
-  .mapfig { width: 100%; height: auto; max-height: 100%; display: block; }
-  .side { display: flex; flex-direction: column; gap: 0.08in; min-height: 0; }
-  .how { display: grid; gap: 0; font-size: 7.8pt; color: var(--muted); padding-bottom: 0.06in; border-bottom: 1px solid var(--rule); }
-  .how b { color: var(--ink); }
-  .how .dash { display: inline-block; width: 16px; height: 9px; border: 1.5px dashed #9c8a6a; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
-  ol.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  ol.legend li { display: flex; gap: 7px; padding: 2px 0 2px; border-bottom: 1px solid var(--rule); }
-  ol.legend .sw { flex: none; width: 19px; height: 19px; border-radius: 4px; background: var(--step); display: grid; place-items: center;
-    font: 700 9pt "IBM Plex Mono", monospace; }
-  ol.legend h3 { margin: 0; font: 700 8.8pt/1.25 "Saira", sans-serif; }
-  ol.legend p { margin: 0; font-size: 7.2pt; line-height: 1.25; }
-  ol.legend b { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 7pt; }
-  ol.legend .it { white-space: nowrap; }
-  ol.legend .o { color: var(--muted); }
-  ol.legend .o i { font-style: normal; }
-  @media print {
-    html { background: none; }
-    .sheet { margin: 0; box-shadow: none; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-</style>
+<link rel="stylesheet" href="../kit-map.css?v=1805c5aa">
 </head>
 <body>
 <div class="sheet">
