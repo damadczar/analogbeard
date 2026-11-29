@@ -14,8 +14,9 @@ p, li { max-width: 66ch; }
 
 /* header: one row. Left: the logo mark and name. Right: the pages as tabs where all seven fit (1000 px and up),
    otherwise one button naming the current page that opens the whole list. */
-/* the banner scrolls away with the page (owner, 2026-11-28: the screen is for the steps) */
-.topbar { position: relative; z-index: 10; background: var(--band);
+/* the banner scrolls away with the page (owner, 2026-11-28: the screen is for the steps). It sits above the step
+   chips (z-index 20 over 12) so the Pages menu opens over them, not under. */
+.topbar { position: relative; z-index: 20; background: var(--band);
   border-bottom: 2px solid var(--band-line); box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
 .topbar .bar { display: flex; gap: 16px; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto;
