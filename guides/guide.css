@@ -62,6 +62,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .topbar .name { gap: 8px; }
 }
 @media (min-width: 1100px) { .tabs { display: flex; } .pagemenu { display: none; } }
+.topbar.crowded .tabs { display: none; } .topbar.crowded .pagemenu { display: block; }   /* the tabs would touch the name (guidekit nav) */
 @media (max-width: 420px) {
   .topbar .mark { width: 30px; height: 40px; }
   .topbar .ab { font-size: 16px; }
@@ -71,13 +72,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Start page: a cover, not a product page (owner, 2026-11-28). The title, one line on what the board does, the
    guide's contents as a numbered list (the first row is where to begin), the print links; the board beside it on its
    paper sheet. A phone stacks them, title first. */
-.cover { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 18px 0 8px; align-items: start; }
+.cover { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 18px 0 8px; align-items: center; }
 @media (min-width: 900px) { .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 56px; margin-top: 32px; } }
 .cover h1 { font-size: clamp(38px, 5.6vw, 58px); line-height: 1.02; margin-top: 10px; }
 .cover .lede { font-size: 19px; color: var(--ink); max-width: 36ch; margin-top: 14px; }
 .cover .photo { margin: 0; }
 .cover .photo .sheet { padding: 10px; }
-.cover .photo img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.cover .photo img { display: block; width: 100%; height: auto; }
 .cover .photo figcaption { font: 22px/1.2 var(--pen); color: var(--muted); margin-top: 10px; text-align: right; }
 ol.contents { list-style: none; margin: 26px 0 0; padding: 0; max-width: 520px; }
 ol.contents li { border-top: 1px solid var(--rule); max-width: none; }
@@ -94,11 +95,9 @@ ol.contents a:hover b, ol.contents a:focus-visible b { color: var(--mask); }
 
 /* print links: the word Print and the printer icon (Material Icons "print", Apache 2.0), outlined so they stay
    second to the way in (owner, 2026-11-28: "use the word print") */
-.printlinks { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
-.printlinks a { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 14px 8px 12px;
-  border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
-.printlinks a:hover, .printlinks a:focus-visible { border-color: var(--mask); }
-.printlinks .pi { width: 20px; height: 20px; fill: var(--mask); flex: none; }
+.printlinks { list-style: none; margin: 22px 0 0; padding: 0; }
+.printlinks li { margin: 0; }
+.printlinks a { display: inline-block; padding: 10px 0; font-weight: 600; }   /* a 44 px tap target, as plain text */
 .printlinks small { font-weight: 400; color: var(--muted); }
 
 /* Build page: "Before you start" is a list to tick like the steps'; each option a dashed box, as option parts are
@@ -107,9 +106,11 @@ ol.contents a:hover b, ol.contents a:focus-visible b { color: var(--mask); }
 .before ul.parts .val { font-weight: 400; font-size: 16px; }
 .options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 28px; margin-top: 16px; }
 @media (min-width: 700px) { .options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.optblock { border: 1.5px dashed var(--rule); border-radius: 3px; padding: 14px 18px 16px; break-inside: avoid; }
-.optblock h3 { margin: 0; font: 600 18px var(--body); display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.optblock h3 small { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+/* an option: a short headed section (owner, 2026-11-29: no dashed card with a corner tag) */
+.optblock { break-inside: avoid; }
+.optblock h3 { margin: 0; font: 600 18px var(--body); }
+.optblock h3 small { font: 400 15px var(--body); color: var(--muted); }
+.optblock h3 small::before { content: "("; } .optblock h3 small::after { content: ")"; }
 .optblock p { margin: 8px 0 0; font-size: 15px; max-width: none; }
 .optblock .fit { color: var(--muted); }
 .optblock .refs { font: 500 13px var(--mono); color: var(--muted); margin-top: 10px; }
@@ -120,8 +121,9 @@ ol.contents a:hover b, ol.contents a:focus-visible b { color: var(--mask); }
 .pagehead .eyebrow .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
   background: var(--mask); color: var(--on-mask); font: 700 13px var(--mono); letter-spacing: 0; }
 .pagehead h1 { display: flex; gap: 14px; align-items: center; }
-.pagehead h1 .num { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 9px;
-  background: var(--mask); color: var(--on-mask); font: 700 18px var(--mono); }
+/* the page's number in the heading's own type, as a printed manual numbers its chapters */
+.pagehead h1 .num { flex: none; color: var(--mask); font: inherit; }
+h2 .secnum { color: var(--mask); margin-right: .45em; }
 .lede { font-size: 18px; max-width: 60ch; }
 h2 { font-size: 24px; margin-top: 52px; }
 h3 { font-size: 19px; }
@@ -144,9 +146,12 @@ ul.plainlist li { margin: 2px 0; font-weight: 600; }
 
 /* board figures: a printed-paper panel in both themes, so the colours match the kit map */
 figure { margin: 0; }
-.bfig, .mapfig { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 10px 28px #0006; }
+.bfig, .mapfig { display: block; width: 100%; height: auto; outline: 1px solid #0006; }
 .board-fig, .figrow figure { min-width: 0; }
 figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+/* under a pencil drawing, the caption in the drawing's own pen, as a note (owner, 2026-11-29: like "the pod" on the
+   cover); under MAME's picture, the render or the OLED it stays in type */
+figure:has(.sheet) > figcaption { font: 26px/1.15 var(--pen); color: var(--muted); text-align: right; }
 figcaption b { color: var(--ink); }
 .bfig.detail { max-width: 420px; }
 .figrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
@@ -157,10 +162,13 @@ figcaption b { color: var(--ink); }
 
 /* callouts */
 .warn, .caveat { max-width: 66ch; font-size: 15px; }
-.warn { background: color-mix(in srgb, var(--no) 10%, transparent); border-left: 4px solid var(--no); padding: 12px 16px; border-radius: 0 8px 8px 0; }
-.warn b:first-child { display: block; margin-bottom: 2px; }
-.good { border-left: 4px solid var(--yes); padding: 10px 16px; margin-top: 18px; max-width: 66ch; font-size: 15px;
-  background: color-mix(in srgb, var(--yes) 10%, transparent); border-radius: 0 8px 8px 0; }
+/* a caution as service manuals set one: the signal word, then what to do, in a plain ruled box (owner, 2026-11-29: no
+   tinted panel with a coloured edge) */
+.warn { border: 2px solid var(--no); padding: 10px 14px; }
+.warn::before { content: "CAUTION"; display: block; margin-bottom: 4px; font: 800 14px/1.2 var(--body); color: var(--no); }
+.warn b:first-child { display: block; margin-bottom: 2px; color: var(--ink); }   /* the hazard statement: under the signal word, not a second red heading */
+/* a result, and a tip: ordinary text with a bold lead-in */
+.good { margin-top: 18px; max-width: 66ch; font-size: 15px; }
 .good b { color: var(--yes); }
 
 /* build steps: the board on paper, marked up in pencil, beside a Heathkit-style list to tick (owner, 2026-11-28).
@@ -191,6 +199,11 @@ ol.stepindex li { border-top: 1px solid var(--rule); }
 ol.stepindex a { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 12px; padding: 10px 0; text-decoration: none; color: var(--ink); }
 ol.stepindex .n { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; background: var(--c);
   color: #1c1714; font: 600 13px var(--mono); }
+/* the list of steps: numbers only (owner, 2026-11-29: no coloured chip, no square; the colour is on each step's
+   heading, in the column and on the kit map) */
+ol.stepindex li[style] .n { background: none; color: var(--mask); width: auto; height: auto; place-items: start;
+  font: 600 15px var(--mono); }
+ol.stepindex li:not([style]) .n { background: none; color: var(--mask); width: auto; place-items: start; font: 600 15px var(--mono); }
 ol.stepindex b { font-weight: 600; }
 ol.stepindex small { color: var(--muted); font-size: 14px; }
 ol.stepindex a:hover b { color: var(--mask); }
@@ -200,7 +213,8 @@ html { scroll-padding-top: calc(var(--rail-top) + 74px); }
 .step { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--ink); }
 .step .eyebrow { margin: 0; }
 .step h2 { margin: 6px 0 0; border: 0; padding: 0; display: flex; gap: 14px; align-items: center; font: 800 clamp(28px, 4.4vw, 40px)/1.05 var(--display); }
-.step h2 .sw { flex: none; width: 13px; height: 1em; border-radius: 3px; background: var(--step); }
+.step .eyebrow .sq { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px;
+  background: var(--step); }   /* the step's kit-map colour, as a legend square */
 .step .count { margin: 8px 0 0; color: var(--muted); }
 .stepbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 44px; margin-top: 20px; }
 @media (min-width: 960px) {
@@ -209,7 +223,7 @@ html { scroll-padding-top: calc(var(--rail-top) + 74px); }
 }
 
 /* the paper sheet and the pencil */
-.sheet { background: var(--sheet); border-radius: 3px; padding: 6px; box-shadow: 0 1px 0 #fff3 inset, 0 10px 28px #0006; }
+.sheet { background: var(--sheet); padding: 6px; outline: 1px solid #0006; }   /* flat paper, a hairline that takes no room */
 .sheet + .sheet { margin-top: 14px; }
 .sheet.detail { max-width: 420px; }
 .sheet svg.pfig { display: block; width: 100%; height: auto; }
@@ -225,9 +239,8 @@ html { scroll-padding-top: calc(var(--rail-top) + 74px); }
 .step.hot .part.on { opacity: 1; stroke: var(--graphite); stroke-width: .7; }
 
 /* the tip: the one thing to get right in this step */
-.tip { margin: 0 0 18px; padding: 12px 16px; border-left: 4px solid var(--step); background: color-mix(in srgb, var(--ink) 4%, transparent);
-  font-size: 15.5px; max-width: none; }
-.sketch { background: var(--sheet); border-radius: 3px; padding: 6px; box-shadow: 0 1px 0 #fff3 inset, 0 10px 28px #0006; max-width: 300px; margin: 0 0 18px auto; }
+.tip { margin: 0 0 18px; font-size: 15.5px; font-weight: 500; max-width: none; }
+.sketch { background: var(--sheet); padding: 6px; outline: 1px solid #0006; max-width: 300px; margin: 0 0 18px auto; }
 .sketch svg { display: block; width: 100%; height: auto; }
 .sketch .sk { stroke: var(--graphite); stroke-width: 1.4; }
 .sketch .sk.thin { stroke-width: 1; }
@@ -236,9 +249,9 @@ html { scroll-padding-top: calc(var(--rail-top) + 74px); }
 .sketch .lead2 { fill: none; stroke: var(--graphite); stroke-width: 1; }
 
 /* the list to tick */
-h3.grp { margin: 22px 0 4px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font: 600 13px var(--mono);
-  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-h3.grp small { font: inherit; letter-spacing: 0; text-transform: none; }
+h3.grp { margin: 22px 0 4px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font: 600 15px var(--body);
+  color: var(--ink); }
+h3.grp small { font: 400 14px var(--body); color: var(--muted); }
 .stepside > h3.grp:first-of-type { margin-top: 0; }
 ul.parts { list-style: none; margin: 0; padding: 0; }
 ul.parts li { border-top: 1px solid var(--rule); }
@@ -288,8 +301,6 @@ ul.leads li { margin: 3px 0; }
 /* the board tour */
 .zone { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .zone h2 { margin: 0; padding: 0; border: 0; display: flex; gap: 12px; align-items: center; font-size: 22px; }
-.zone-no { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  background: var(--zone); color: #1c1714; font: 700 14px var(--mono); }
 dl.settings { margin: 10px 0 0; }
 dl.settings dt { font-weight: 700; margin-top: 12px; }
 dl.settings dt code { font-weight: 600; color: var(--mask); }
@@ -300,11 +311,10 @@ dl.settings dd { margin: 2px 0 0; max-width: 66ch; }
 .gamesel { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 .gamesel select { flex: 1; max-width: 320px; font: 600 16px var(--body); color: var(--ink); background: var(--panel);
   border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
-.gamelist { display: none; list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
-.gamelist a { display: block; padding: 8px 14px; margin-left: -1px; border-left: 3px solid transparent; text-decoration: none;
-  color: var(--muted); font-weight: 600; }
+.gamelist { display: none; list-style: none; margin: 0; padding: 0; }
+.gamelist a { display: block; padding: 8px 0; text-decoration: none; color: var(--muted); font-weight: 500; }
 .gamelist a:hover { color: var(--ink); }
-.gamelist a[aria-current] { color: var(--ink); border-left-color: var(--mask); background: var(--panel); }
+.gamelist a[aria-current] { color: var(--ink); font-weight: 700; }
 html:not(.js) .gamesel { display: none; }
 html:not(.js) .gamelist { display: block; border: 0; }
 @media (min-width: 900px) {
@@ -322,15 +332,14 @@ html:not(.js) .gamelist { display: block; border: 0; }
 .gamepanel tr.unused td { color: var(--muted); }
 
 /* troubleshooting */
-details.fix { border-top: 1px solid var(--rule); }
-details.fix:last-of-type { border-bottom: 1px solid var(--rule); }
-details.fix > summary { cursor: pointer; padding: 14px 4px; font-weight: 600; list-style: none; display: flex; gap: 10px; }
-details.fix > summary::-webkit-details-marker { display: none; }
-details.fix > summary::before { content: "+"; font: 600 18px/1.2 var(--mono); color: var(--mask); width: 16px; flex: none; }
-details.fix[open] > summary::before { content: "−"; }
-details.fix > div { padding: 0 4px 16px 30px; }
-details.fix p { margin: 4px 0; }
-details.fix .why { color: var(--muted); font-size: 15px; }
+/* a troubleshooting entry, open, as a service manual sets one (owner, 2026-11-29: no FAQ accordion) */
+.fix { border-top: 1px solid var(--rule); padding: 14px 0 12px; }
+.fix > h3 { margin: 0 0 6px; font: 600 17px/1.3 var(--body); }
+.fix p { margin: 4px 0; }
+.fix .why { color: var(--muted); font-size: 15px; }
+/* a group's codes at a glance, each linked to its entry */
+table.codes { min-width: 0; width: auto; margin: 14px 0 18px; font-size: 15px; }
+table.codes td:first-child { padding-right: 18px; }
 
 /* previous / next */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 64px; }
@@ -361,7 +370,7 @@ details.fix .why { color: var(--muted); font-size: 15px; }
   .js .gamepanel[hidden] { display: block; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .bfig, .mapfig, .sheet, .sketch { box-shadow: none; border: 1px solid #999; }
-  .sheet, .sketch, .tip, .card, ul.parts li, details.fix, figure:not(.pics) { break-inside: avoid; }
+  .sheet, .sketch, .tip, .card, ul.parts li, .fix, figure:not(.pics) { break-inside: avoid; }
   h2, h3, .step .eyebrow, .step .count { break-after: avoid; }
   .step { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
   .stepbody { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 7mm; margin-top: 4mm; }
@@ -383,3 +392,111 @@ details.fix .why { color: var(--muted); font-size: 15px; }
   .printhead { margin-top: 0; }
 }
 }
+
+/* Variants: one picture drawn several ways, a switch above it (guidekit variants) */
+.variants .vbar { display: none; gap: 0; margin: 0 0 10px; }
+html.js .variants .vbar { display: inline-flex; }
+.vbar button { font: 600 14px var(--body); color: var(--ink); background: none; border: 1.5px solid var(--rule); padding: 9px 14px;
+  min-height: 44px; cursor: pointer; }
+.vbar button + button { border-left: 0; }
+.vbar button:first-child { border-radius: 4px 0 0 4px; } .vbar button:last-child { border-radius: 0 4px 4px 0; }
+.vbar button[aria-pressed="true"] { background: var(--step, var(--mask)); border-color: var(--step, var(--mask)); color: #1c1714; }
+.variant .vname { display: none; }
+html.js .variant:not(.on) { display: none; }
+@media print {
+  .variants .vbar { display: none !important; }
+  html.js .variant:not(.on) { display: block; }
+  .variant .vname { display: block; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; margin: 8px 0 4px; }
+}
+
+/* Clips of the game (STYLE.md, "Clips of the game"; guidekit.clip): MAME's picture at whole pixels, the pod's lines
+   under it as its screen showed them, the one for the moment marked; the still in print */
+figure.clip { margin: 20px 0 0; max-width: 584px; }
+figure.clip video { display: block; width: 100%; height: auto; aspect-ratio: 292 / 240; background: #000; image-rendering: pixelated; }
+figure.clip .clipstill { display: none; }
+figure.clip figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+ol.podlines { list-style: none; margin: 10px 0 0; padding: 10px 12px; background: var(--screen); color: var(--phosphor-dim); font: 12.5px/1.55 var(--mono); border-radius: 4px; }
+ol.podlines li { display: grid; grid-template-columns: 4.5em 1fr; gap: 8px; }
+ol.podlines li.now { color: var(--phosphor); }
+ol.podlines .t { color: var(--phosphor-dim); }
+@media print {
+  figure.clip video { display: none; }
+  figure.clip .clipstill { display: block; width: 100%; image-rendering: pixelated; }
+  ol.podlines li { color: var(--phosphor); }
+}
+
+/* The side layout (guidekit G.layout = "side", a prototype on the AB-W80D guide, owner 2026-11-29): on a computer no
+   banner; a column on the left with the stacked lockup, the pages, and the current page's sections (the one in view
+   marked). Narrower, the column gives way to one slim top line with the Pages menu. */
+.siderail { display: none; }
+.topbar.slim .tabs { display: none !important; }
+.topbar.slim .pagemenu { display: block !important; }
+.topbar.slim .bar { min-height: 60px; }
+.topbar.slim .mark { width: 32px; height: 42px; }
+.topbar.slim .ab { font-size: 17px; }
+.topbar.slim .guide { font-size: 13px; }
+.topbar.slim .name { gap: 4px; }
+@media (min-width: 1100px) {
+  body:has(> .siderail) { padding-left: 216px; }
+  body:has(> .siderail) > .topbar { display: none; }
+  body:has(> .siderail) > .railwrap { display: none; }   /* the column lists the sections: no chip bar on a computer */
+  .siderail { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; width: 216px; z-index: 20;
+    overflow-y: auto; box-sizing: border-box; padding: 30px 14px 24px; background: var(--band);
+    border-right: 2px solid var(--band-line); }
+  .siderail .sidehome { display: flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; }
+  .siderail .guidename { display: block; text-align: center; margin: 10px 0 18px; padding: 4px 0 22px;
+    border-bottom: 1px solid #4a3c32; font-size: 14px; color: #b8a68c; text-decoration: none; }
+  .siderail .guidename:hover { color: #f3e6cf; }
+  .siderail .mark { width: 100px; height: 132px; }
+  .siderail .word { width: 100%; height: auto; }
+  .siderail .guide { font-size: 14px; line-height: 1; color: #b8a68c; }
+  .sidepages, .sidesecs { list-style: none; margin: 0; padding: 0; }
+  .sidepages > li > a { display: flex; gap: 10px; align-items: baseline; padding: 6px 4px; color: #b8a68c;
+    text-decoration: none; font-size: 15px; }
+  .sidepages > li > a span { font: 500 12px var(--mono); color: #b8a68c; width: 12px; flex: none; }
+  .sidepages > li > a:hover { color: #f3e6cf; }
+  .sidepages > li > a[aria-current="page"] { color: #f3e6cf; font-weight: 600; }
+  .sidepages > li > a[aria-current="page"] span { color: #ffb347; }
+  .sidesecs { margin: 0 0 8px 22px; }
+  .sidesecs a { display: flex; gap: 8px; align-items: center; padding: 3px 4px; font-size: 14px; line-height: 1.3;
+    color: #a3927b; text-decoration: none; }
+  .sidesecs a:hover, .sidesecs a.here { color: #f3e6cf; }
+  .sidesecs a i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); flex: none; }
+}
+@media print { .siderail { display: none !important; } body:has(> .siderail) { padding-left: 0 !important; } }
+/* the side layout's Pages menu (a phone): the current page's sections under it */
+.pagemenu ol.menusecs { position: static; margin: 0 0 6px 34px; padding: 0; min-width: 0; border: 0; background: none;
+  box-shadow: none; }
+.pagemenu ol.menusecs a { padding: 6px 10px; font-size: 15px; color: var(--muted); }
+.pagemenu ol { max-height: calc(100vh - 90px); overflow-y: auto; }
+
+/* Search (../guide-search.js, the guide's search-index.js) and the way back to analogbeard.com (owner, 2026-11-29) */
+form.search { position: relative; margin: 0 0 14px; }
+form.search input { width: 100%; box-sizing: border-box; min-height: 40px; padding: 6px 10px; font: 15px var(--body);
+  color: #f3e6cf; background: #211a16; border: 1px solid #5a4a3e; border-radius: 0; }
+form.search input::placeholder { color: #a3927b; }
+form.search input:focus { outline: 2px solid #ffb347; outline-offset: -1px; }
+form.search .hits { position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; width: min(440px, 88vw);
+  max-height: 70vh; overflow-y: auto; list-style: none; margin: 0; padding: 4px 0; background: var(--panel);
+  border: 1px solid var(--rule); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+form.search .hits a { display: block; padding: 8px 12px; text-decoration: none; color: var(--ink); }
+form.search .hits a:hover, form.search .hits a:focus { background: var(--paper); }
+form.search .hits b { display: block; font-size: 14px; font-weight: 600; }
+form.search .hits span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+form.search .hits mark { background: none; color: var(--mask); font-weight: 700; }
+form.search .hits .none { padding: 8px 12px; color: var(--muted); font-size: 14px; }
+.sitelink { font-size: 13px; color: #b8a68c; text-decoration: none; }
+.sitelink:hover, .sitelink:focus-visible { color: #f3e6cf; text-decoration: underline; }
+.siderail form.search .hits { left: 0; }
+.tabs form.search.intabs { align-self: center; flex: none; width: 170px; margin: 0 0 0 14px; }
+.tabs form.search.intabs input { min-height: 36px; }
+/* in the Pages menu (a phone): its own row at the top, in the page's colours */
+.pagemenu li.menutools { display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 10px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.pagemenu li.menutools form.search { margin: 0; }
+.pagemenu li.menutools input { color: var(--ink); background: var(--paper); border-color: var(--rule); }
+.pagemenu li.menutools input::placeholder { color: var(--muted); }
+.pagemenu li.menutools .sitelink { color: var(--muted); padding: 6px 4px; }
+.pagemenu li.menutools form.search .hits { position: static; width: auto; max-height: 50vh; box-shadow: none; margin-top: 6px; }
+
+/* the Board page's zones: their colour keys the overview drawing (a small square, as the column's) */
+h2 .zsw { display: inline-block; width: 12px; height: 12px; margin-right: 10px; vertical-align: middle; background: var(--zone); }
