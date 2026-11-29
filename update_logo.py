@@ -72,7 +72,7 @@ notes = (
     '<text x="320" y="66">filament</text>'
     '<text x="60" y="410" text-anchor="end">beard</text>'
     '<text x="280" y="500">plug</text>'
-    '<g class="festive"><text x="342" y="312">festive</text><text x="352" y="342">wear</text></g>'
+    '<g class="festive"><text x="342" y="312">holiday</text><text x="352" y="342">bling</text></g>'
 )
 sketch = ('\n<g class="sketch" fill="none" stroke="#e6d9c0" stroke-linecap="round" stroke-linejoin="round">'
           f'<g class="pass1" stroke-width="2.4" filter="url(#pencil1)">{strokes}</g>'
@@ -144,7 +144,7 @@ svg = (svg[:top]
        + svg[top:])
 
 
-# --- festive wear: a strand of Christmas lights draped through the beard, shown only from the day
+# --- holiday bling: a strand of Christmas lights draped through the beard, shown only from the day
 # after Thanksgiving to Dec 30 (the page's script adds the xmas class; ?festive forces it). The lights
 # are on the tube's circuit: the bulbs are "art" (they dim with the tube's stutters and go dark when it
 # goes out) and their glow is a "glow" (it comes and goes with the tube's). Placed by hand for this
