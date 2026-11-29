@@ -497,6 +497,5 @@ form.search .hits .none { padding: 8px 12px; color: var(--muted); font-size: 14p
 .pagemenu li.menutools input::placeholder { color: var(--muted); }
 .pagemenu li.menutools .sitelink { color: var(--muted); padding: 6px 4px; }
 .pagemenu li.menutools form.search .hits { position: static; width: auto; max-height: 50vh; box-shadow: none; margin-top: 6px; }
-
-/* the Board page's zones: their colour keys the overview drawing (a small square, as the column's) */
-h2 .zsw { display: inline-block; width: 12px; height: 12px; margin-right: 10px; vertical-align: middle; background: var(--zone); }
+ol.stepindex a:has(> .n:empty) { grid-template-columns: minmax(0, 1fr); }   /* an unnumbered list: no number column */
+ol.stepindex .n:empty { display: none; }
