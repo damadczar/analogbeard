@@ -189,6 +189,26 @@ for g in ('<g class="pass1" stroke-width="2.4" filter="url(#pencil1)">',
           '<g class="pass2" stroke-width="1.6" filter="url(#pencil2)" transform="translate(2.2 -1.6) rotate(.6 200 280)">'):
     svg = svg.replace(g, g + festive_sketch, 1)
 
+# The guides' header mark gets the same strand in season (guides/brand/analogbeard_lit_festive.svg; the guide pages
+# swap it in on the same dates). The mark shows at about 64 px tall, where these bulbs would be single pixels, so
+# its bulbs and glows are drawn BIG times the size on the same wires and positions. The guides are built in the
+# analogbeard-pcbs repo: copy this file into its docs/manual/brand/ after changing the lights.
+BIG = 2.1
+mark = open(os.path.join(SRC, "analogbeard_lit.svg")).read().strip()
+m_glows, m_lamps = "", ""
+for i, (x, y, c) in enumerate(bulbs):
+    turn = f'transform="translate({x} {y}) rotate({-18 if i % 2 else 18}) scale({BIG})"'
+    m_glows += f'<circle cx="{x}" cy="{y + 12 * BIG}" r="{13 * BIG:.1f}" fill="{colors[c]}"/>'
+    m_lamps += (f'<g {turn}><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1f3a24"/>'
+                f'<path d="{c7}" fill="{colors[c]}" stroke="#2b2420" stroke-width="1.2"/>'
+                f'<ellipse cx="-1.8" cy="15" rx="1.3" ry="3" fill="#fff" fill-opacity=".7"/></g>')
+mark = mark.replace("</defs>", '<filter id="bulbglow" x="-100%" y="-100%" width="300%" height="300%">'
+                    '<feGaussianBlur stdDeviation="9"/></filter></defs>', 1)
+mark = mark.replace("</svg>", '<g clip-path="url(#c-beard)" opacity=".8" filter="url(#bulbglow)">' + m_glows + '</g>'
+                    '<g clip-path="url(#c-beard)" fill="none" stroke="#1f3a24" stroke-width="5">'
+                    + "".join(f'<path d="{w}"/>' for w in wires) + '</g>' + m_lamps + "</svg>")
+open(os.path.join(HERE, "guides", "brand", "analogbeard_lit_festive.svg"), "w").write(mark + "\n")
+
 p = os.path.join(HERE, "index.html"); html = open(p).read()
 html = re.sub(r"(<!-- logo:start[^>]*-->\n).*?(<!-- logo:end -->)", lambda m: m.group(1) + svg + "\n" + m.group(2), html, flags=re.S)
 open(p, "w").write(html)

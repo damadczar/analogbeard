@@ -36,7 +36,7 @@ there.
 | Path | What |
 |---|---|
 | `guides/ab-w80j-mk2/` | AB-W80J Mk II (Williams JAMMA Bench) user guide and its printable kit map (`kit-map.html`) |
-| `guides/manual.css`, `guides/brand/` | Shared by every guide (the pages link `../manual.css` and `../brand/`) |
+| `guides/manual.css`, `guides/guide.css`, `guides/brand/` | Shared by every guide (the pages link `../manual.css`, `../guide.css` and `../brand/`). `brand/analogbeard_lit_festive.svg` is the guides' header mark in holiday bling: `update_logo.py` draws it here from the same strand as the home page (bulbs bigger, to read at 64 px); copy it into the pcbs repo's `docs/manual/brand/` after changing the lights |
 
 ## The logo
 
