@@ -68,16 +68,51 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .pagemenu summary { padding: 8px 10px; font-size: 14px; }
 }
 
-/* Start page: the title block beside the board (stacked on a phone, title first) */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; margin: 12px 0 8px; }
-@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; margin-top: 28px; } }
-.hero h1 { font-size: clamp(34px, 5.2vw, 54px); line-height: 1.04; }
-.hero .tag { display: inline-block; margin: 14px 0 0; font: 600 13px var(--mono); letter-spacing: .03em; color: var(--mask);
-  border: 1px solid color-mix(in srgb, var(--mask) 45%, transparent); border-radius: 6px; padding: 3px 9px; }
-.hero .lede { margin: 16px 0 0; font-size: 19px; color: var(--ink); max-width: 34ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.actions .btn { margin-top: 0; }
-.hero-img { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; max-width: 440px; }
+/* Start page: a cover, not a product page (owner, 2026-11-28). The title, one line on what the board does, the
+   guide's contents as a numbered list (the first row is where to begin), the print links; the board beside it on its
+   paper sheet. A phone stacks them, title first. */
+.cover { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 18px 0 8px; align-items: start; }
+@media (min-width: 900px) { .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 56px; margin-top: 32px; } }
+.cover h1 { font-size: clamp(38px, 5.6vw, 58px); line-height: 1.02; margin-top: 10px; }
+.cover .lede { font-size: 19px; color: var(--ink); max-width: 36ch; margin-top: 14px; }
+.cover .photo { margin: 0; }
+.cover .photo .sheet { padding: 10px; }
+.cover .photo img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.cover .photo figcaption { font: 22px/1.2 var(--pen); color: var(--muted); margin-top: 10px; text-align: right; }
+ol.contents { list-style: none; margin: 26px 0 0; padding: 0; max-width: 520px; }
+ol.contents li { border-top: 1px solid var(--rule); max-width: none; }
+ol.contents li:last-child { border-bottom: 1px solid var(--rule); }
+ol.contents a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 11px 2px;
+  text-decoration: none; color: var(--ink); min-height: 44px; box-sizing: border-box; }
+ol.contents .n { font: 600 14px var(--mono); color: var(--mask); }
+ol.contents b { font-weight: 600; font-size: 17px; }
+ol.contents small { grid-column: 2; color: var(--muted); font-size: 14px; }
+ol.contents .go { grid-row: 1; grid-column: 3; color: var(--mask); }
+ol.contents li.first a { background: color-mix(in srgb, var(--mask) 10%, transparent); padding-inline: 10px; margin-inline: -10px; }
+ol.contents li.first small { color: var(--ink); }   /* muted grey on the amber tint is under 4.5:1 */
+ol.contents a:hover b, ol.contents a:focus-visible b { color: var(--mask); }
+
+/* print links: the word Print and the printer icon (Material Icons "print", Apache 2.0), outlined so they stay
+   second to the way in (owner, 2026-11-28: "use the word print") */
+.printlinks { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.printlinks a { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 14px 8px 12px;
+  border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.printlinks a:hover, .printlinks a:focus-visible { border-color: var(--mask); }
+.printlinks .pi { width: 20px; height: 20px; fill: var(--mask); flex: none; }
+.printlinks small { font-weight: 400; color: var(--muted); }
+
+/* Build page: "Before you start" is a list to tick like the steps'; each option a dashed box, as option parts are
+   in the steps */
+.before ul.parts label { grid-template-columns: 24px minmax(0, 1fr); }
+.before ul.parts .val { font-weight: 400; font-size: 16px; }
+.options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 28px; margin-top: 16px; }
+@media (min-width: 700px) { .options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.optblock { border: 1.5px dashed var(--rule); border-radius: 3px; padding: 14px 18px 16px; break-inside: avoid; }
+.optblock h3 { margin: 0; font: 600 18px var(--body); display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.optblock h3 small { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.optblock p { margin: 8px 0 0; font-size: 15px; max-width: none; }
+.optblock .fit { color: var(--muted); }
+.optblock .refs { font: 500 13px var(--mono); color: var(--muted); margin-top: 10px; }
 
 /* page heading */
 .pagehead { margin: 28px 0 8px; }
@@ -294,7 +329,7 @@ details.fix .why { color: var(--muted); font-size: 15px; }
   :root, :root[data-theme] { --paper: #fff; --ink: #1a1a1a; --muted: #555; --rule: #bbb; --mask: #7a4300; --gold: #6b4c0e;
     --panel: #f3f0ea; --on-mask: #fff; --yes: #2f5f22; --no: #9a3020; --part: #7a4300; --sheet: #fff; color-scheme: light; }
   body { font-size: 10.5pt; line-height: 1.45; background: #fff; }
-  .topbar, body::before, .pager, .gamenav, .railwrap, .narrow, .done, .actions, .noprint { display: none !important; }
+  .topbar, body::before, .pager, .gamenav, .railwrap, .printlinks, .narrow, .done, .actions, .noprint { display: none !important; }
   .wide { display: block !important; }
   .wrap { padding: 0; max-width: none; }
   .js .gamepanel[hidden] { display: block; }

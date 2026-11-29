@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="../manual.css?v=c940a18e">
-<link rel="stylesheet" href="../guide.css?v=8f9d653b">
+<link rel="stylesheet" href="../guide.css?v=0b00e5d9">
 <link rel="stylesheet" href="guide.css?v=dfd421e5">
 </head>
 <body>
@@ -23,14 +23,23 @@
 <script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })(); addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true)); (() => { const d = new Date(), y = d.getFullYear(), t = 22 + (11 - new Date(y, 10, 1).getDay()) % 7; if (/[?&]festive\b/.test(location.search) || (d >= new Date(y, 10, t + 1) && d < new Date(y, 11, 31))) document.querySelectorAll("img[data-festive]").forEach(i => { i.src = i.dataset.festive; }); })();</script><!-- /gen:nav -->
 <main class="wrap">
 
-  <section class="hero">
-    <div class="hero-text">
+  <section class="cover">
+    <div>
+      <p class="eyebrow">User guide · AB-W80J Mk II · rev <!-- gen:rev -->X2<!-- /gen:rev --></p>
       <h1>Williams JAMMA Bench</h1>
-      <p class="tag">AB-W80J Mk II · rev <!-- gen:rev -->X2<!-- /gen:rev --></p>
       <p class="lede">Run a Williams 1980–83 board set from a JAMMA test rig, a plain bench supply, or a JAMMA cabinet.</p>
-      <div class="actions"><a class="btn" href="build.html">Start building →</a><a class="btn ghost" href="kit-map.html">Print the kit map</a><a class="btn ghost" href="print.html">Print the whole guide</a></div>
+      <ol class="contents">
+        <li class="first"><a href="build.html"><span class="n">1</span><b>Build the kit</b><span class="go" aria-hidden="true">→</span><small>Ten steps, lowest parts first</small></a></li>
+        <li><a href="power-on.html"><span class="n">2</span><b>Before power-on</b><span class="go" aria-hidden="true">→</span><small>The RAM jumper and a first power-on</small></a></li>
+        <li><a href="setup.html"><span class="n">3</span><b>Set up</b><span class="go" aria-hidden="true">→</span><small>A rig, a bench supply or a cabinet</small></a></li>
+        <li><a href="board.html"><span class="n">4</span><b>The board</b><span class="go" aria-hidden="true">→</span><small>Every switch, jumper, light and header</small></a></li>
+        <li><a href="games.html"><span class="n">5</span><b>Supported games</b><span class="go" aria-hidden="true">→</span><small>STARTS and the controls, game by game</small></a></li>
+        <li><a href="trouble.html"><span class="n">6</span><b>Troubleshooting</b><span class="go" aria-hidden="true">→</span><small>What you see, and what to do</small></a></li>
+      </ol>
+      <p class="printlinks"><a href="kit-map.html"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>Print the kit map <small>one sheet</small></a><a href="print.html"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>Print the whole guide</a></p>
     </div>
-    <img class="hero-img" src="board.jpg" width="1400" height="1400" alt="The AB-W80J Mk II: rows of Williams headers along the top, the coin-door switches and speaker controls in the lower half, POWER IN and VIDEO OUT above the JAMMA fingers on the bottom edge.">
+    <figure class="photo"><div class="sheet"><img src="board.jpg" width="1400" height="1400" alt="The AB-W80J Mk II: rows of Williams headers along the top, the coin-door switches and speaker controls in the lower half, POWER IN and VIDEO OUT above the JAMMA fingers on the bottom edge."></div>
+      <figcaption>the bench, built</figcaption></figure>
   </section>
 
   <h2>Supported games</h2>
@@ -55,17 +64,6 @@
     <div class="card"><h3>Power</h3><p>A JAMMA test rig <b>with −5V</b>, or a 4-rail bench supply: +5V (a few amps), +12V and −5V. All four rails are needed for the original RAM.</p></div>
     <div class="card"><h3>Leads</h3><p>A set of straight-through KK-396 (0.156") leads from the bench's headers to your board set. A cabinet's harness won't plug in: its other ends go to the cabinet's power supply, monitor, speaker and controls.</p></div>
     <div class="card"><h3>Picture and sound</h3><p>The rig's monitor and speaker, or a monitor on VIDEO OUT and an 8 Ω, 2 W speaker on a JST PH 2-pin lead.</p></div>
-  </div>
-
-  <h2>Using this guide</h2>
-  <p>New kit? Follow the pages in order. Already built? Jump straight to the page you need.</p>
-  <div class="cards">
-    <a class="card" href="build.html"><h3><span class="n">1</span>Build the kit <span class="arrow" aria-hidden="true">→</span></h3><p>Ten steps, lowest parts first, each with a picture of where the parts go. Includes the printable kit map.</p></a>
-    <a class="card" href="power-on.html"><h3><span class="n">2</span>Before power-on <span class="arrow" aria-hidden="true">→</span></h3><p>The RAM jumper, the power rules and a first power-on with no boards attached.</p></a>
-    <a class="card" href="setup.html"><h3><span class="n">3</span>Set up <span class="arrow" aria-hidden="true">→</span></h3><p>On a JAMMA rig, on a bench supply, or in a cabinet. Then running a game: test mode, coins, settings.</p></a>
-    <a class="card" href="board.html"><h3><span class="n">4</span>The board <span class="arrow" aria-hidden="true">→</span></h3><p>Every switch, jumper, light and header: what it does and how to set it.</p></a>
-    <a class="card" href="games.html"><h3><span class="n">5</span>Supported games <span class="arrow" aria-hidden="true">→</span></h3><p>Pick your game: the STARTS setting and what every JAMMA control does in it.</p></a>
-    <a class="card" href="trouble.html"><h3><span class="n">6</span>Troubleshooting <span class="arrow" aria-hidden="true">→</span></h3><p>Something not right? Find what you see and what to do about it.</p></a>
   </div>
 
   <!-- gen:pager --><nav class="pager" aria-label="Pages"><span></span><a class="next" href="build.html"><small>Next</small>1 · Build the kit</a></nav><!-- /gen:pager -->
