@@ -72,6 +72,7 @@ notes = (
     '<text x="320" y="66">filament</text>'
     '<text x="60" y="410" text-anchor="end">beard</text>'
     '<text x="280" y="500">plug</text>'
+    '<g class="festive"><text x="342" y="312">festive</text><text x="352" y="342">wear</text></g>'
 )
 sketch = ('\n<g class="sketch" fill="none" stroke="#e6d9c0" stroke-linecap="round" stroke-linejoin="round">'
           f'<g class="pass1" stroke-width="2.4" filter="url(#pencil1)">{strokes}</g>'
@@ -141,6 +142,52 @@ svg = (svg[:top]
        + '\n<g class="shade-dark" filter="url(#charcoal)"><use href="#shading" stroke="#2b2420" opacity=".55"/></g>'
        + '<g class="shade-light" filter="url(#charcoal)"><use href="#shading" stroke="#e6d9c0" opacity=".35"/></g>'
        + svg[top:])
+
+
+# --- festive wear: a strand of Christmas lights draped through the beard, shown only from the day
+# after Thanksgiving to Dec 30 (the page's script adds the xmas class; ?festive forces it). The lights
+# are on the tube's circuit: the bulbs are "art" (they dim with the tube's stutters and go dark when it
+# goes out) and their glow is a "glow" (it comes and goes with the tube's). Placed by hand for this
+# logo's beard, like the labels.
+def catmull(pts):
+    """A smooth path through pts."""
+    d = f"M {pts[0][0]} {pts[0][1]}"
+    for i in range(len(pts) - 1):
+        p0, p1, p2, p3 = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, len(pts) - 1)]
+        d += (f" C {p1[0] + (p2[0] - p0[0]) / 6:.1f} {p1[1] + (p2[1] - p0[1]) / 6:.1f},"
+              f" {p2[0] - (p3[0] - p1[0]) / 6:.1f} {p2[1] - (p3[1] - p1[1]) / 6:.1f}, {p2[0]} {p2[1]}")
+    return d
+
+wires = [catmull([(84, 296), (120, 330), (160, 344), (200, 330), (240, 344), (280, 330), (318, 300)]),
+         catmull([(90, 362), (130, 386), (170, 394), (210, 384), (250, 394), (290, 380), (314, 360)])]
+colors = ("#ff4b3e", "#ffb347", "#46d47a", "#4aa8ff", "#ffe9b0")   # red, amber, green, blue, warm white
+bulbs = [(120, 330, 0), (160, 344, 1), (200, 330, 2), (240, 344, 3), (280, 330, 0),   # (x, y on the wire, color)
+         (130, 386, 3), (170, 394, 2), (250, 394, 1), (290, 380, 4)]
+c7 = "M 0 5 C 4 5.5, 5.5 8, 5.5 12 C 5.5 16, 3 20, 0 23 C -3 20, -5.5 16, -5.5 12 C -5.5 8, -4 5.5, 0 5 Z"   # a C7 bulb below its socket
+glows, lamps, outline = "", "", ""
+for i, (x, y, c) in enumerate(bulbs):
+    turn = f'transform="translate({x} {y}) rotate({-18 if i % 2 else 18})"'   # bulbs hang alternately left and right
+    glows += f'<circle cx="{x}" cy="{y + 12}" r="13" fill="{colors[c]}"/>'
+    lamps += (f'<g {turn}><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1f3a24"/>'
+              f'<path d="{c7}" fill="{colors[c]}"/>'
+              f'<ellipse cx="-1.8" cy="15" rx="1.3" ry="3" fill="#fff" fill-opacity=".7" stroke="none"/></g>')
+    outline += f'<g {turn}><path pathLength="1" d="{c7}"/></g>'
+svg = svg.replace("</defs>", '<filter id="bulbglow" x="-100%" y="-100%" width="300%" height="300%">'
+                  '<feGaussianBlur stdDeviation="5"/></filter></defs>', 1)
+lights = ('\n<g class="festive">'
+          '<g class="glow" clip-path="url(#c-beard)" opacity=".75" filter="url(#bulbglow)">' + glows + '</g>'
+          '<g class="art" stroke="#2b2420" stroke-width="2.5" stroke-linejoin="round">'
+          '<g clip-path="url(#c-beard)" fill="none" stroke="#1f3a24" stroke-width="3">'   # the wire tucks in at the beard's edges
+          + "".join(f'<path d="{w}"/>' for w in wires) + '</g>' + lamps + '</g>'
+          # the label's arrow is drawn over the beard so it reaches a bulb
+          '<g class="sketch" fill="none" stroke="#e6d9c0" stroke-width="1.6" stroke-linecap="round" filter="url(#pencil1)">'
+          '<g class="guides"><path d="M 336 318 Q 310 318 292 338"/><path d="M 293 327 L 292 338 L 302 333"/></g></g></g>')
+top = svg.index('<g class="shade-light"'); top = svg.index("</g>", top) + 4
+svg = svg[:top] + lights + svg[top:]
+festive_sketch = '<g class="festive">' + "".join(f'<path pathLength="1" d="{w}"/>' for w in wires) + outline + '</g>'
+for g in ('<g class="pass1" stroke-width="2.4" filter="url(#pencil1)">',
+          '<g class="pass2" stroke-width="1.6" filter="url(#pencil2)" transform="translate(2.2 -1.6) rotate(.6 200 280)">'):
+    svg = svg.replace(g, g + festive_sketch, 1)
 
 p = os.path.join(HERE, "index.html"); html = open(p).read()
 html = re.sub(r"(<!-- logo:start[^>]*-->\n).*?(<!-- logo:end -->)", lambda m: m.group(1) + svg + "\n" + m.group(2), html, flags=re.S)

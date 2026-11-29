@@ -57,6 +57,11 @@ fades in over it. After that the stutters only dim the tube, and every 15 to 35 
 so check them by eye if the logo changes. All of the motion is switched off for visitors whose
 system asks for reduced motion: they see the lit tube with its labels.
 
+**Festive wear:** from the day after Thanksgiving to Dec 30 a strand of Christmas lights hangs in the beard, with a
+"festive wear" label. The lights are on the tube's circuit: they come on with it, flicker with its stutters and go dark
+in an outage. `update_logo.py` draws them (hidden the rest of the year) and the page's script switches them on by
+date. Open the page with `?festive` on the address to see them any time.
+
 The text is set in Saira and the sketch labels in Nanum Pen Script (both from Google Fonts); the wordmark in the logo stays Fraunces. A film-grain and vignette overlay (CSS, no image files) sits over the whole page.
 
 ## Ideas for later
