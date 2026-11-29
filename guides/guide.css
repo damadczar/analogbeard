@@ -20,7 +20,7 @@ p, li { max-width: 66ch; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
 .topbar .bar { display: flex; gap: 16px; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto;
   min-height: 72px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
-.topbar .home { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); min-width: 0; }
+.topbar .home { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); min-width: 0; min-height: 44px; }
 .topbar .mark { width: 38px; height: 50px; flex: none; }
 .topbar .name { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .topbar .ab { font: 800 19px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; color: #ffb347; white-space: nowrap; }
@@ -35,7 +35,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 .pagemenu { position: relative; flex: none; }
 .pagemenu summary { list-style: none; cursor: pointer; display: flex; gap: 8px; align-items: center; padding: 9px 14px;
-  border: 1px solid #4a3c32; border-radius: 8px; font-size: 15px; font-weight: 600; color: #f3e6cf; background: #3a2d24; white-space: nowrap; }
+  border: 1px solid #4a3c32; border-radius: 8px; font-size: 15px; font-weight: 600; color: #f3e6cf; background: #3a2d24; white-space: nowrap; min-height: 44px; box-sizing: border-box; }
 .pagemenu summary::-webkit-details-marker { display: none; }
 .pagemenu summary b { font-weight: inherit; display: flex; gap: 8px; align-items: center; }
 .pagemenu summary .short { display: none; }
@@ -133,7 +133,7 @@ figcaption b { color: var(--ink); }
 :root { --graphite: #3b3430; --sheet: #f4ecdc; --pen: "Nanum Pen Script", "Bradley Hand", cursive; --rail-top: 0px; }
 /* the build page's step chips: a strip directly under the banner, chips right-aligned; when the banner scrolls away
    the strip sticks to the top of the screen (owner, 2026-11-28) */
-.railwrap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 12; height: 52px;
+.railwrap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 12; min-height: 52px;
   background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
 .railwrap.stuck { box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
 .railin { max-width: 1040px; height: 100%; margin: 0 auto; display: flex; justify-content: flex-end;
@@ -141,13 +141,12 @@ figcaption b { color: var(--ink); }
 .steprail { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .steprail ol { order: 2; display: flex; gap: 6px; list-style: none; margin: 0; padding: 4px; overflow-x: auto; min-width: 0; }
 .steprail a { position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 5px;
-  text-decoration: none; font: 600 14px var(--mono); color: #1c1714; background: var(--c); opacity: .45; }
-.steprail a:hover, .steprail a[aria-current], .steprail a.ok { opacity: 1; }
+  text-decoration: none; font: 600 14px var(--mono); color: #1c1714; background: var(--c); }
 .steprail a[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
 .steprail a.ok::after { content: "✓"; position: absolute; right: -5px; top: -7px; font: 700 12px/16px var(--body); width: 16px; height: 16px;
   border-radius: 50%; background: var(--ink); color: var(--paper); text-align: center; }
 .steprail .now { order: 1; font: 600 15px var(--body); color: var(--muted); white-space: nowrap; }
-@media (max-width: 640px) { .steprail .now { display: none; } .steprail ol { gap: 4px; padding: 4px 2px; } .steprail a { width: 28px; height: 30px; font-size: 13px; } }
+@media (max-width: 640px) { .steprail .now { display: none; } .steprail ol { gap: 3px; padding: 4px 2px; } .steprail a { width: 32px; height: 40px; font-size: 13px; } }
 
 /* in the page: the steps as a contents list */
 ol.stepindex { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 40px; }
@@ -191,7 +190,7 @@ html { scroll-padding-top: calc(var(--rail-top) + 74px); }
 /* the tip: the one thing to get right in this step */
 .tip { margin: 0 0 18px; padding: 12px 16px; border-left: 4px solid var(--step); background: color-mix(in srgb, var(--ink) 4%, transparent);
   font-size: 15.5px; max-width: none; }
-.sketch { background: var(--sheet); border-radius: 3px; padding: 6px; max-width: 300px; margin: 0 0 18px auto; }
+.sketch { background: var(--sheet); border-radius: 3px; padding: 6px; box-shadow: 0 1px 0 #fff3 inset, 0 10px 28px #0006; max-width: 300px; margin: 0 0 18px auto; }
 .sketch svg { display: block; width: 100%; height: auto; }
 .sketch .sk { stroke: var(--graphite); stroke-width: 1.4; }
 .sketch .sk.thin { stroke-width: 1; }
@@ -202,7 +201,7 @@ html { scroll-padding-top: calc(var(--rail-top) + 74px); }
 /* the list to tick */
 h3.grp { margin: 22px 0 4px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font: 600 13px var(--mono);
   letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-h3.grp small { font: inherit; letter-spacing: 0; text-transform: none; opacity: .85; }
+h3.grp small { font: inherit; letter-spacing: 0; text-transform: none; }
 .stepside > h3.grp:first-of-type { margin-top: 0; }
 ul.parts { list-style: none; margin: 0; padding: 0; }
 ul.parts li { border-top: 1px solid var(--rule); }
@@ -227,7 +226,7 @@ ul.parts .bands { width: 64px; height: 18px; }
 table.parts { min-width: 0; font-size: 14px; }
 table.parts td small { display: block; font-size: 12px; line-height: 1.4; }
 table.parts td.ref { font-weight: 600; white-space: normal; }
-.opt { display: inline-block; margin-left: 6px; font: 600 11px var(--mono); letter-spacing: .04em; text-transform: uppercase;
+.opt { display: inline-block; margin-left: 6px; font: 600 12px var(--mono); letter-spacing: .04em; text-transform: uppercase;
   color: var(--gold); border: 1px dashed var(--gold); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
 table.bom { font-size: 13px; }
 details.more { margin-top: 28px; border: 1px solid var(--rule); border-radius: 10px; padding: 0 16px; }
@@ -242,10 +241,10 @@ details.more .scroll { margin-bottom: 14px; }
 ol.keys { list-style: none; padding: 0; margin: 12px 0 0; counter-reset: k; display: grid; gap: 6px; font-size: 15px; }
 ol.keys li { counter-increment: k; display: flex; gap: 10px; align-items: center; }
 ol.keys li::before { content: counter(k, upper-alpha); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--ink); color: var(--paper); font: 700 11px var(--mono); }
+  background: var(--ink); color: var(--paper); font: 700 12px var(--mono); }
 ol.steps li { margin-bottom: 8px; }
 .k { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink);
-  color: var(--paper); font: 700 11px var(--mono); vertical-align: 1px; margin: 0 2px; }
+  color: var(--paper); font: 700 12px var(--mono); vertical-align: 1px; margin: 0 2px; }
 ul.leads { padding-left: 20px; }
 ul.leads li { margin: 3px 0; }
 
@@ -274,7 +273,7 @@ details.fix .why { color: var(--muted); font-size: 15px; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 64px; }
 .pager a { display: block; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; text-decoration: none;
   color: var(--ink); font-weight: 600; }
-.pager a small { display: block; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pager a small { display: block; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pager a.next { text-align: right; grid-column: 2; }
 .pager a:hover { border-color: var(--mask); }
 

@@ -13,15 +13,15 @@
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
-  --paper: #f6eedd; --ink: #2a211b; --muted: #6e604e; --rule: #dccfb7; --mask: #9c5800; --gold: #7a5a14;
+  --paper: #f6eedd; --ink: #2a211b; --muted: #6e604e; --rule: #dccfb7; --mask: #8a4d00; --gold: #7a5a14;
   --panel: #efe3cc; --on-mask: #f6eedd; --screen: #1c1714; --phosphor: #ffcf87; --phosphor-dim: #b8915a;
   --alarm: #f0a070; --oled-on: #dcecff; --oled-off: #07090c; --oled-bezel: #2a211b;
-  --yes: #3d6b2c; --no: #a3402f; --part: #9c5800; color-scheme: light } }
+  --yes: #3d6b2c; --no: #93382a; --part: #8a4d00; color-scheme: light } }
 :root[data-theme="light"] {
-  --paper: #f6eedd; --ink: #2a211b; --muted: #6e604e; --rule: #dccfb7; --mask: #9c5800; --gold: #7a5a14;
+  --paper: #f6eedd; --ink: #2a211b; --muted: #6e604e; --rule: #dccfb7; --mask: #8a4d00; --gold: #7a5a14;
   --panel: #efe3cc; --on-mask: #f6eedd; --screen: #1c1714; --phosphor: #ffcf87; --phosphor-dim: #b8915a;
   --alarm: #f0a070; --oled-on: #dcecff; --oled-off: #07090c; --oled-bezel: #2a211b;
-  --yes: #3d6b2c; --no: #a3402f; --part: #9c5800; color-scheme: light }
+  --yes: #3d6b2c; --no: #93382a; --part: #8a4d00; color-scheme: light }
 .brand img { width: 240px; max-width: 70%; height: auto; display: block; margin: 0 0 18px -6px; }
 .logo-light { display: none !important; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .logo-dark { display: none !important; }
