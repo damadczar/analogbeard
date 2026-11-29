@@ -176,6 +176,7 @@ html { scroll-padding-top: calc(var(--rail-top) + 74px); }
 /* the paper sheet and the pencil */
 .sheet { background: var(--sheet); border-radius: 3px; padding: 6px; box-shadow: 0 1px 0 #fff3 inset, 0 10px 28px #0006; }
 .sheet + .sheet { margin-top: 14px; }
+.sheet.detail { max-width: 420px; }
 .sheet svg.pfig { display: block; width: 100%; height: auto; }
 .pen { font-family: var(--pen); fill: var(--graphite); }
 .lead { fill: none; stroke: var(--graphite); stroke-width: .28; stroke-linecap: round; }
