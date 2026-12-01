@@ -397,3 +397,46 @@ body:has(> .bench) .railwrap { background: var(--paper); backdrop-filter: none; 
   .insection li + li::before { content: none; }
   .insection li:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 10px 0 8px; }
 }
+
+/* Board: each zone's picture across the sheet, then its text and charts */
+.zone figure.setfig { margin-top: 14px; }
+.zone .setfig + p, .zone .setfig + table { margin-top: 16px; }
+table.chart code { font: 600 14px var(--mono); background: none; padding: 0; }
+table.chart.pins { width: auto; min-width: 320px; }
+table.chart.pins td:first-child { font: 600 15px var(--mono); width: 64px; }
+table.chart.pins { width: 100%; max-width: 440px; min-width: 0; }
+
+/* a cross-reference, as a service manual points from a remedy to where the part is described: "→ Board 4" */
+a.xref { display: inline-flex; align-items: center; min-height: 32px; margin-left: 4px; font: 600 12.5px var(--mono); letter-spacing: .04em;
+  color: var(--mask); text-decoration: none; white-space: nowrap; }
+a.xref::before { content: "→\2009"; }
+a.xref:hover { text-decoration: underline; }
+@media print { a.xref { color: inherit; min-height: 0; } }
+
+/* paper: the pencil drawings straight on the white page, no cream card or border (owner, 2026-11-30) */
+@media print {
+  .sheet, .sketch { border: 0 !important; outline: 0 !important; background: none !important; padding: 0 !important; }
+  .sheet svg.pfig > rect:first-of-type, .tourplate svg > rect:first-of-type { fill: transparent; }
+}
+
+/* Games: the games as a binder's divider tabs across the top of the chart (a phone keeps its menu); STARTS set as a
+   switch setting; the controls chart in the charts' style */
+@media screen and (min-width: 900px) {
+  .gamesplit { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .gamenav { position: static; }
+  .gamelist { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--ink); }
+  .gamelist a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; background: var(--tab); color: var(--tab-ink);
+    font: 500 14px var(--body); }
+  .gamelist a:hover { background: #e6d8ba; color: var(--ink); }
+  .gamelist a[aria-current] { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .gamepanel h3 { margin-top: 22px; }
+}
+.gamesel select { border-radius: 0; background: var(--paper); border-color: var(--ink); min-height: 44px; }
+.gamepanel h3 { font: 800 28px/1.1 var(--display); }
+.gamepanel .starts { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; background: none; border: 0; border-radius: 0;
+  padding: 0; font: 600 14px var(--mono); }
+.gamepanel .starts::before { content: "SET"; font: 600 12px var(--mono); letter-spacing: .14em; color: var(--muted); }
+.gamepanel table thead th, table.door thead th { border-bottom: 2px solid var(--ink); }
+.gamepanel table td, table.door td { padding: 9px 14px 9px 0; }
+.gamepanel table td.ref, table.door td.ref { font: 500 14px var(--mono); }
+#notes ~ .tip { margin: 16px 0 0; max-width: 66ch; }

@@ -4,7 +4,7 @@
 @page { size: letter landscape; margin: 0.35in; }
 :root { --ink: #1c1714; --muted: #6e604e; --rule: #dccfb7; --accent: #9c5800; color-scheme: light; }
 * { box-sizing: border-box; }
-html { background: #e9e2d4; }
+html { background: radial-gradient(1200px 700px at 25% 0%, #2b221c 0%, #1c1714 70%) fixed #1c1714; }   /* the sheet on the bench, like the guide's pages */
 body { margin: 0; color: var(--ink); font: 9pt/1.35 "Saira", "Helvetica Neue", Arial, sans-serif; }
 .sheet { width: 10.3in; height: 7.8in; margin: 24px auto; background: #fffdf7; padding: 0.25in;
   box-shadow: 0 2px 18px rgba(0,0,0,.18); display: grid; grid-template-columns: 6.95in 1fr; grid-template-rows: auto 1fr;
