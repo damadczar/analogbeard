@@ -297,6 +297,16 @@ ol.steps li { margin-bottom: 8px; }
   color: var(--paper); font: 700 12px var(--mono); vertical-align: 1px; margin: 0 2px; }
 ul.leads { padding-left: 20px; }
 ul.leads li { margin: 3px 0; }
+/* the bench leads: a pencil drawing of each lead beside what it is, ruled entries (Mk II Set up) */
+ul.leadset { list-style: none; padding: 0; margin: 18px 0 0; }
+ul.leadset > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 28px; border-top: 1px solid var(--rule); padding: 14px 0 16px; }
+@media (min-width: 640px) { ul.leadset > li { grid-template-columns: 280px minmax(0, 1fr); align-items: start; } }
+ul.leadset .sketch { margin: 0; max-width: 280px; }
+ul.leadset h3 { margin: 0 0 4px; font: 600 17px/1.3 var(--body); }
+ul.leadset p { margin: 0; font-size: 15px; color: var(--muted); }
+ul.leadset p + p { margin-top: 4px; }
+p.need { margin: 6px 0 0; }
+.connect { max-width: 760px; }
 
 /* the board tour */
 .zone { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--rule); }
@@ -370,7 +380,7 @@ table.codes td:first-child { padding-right: 18px; }
   .js .gamepanel[hidden] { display: block; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .bfig, .mapfig, .sheet, .sketch { box-shadow: none; border: 1px solid #999; }
-  .sheet, .sketch, .tip, .card, ul.parts li, .fix, figure:not(.pics) { break-inside: avoid; }
+  .sheet, .sketch, .tip, .card, ul.parts li, ul.leadset > li, .fix, figure:not(.pics) { break-inside: avoid; }
   h2, h3, .step .eyebrow, .step .count { break-after: avoid; }
   .step { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
   .stepbody { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 7mm; margin-top: 4mm; }
