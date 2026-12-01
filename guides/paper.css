@@ -293,3 +293,41 @@ main table:not(.titleblock) thead th { font: 600 12px var(--mono); letter-spacin
 @media screen { .pager.runfoot a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; } }
 @media print { .titleblock tr:has(.printlinks) { display: none; } .cover .photo img { transform: none; } }
 @media print { table.chart .m, table.chart td.m, .sw { font-size: 9pt; } }
+
+/* Options (owner, 2026-11-30): each a dashed box with OPTION set into its top edge and its pencil mark; a line to tick,
+   Fitting it or Skipping it, kept with the build ticks. In the steps the option's group carries the same mark and folds
+   to one line when skipped. On paper: the empty brackets, every group printed. */
+.options { gap: 28px; margin-top: 26px; }
+.optbox { position: relative; border: 1.5px dashed var(--ink); padding: 22px 20px 14px; break-inside: avoid; }
+.optbox .stamp { position: absolute; top: -11px; left: 14px; background: var(--paper); padding: 0 8px; display: flex; gap: 8px;
+  align-items: center; font: 700 12px/20px var(--mono); letter-spacing: .16em; color: var(--ink); }
+.mk { font: 26px/1 var(--pen); color: var(--graphite); letter-spacing: 0; font-weight: 400; }
+.optbox h3 { font: 800 24px/1.1 var(--display); margin: 0; }
+.optbox p { margin: 10px 0 0; font-size: 16px; max-width: none; }
+.optbox .when { color: var(--muted); } .optbox .when b { color: var(--ink); font-weight: 600; }
+.optbox .refs { margin-top: 14px; font: 500 13.5px/1.6 var(--mono); color: var(--muted); }
+.optbox .refs b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.decide { margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--rule); display: flex; gap: 4px 22px; flex-wrap: wrap; }
+.decide label { position: relative; display: flex; align-items: center; cursor: pointer; font-size: 16px; min-height: 44px; }
+.decide input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.decide .br { position: relative; display: inline-block; width: 34px; font: 500 17px var(--mono); }
+.decide .br::before { content: "(\2002)"; white-space: pre; }
+.decide input:checked + .br::after { content: "\2713"; position: absolute; left: 7px; top: -12px; font: 32px/1 var(--pen); color: var(--graphite); }
+.decide input:focus-visible + .br { outline: 2px solid var(--mask); outline-offset: 2px; }
+.optbox.skip { border-color: var(--rule); }
+.optbox.skip :is(h3, p) { opacity: .55; }
+.optgrp { border: 1.5px dashed var(--ink); padding: 2px 14px 4px; margin-top: 18px; }
+.optgrp h3.grp { margin-top: 6px; border-bottom: 1px dashed var(--muted); align-items: center; }
+.optgrp h3.grp .mk { font-size: 24px; margin-right: 8px; }
+.optgrp ul.parts.option li { border-top-style: solid; } .optgrp ul.parts.option li:first-child { border-top: 0; }
+.optgrp ul.parts.option li:last-child { border-bottom: 0; }
+.optgrp.skipped { border-color: var(--rule); }
+.optgrp.skipped h3.grp { border: 0; color: var(--muted); padding-bottom: 2px; }
+.optgrp.skipped ul.parts { display: none; }
+.gnote button { font: inherit; background: none; border: 0; padding: 0; color: var(--mask); text-decoration: underline; cursor: pointer; min-height: 24px; }
+@media print {
+  .optgrp.skipped ul.parts { display: block; } .optgrp.skipped, .optbox.skip { border-color: var(--ink); }
+  .optbox.skip :is(h3, p) { opacity: 1; } .decide input:checked + .br::after { content: none; }
+}
+.optgrp h3.grp { justify-content: flex-start; } .optgrp h3.grp .gnote { margin-left: auto; }
+dl.feats dt a { min-height: 44px; align-items: center; } dl.feats > div { padding-top: 2px; }
