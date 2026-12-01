@@ -331,3 +331,38 @@ main table:not(.titleblock) thead th { font: 600 12px var(--mono); letter-spacin
 }
 .optgrp h3.grp { justify-content: flex-start; } .optgrp h3.grp .gnote { margin-left: auto; }
 dl.feats dt a { min-height: 44px; align-items: center; } dl.feats > div { padding-top: 2px; }
+
+/* Assembly's step bar (guidekit step_bar), in place of the ten chips: the step on screen, its colour, back / next */
+.railin { justify-content: stretch; }
+.stepbar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; position: relative; }
+.stepbar .sq { width: 12px; height: 12px; flex: none; background: var(--c, #ccc); outline: 1px solid #0004; }
+.stepbar details { flex: 1; min-width: 0; }
+.stepbar summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; }
+.stepbar summary::-webkit-details-marker { display: none; }
+.stepbar .of { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.stepbar .num { display: none; font: 600 13px var(--mono); color: var(--muted); }
+.stepbar .name { font: 600 16px var(--body); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.stepbar summary::after { content: "▾"; font-size: 12px; color: var(--muted); }
+.stepbar .okmark { font: 24px/1 var(--pen); color: var(--graphite); }
+.stepbar ol.steplist { position: absolute; left: 0; top: calc(100% + 1px); z-index: 30; list-style: none; margin: 0; padding: 6px 0;
+  min-width: 300px; max-height: 70vh; overflow-y: auto; background: var(--paper); border: 1px solid var(--ink); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.stepbar ol.steplist a { position: static; display: grid; grid-template-columns: 12px 26px 1fr 18px; gap: 8px; align-items: center; width: auto; height: auto;
+  min-height: 44px; padding: 0 14px; background: none; outline: 0; border-radius: 0; text-decoration: none; color: var(--ink); font: 500 15px var(--body); }
+.stepbar ol.steplist a::after { content: none; }
+.stepbar ol.steplist a:hover { background: #0000000a; }
+.stepbar ol.steplist a .n { font: 600 13px var(--mono); color: var(--muted); }
+.stepbar ol.steplist a[aria-current] { font-weight: 700; outline: 0; }
+.stepbar ol.steplist a.ok .d::after { content: "✓"; font: 22px/1 var(--pen); color: var(--graphite); }
+.stepbar .arrows { display: flex; gap: 4px; flex: none; }
+.stepbar .arrows a { display: grid; place-items: center; width: 44px; height: 40px; border: 1px solid var(--rule); font: 600 18px var(--mono);
+  color: var(--ink); text-decoration: none; }
+.stepbar .arrows a:hover { border-color: var(--ink); }
+.stepbar .arrows a.off { opacity: .3; pointer-events: none; }
+@media screen and (max-width: 640px) { .stepbar .of { display: none; } .stepbar .num { display: inline; } }
+/* a phone: the page's name is in the tab strip and the title, so not in the running head or the menu button too */
+@media screen and (max-width: 1099.98px) {
+  body:has(> .bench) .runhead { display: none; }
+  body:has(> .bench) .pagemenu summary .cur { display: none; } body:has(> .bench) .pagemenu summary .short { display: flex; }
+}
+body:has(> .bench) .railwrap { background: var(--paper); backdrop-filter: none; }
+.stepbar .arrows a.off { opacity: 1; visibility: hidden; }

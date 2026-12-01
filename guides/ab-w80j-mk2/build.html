@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="../manual.css?v=00f89664">
 <link rel="stylesheet" href="../guide.css?v=97206ec9">
-<link rel="stylesheet" href="../paper.css?v=edb48427">
+<link rel="stylesheet" href="../paper.css?v=66a63681">
 <link rel="stylesheet" href="guide.css?v=6b4ba4db">
 <script>document.documentElement.classList.add("js")</script>
 <!-- /gen:head --></head>
@@ -29,7 +29,7 @@
     <details class="pagemenu"><summary aria-label="Pages in this guide"><b class="cur"><span>1</span>Assembly</b><b class="short">Pages</b><i aria-hidden="true">☰</i></summary><ol><li class="menutools"><form class="search" role="search"><input type="search" name="q" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><a class="sitelink" href="https://analogbeard.com/">analogbeard.com</a></li><li><a href="index.html"><span>0</span>Intro</a></li><li><a href="build.html" aria-current="page"><span>1</span>Assembly</a></li><li><a href="power-on.html"><span>2</span>Checkout</a></li><li><a href="setup.html"><span>3</span>Hookup</a></li><li><a href="games.html"><span>4</span>Games</a></li><li><a href="board.html"><span>5</span>Board</a></li><li><a href="trouble.html"><span>6</span>Faults</a></li><li><a href="leads.html"><span>7</span>Making the leads</a></li></ol></details>
   </div>
 </header>
-<div class="railwrap"><div class="railin"><nav class="steprail" aria-label="Build steps"><ol><li><a href="#step-1" style="--c:#f7d154" title="Resistors">1</a></li><li><a href="#step-2" style="--c:#8fd18a" title="Diodes">2</a></li><li><a href="#step-3" style="--c:#7fb2e5" title="IC socket and capacitor">3</a></li><li><a href="#step-4" style="--c:#bf9be0" title="Jumper headers">4</a></li><li><a href="#step-5" style="--c:#f4a173" title="Transistors">5</a></li><li><a href="#step-6" style="--c:#ee8fa3" title="LEDs and fuses">6</a></li><li><a href="#step-7" style="--c:#63c7b8" title="Switches and volume">7</a></li><li><a href="#step-8" style="--c:#d8c08a" title="Speaker plug and the −12V module">8</a></li><li><a href="#step-9" style="--c:#a6b4c8" title="Connectors (KK-396 unless noted)">9</a></li><li><a href="#step-10" style="--c:#d0d0d0" title="Chip, shunts and plug (no soldering)">10</a></li></ol><span class="now" aria-live="polite"></span></nav></div></div>
+<div class="railwrap"><div class="railin"><nav class="stepbar" aria-label="Build steps" style="--c:#f7d154"><i class="sq" aria-hidden="true"></i><details><summary><span class="of">Step 1 of 10</span><span class="num">1/10</span><span class="name">Resistors</span><span class="okmark" aria-hidden="true"></span></summary><ol class="steplist"><li><a href="#step-1" style="--c:#f7d154"><i class="sq" aria-hidden="true"></i><span class="n">1</span><span class="t">Resistors</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-2" style="--c:#8fd18a"><i class="sq" aria-hidden="true"></i><span class="n">2</span><span class="t">Diodes</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-3" style="--c:#7fb2e5"><i class="sq" aria-hidden="true"></i><span class="n">3</span><span class="t">IC socket and capacitor</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-4" style="--c:#bf9be0"><i class="sq" aria-hidden="true"></i><span class="n">4</span><span class="t">Jumper headers</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-5" style="--c:#f4a173"><i class="sq" aria-hidden="true"></i><span class="n">5</span><span class="t">Transistors</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-6" style="--c:#ee8fa3"><i class="sq" aria-hidden="true"></i><span class="n">6</span><span class="t">LEDs and fuses</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-7" style="--c:#63c7b8"><i class="sq" aria-hidden="true"></i><span class="n">7</span><span class="t">Switches and volume</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-8" style="--c:#d8c08a"><i class="sq" aria-hidden="true"></i><span class="n">8</span><span class="t">Speaker plug and the −12V module</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-9" style="--c:#a6b4c8"><i class="sq" aria-hidden="true"></i><span class="n">9</span><span class="t">Connectors (KK-396 unless noted)</span><span class="d" aria-hidden="true"></span></a></li><li><a href="#step-10" style="--c:#d0d0d0"><i class="sq" aria-hidden="true"></i><span class="n">10</span><span class="t">Chip, shunts and plug (no soldering)</span><span class="d" aria-hidden="true"></span></a></li></ol></details><span class="arrows"><a class="prev" href="#step-1" aria-label="Previous step">‹</a><a class="next" href="#step-2" aria-label="Next step">›</a></span></nav></div></div>
 <script src="../guide-search.js?v=2b14833a" defer></script>
 <script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })(); (() => { const t = document.querySelector(".topbar"), tabs = t && t.querySelector(".tabs"), home = t && t.querySelector(".home .name"); if (!tabs || !home) return; const fit = () => { t.classList.remove("crowded"); if (getComputedStyle(tabs).display === "none") return; if (tabs.getBoundingClientRect().left < home.getBoundingClientRect().right + 16 || home.scrollWidth > home.clientWidth + 1 || tabs.scrollWidth > tabs.clientWidth + 1) t.classList.add("crowded"); }; fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit); })(); addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true)); (() => { const d = new Date(), y = d.getFullYear(), t = 22 + (11 - new Date(y, 10, 1).getDay()) % 7; if (/[?&]festive\b/.test(location.search) || (d >= new Date(y, 10, t + 1) && d < new Date(y, 11, 31))) document.querySelectorAll("img[data-festive]").forEach(i => { i.src = i.dataset.festive; }); })();</script><!-- /gen:nav -->
 <main class="wrap"><!-- gen:runhead --><div class="runhead"><a href="index.html">AB-W80J Mk II · User guide</a><span>Assembly</span></div><!-- /gen:runhead -->
@@ -251,7 +251,25 @@
   const KEY = 'ab-w80j-mk2-x2:build';
   let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
   const boxes = [...document.querySelectorAll("main input[data-k]")];   // the steps' ticks and "Before you start"
-  const index = [...document.querySelectorAll(".stepindex li")], rail = [...document.querySelectorAll(".steprail a")];
+  const index = [...document.querySelectorAll(".stepindex li")], rail = [...document.querySelectorAll(".steprail a, .steplist a")];
+  const bar = document.querySelector(".stepbar"), steps = [...document.querySelectorAll(".step")];
+  let cur = 0;
+  function showBar() {   // the paper layout's step bar: this step's name, colour, tick, and back / next
+    if (!bar || !rail[cur]) return;
+    const a = rail[cur], n = rail.length;
+    bar.style.setProperty("--c", a.style.getPropertyValue("--c"));
+    bar.querySelector(".of").textContent = `Step ${cur + 1} of ${n}`;
+    bar.querySelector(".num").textContent = `${cur + 1}/${n}`;
+    bar.querySelector(".name").textContent = a.querySelector(".t").textContent;
+    bar.querySelector(".okmark").textContent = a.classList.contains("ok") ? "✓" : "";
+    const p = bar.querySelector(".prev"), x = bar.querySelector(".next");
+    p.href = `#step-${Math.max(1, cur)}`; p.classList.toggle("off", cur === 0);
+    x.href = `#step-${Math.min(n, cur + 2)}`; x.classList.toggle("off", cur === n - 1);
+  }
+  if (bar) { const d = bar.querySelector("details");
+    bar.querySelector("ol").addEventListener("click", () => { d.open = false; });
+    document.addEventListener("click", e => { if (d.open && !bar.contains(e.target)) d.open = false; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") d.open = false; }); }
   const OKEY = KEY.replace(/:build$/, ":options");
   let chose = {}; try { chose = JSON.parse(localStorage.getItem(OKEY) || "{}"); } catch (e) {}
   function options() {
@@ -277,6 +295,7 @@
       if (index[i]) index[i].classList.toggle("ok", ok);
       if (rail[i]) rail[i].classList.toggle("ok", ok);
     });
+    showBar();
   }
   boxes.forEach(b => { b.checked = !!saved[b.dataset.k];
     b.addEventListener("change", () => { saved[b.dataset.k] = b.checked;
@@ -284,8 +303,9 @@
   tally();
   const now = document.querySelector(".steprail .now");
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
-    const i = [...document.querySelectorAll(".step")].indexOf(e.target);
+    const i = steps.indexOf(e.target);
     rail.forEach((a, j) => j === i ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"));
+    cur = i; showBar();
     if (now && rail[i]) now.textContent = `Step ${i + 1}: ${rail[i].title}`; } }), { rootMargin: "-40% 0px -55% 0px" });
   document.querySelectorAll(".step").forEach(s => io.observe(s));
   const wrap = document.querySelector(".railwrap");
