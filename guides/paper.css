@@ -1,0 +1,295 @@
+/* The paper layout (guidekit G.layout = "paper", owner 2026-11-30): each page of the guide is a sheet of a service
+   manual lying on the dark bench. The lockup sits on the bench beside the sheet, thumb-index tabs stand off the
+   sheet's right edge, a running head and foot frame the page. The sheet is always paper-coloured (light in a dark
+   room too: the bench around it stays dark). On a phone the sheet runs edge to edge under a slim dark bar, the tabs a
+   strip across its top. Loaded after ../guide.css by pages whose guide uses the layout; print keeps guide.css's ink
+   on white, so the frame is screen only. Rules: STYLE.md. */
+
+/* the sheet's colours, whatever the system theme: the pencil sheet's own cream, so a drawing has no edge on it */
+:root:not(#_), :root:not(#_)[data-theme] {
+  --paper: #f4ecdc; --ink: #2a211b; --muted: #6b5d4c; --rule: #d9ccb2; --mask: #8a4d00; --gold: #7a5a14;
+  --panel: #efe4cd; --on-mask: #f4ecdc; --yes: #335c25; --no: #9a2a1a; --part: #8a4d00; color-scheme: light;
+  --bench: #1c1714; --tab: #d9c9a8; --tab-ink: #5a4a38;
+}
+
+@media screen {
+  html { background: var(--bench); }
+  body:has(> .bench) { background: radial-gradient(1200px 700px at 25% 0%, #2b221c 0%, var(--bench) 70%) fixed var(--bench); }
+  body:has(> .bench)::before { display: none; }
+  main.wrap { position: relative; background: var(--paper); box-sizing: border-box; }
+
+  /* a computer: bench | sheet | tabs */
+  .bench, .thumbs { display: none; }
+  @media (min-width: 1100px) {
+    body:has(> .bench) { display: grid; grid-template-columns: 1fr 200px minmax(0, 880px) 140px 1fr; grid-template-rows: auto 1fr;
+      padding: 40px 0 80px; min-height: 100vh; box-sizing: border-box; }
+    body:has(> .bench) > .topbar { display: none; }
+    .bench { display: flex; flex-direction: column; align-items: center; grid-column: 2; grid-row: 1 / span 2; align-self: start;
+      position: sticky; top: 40px; padding: 8px 28px 0 0; text-align: center; }
+    .bench .sidehome { display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; }
+    .bench .mark { width: 96px; height: auto; }
+    .bench .word { width: 160px; height: auto; }
+    .bench .guidename { display: block; margin: 14px 0 22px; font: 500 12px/1.5 var(--mono); letter-spacing: .1em;
+      text-transform: uppercase; color: #b8a68c; text-decoration: none; }
+    .bench .guidename:hover { color: #f3e6cf; }
+    .bench form.search { width: 100%; }
+    .bench form.search .hits { left: 0; }
+    body:has(> .bench) > .railwrap { grid-column: 3; grid-row: 1; }
+    body:has(> .bench) > main.wrap { grid-column: 3; grid-row: 2; max-width: none; margin: 0; padding: 40px 64px 36px;
+      box-shadow: 0 1px 0 #fff8 inset, 0 30px 60px -20px rgba(0, 0, 0, .6), 0 8px 18px rgba(0, 0, 0, .35); }
+    body:has(> .bench):not(:has(> .railwrap)) > main.wrap { grid-row: 1 / span 2; }
+    .thumbs { display: flex; flex-direction: column; gap: 6px; grid-column: 4; grid-row: 1 / span 2; align-self: start;
+      position: sticky; top: 120px; margin-top: 120px; }
+    .thumbs a { display: grid; grid-template-columns: 20px auto; align-items: center; gap: 4px; width: 118px; box-sizing: border-box;
+      padding: 9px 10px 9px 12px; background: var(--tab); color: var(--tab-ink); text-decoration: none; font: 500 13px/1.2 var(--body);
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, .35); clip-path: inset(-20px -20px -20px 0); }
+    .thumbs a .n { font: 600 12px var(--mono); }
+    .thumbs a:hover { background: #e6d8ba; color: var(--ink); }
+    .thumbs a[aria-current] { background: var(--paper); color: var(--ink); font-weight: 600; width: 132px; }
+  }
+
+  /* narrower: the slim dark bar, then the tabs as a strip, then the sheet edge to edge */
+  @media (max-width: 1099.98px) {
+    body:has(> .bench) { display: flex; flex-direction: column; background: var(--paper); }
+    body:has(> .bench) > .topbar { order: 0; position: relative; z-index: 20; background: var(--bench); border-bottom: 2px solid #9c5800; box-shadow: none; }
+    .thumbs { order: 1; display: flex; gap: 4px; overflow-x: auto; padding: 14px max(16px, env(safe-area-inset-left, 0px)) 0;
+      max-width: 880px; width: 100%; box-sizing: border-box; margin: 0 auto; scrollbar-width: none; }
+    .thumbs a { flex: none; display: flex; gap: 6px; align-items: center; min-height: 44px; min-width: 34px; justify-content: center;
+      padding: 0 10px; box-sizing: border-box; background: var(--tab); color: var(--tab-ink); text-decoration: none; font: 600 13px var(--mono); }
+    .thumbs a .t { display: none; font: 600 14px var(--body); }
+    .thumbs a[aria-current] { background: var(--ink); color: var(--paper); }
+    .thumbs a[aria-current] .t { display: inline; }
+    body:has(> .bench) > .railwrap { order: 2; }
+    body:has(> .bench) > main.wrap { order: 3; width: 100%; max-width: 880px; margin: 0 auto; padding-top: 18px; }
+  }
+
+  /* the running head and foot */
+  .runhead, .pager.runfoot { display: flex; justify-content: space-between; gap: 16px; font: 500 12px/1.3 var(--mono);
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .runhead { padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+  .runhead a { color: inherit; text-decoration: none; }
+  .runhead a:hover { color: var(--mask); }
+  .pager.runfoot { margin-top: 72px; padding-top: 12px; border-top: 1px solid var(--ink); align-items: center; }
+  .pager.runfoot a { display: inline; border: 0; border-radius: 0; padding: 8px 0; color: var(--muted); }
+  .pager.runfoot a b { font: 600 15px var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .pager.runfoot a small { display: inline; font: inherit; color: inherit; }
+  .pager.runfoot a:hover b { color: var(--mask); }
+  .pager.runfoot .folio { font: 800 22px var(--display); letter-spacing: 0; color: var(--ink); }
+  @media (max-width: 640px) { .runhead a { display: none; } .pager.runfoot .folio { display: none; } }
+
+  /* the page's title: its number large and faint beside it */
+  .pagehead { margin: 40px 0 8px; }
+  .pagehead h1 { align-items: flex-end; gap: 18px; font-size: clamp(38px, 5.6vw, 58px); line-height: 1; letter-spacing: -.015em; }
+  .pagehead h1 .num { font: 800 1.6em/.78 var(--display); color: var(--ink); opacity: .14; }
+  .pagehead .lede { font-size: 19px; color: var(--muted); max-width: 48ch; margin-top: 18px; }
+  @media (max-width: 640px) { .pagehead { margin-top: 24px; } .pagehead .lede { font-size: 17px; } }
+
+  /* pictures are drawn on the page itself: no card behind them */
+  .sheet, .sketch { background: none; outline: 0; padding: 0; }
+  .sheet svg.pfig > rect:first-of-type { fill: transparent; }
+
+  /* the step chips: a strip on the sheet that sticks to the top of the screen */
+  .railwrap { background: color-mix(in srgb, var(--paper) 94%, transparent); border-bottom: 1px solid var(--rule); }
+  @media (min-width: 1100px) { .railwrap { margin-bottom: -1px; } .railin { padding: 0 64px; } }
+  .steprail a { border-radius: 0; outline: 1px solid #0003; }
+  .steprail .now { font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+
+  /* the Pages menu on the dark bar */
+  .pagemenu summary { border-radius: 0; }
+  .pagemenu ol { border-radius: 0; }
+  .pagemenu li a { border-radius: 0; }
+}
+
+/* ---- the manual's formats: on screen and on paper ---- */
+
+/* a service chart: symptom, probable cause, remedy (Faults), and every other chart: settings, readings, wire */
+table.chart { width: 100%; min-width: 0; border-collapse: collapse; margin-top: 18px; font-size: 16px; line-height: 1.5; }
+table.chart th { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; text-align: left;
+  padding: 0 14px 7px 0; border-bottom: 2px solid var(--ink); color: var(--ink); }
+table.chart td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.chart td:last-child, table.chart th:last-child { padding-right: 0; }
+table.chart td:first-child { font-weight: 600; }
+table.chart td.cause { color: var(--muted); }
+table.chart .m, table.chart td.m { font: 500 14.5px var(--mono); }
+table.chart tbody th[colspan] { font: 800 22px/1.1 var(--display); letter-spacing: 0; text-transform: none; text-align: left;
+  padding: 34px 0 10px; border-bottom: 1px solid var(--ink); }
+table.chart tbody:first-of-type tr:first-child th[colspan] { padding-top: 22px; }
+table.chart.svc td:first-child { width: 30%; } table.chart.svc td.cause { width: 27%; }
+.sw { font: 600 13.5px var(--mono); letter-spacing: .02em; white-space: nowrap; }
+@media screen and (max-width: 640px) {
+  /* a phone: each row stacks, the column named in small capitals beside its text */
+  table.chart.stack thead { display: none; }
+  table.chart.stack, table.chart.stack tbody, table.chart.stack tr, table.chart.stack td, table.chart.stack th { display: block; width: auto !important; }
+  table.chart.stack tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  table.chart.stack tr:has(> th) { padding: 0; border: 0; }
+  table.chart.stack td { border: 0; padding: 0; }
+  table.chart.stack td + td { margin-top: 6px; position: relative; padding-left: 70px; }
+  table.chart.stack td + td::before { content: attr(data-l); position: absolute; left: 0; top: 0; font: 600 10.5px/2.3 var(--mono);
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+}
+@media print {
+  table.chart { font-size: 10pt; }
+  table.chart tr { break-inside: avoid; }
+  table.chart tbody th[colspan] { font-size: 14pt; padding-top: 6mm; }
+}
+/* a chart split by a heading keeps one set of column names, at its top; the later parts name them only to a screen reader */
+table.chart.more thead th { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; }
+table.chart.more { margin-top: 6px; }
+.thumbs a .n { color: inherit; }
+table.chart tbody tr:last-child td { border-bottom: 0; }
+table.chart.closed tbody tr:last-child td { border-bottom: 1px solid var(--ink); }   /* a chart that ends the section's text */
+
+/* a small note beside a chart's entry (a gloss: "as shipped") */
+table.chart .note { display: block; font: 400 13.5px var(--body); color: var(--muted); }
+table.chart td.m .note { display: inline; margin-left: 8px; }
+
+/* CAUTION as a manual sets it: a heavy rule above, the signal word in red capitals, the hazard in bold, a rule below.
+   No box. */
+.warn { border: 0; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0 12px; margin: 24px 0;
+  max-width: none; font-size: 16px; }
+.warn::before { display: inline; margin: 0 10px 0 0; font: 700 12px var(--mono); letter-spacing: .18em; color: var(--no); }
+.warn b:first-child { display: inline; margin: 0 4px 0 0; }
+/* a pass condition, written in pencil */
+.good { font: 25px/1.2 var(--pen); color: var(--graphite); margin-top: 14px; max-width: none; }
+@media print { .good { font-size: 16pt; } .warn { border-top-width: 2pt; } }
+@media screen {
+  /* captions under a pencil drawing, in the pencil */
+  figure:has(.sheet) > figcaption { font-size: 24px; }
+  ol.steps { margin: 0; padding-left: 22px; }
+}
+table.chart td.m, table.chart th { white-space: nowrap; }
+h2 .secnum { color: var(--ink); }
+
+/* Hookup: the cable schedule, the settings charts (the letters are the picture's), what you need */
+table.chart.sched td { font-size: 15px; }
+table.chart.sched td:first-child { white-space: nowrap; }
+table.chart.setlist td.ltr { font: 26px/1 var(--pen); color: var(--graphite); width: 28px; padding-right: 8px; }
+table.chart.setlist td:nth-child(2) { white-space: nowrap; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+p.need b { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-right: 8px; }
+/* the letters in the pictures' keys: written in pencil, not stamped */
+.k { background: none; color: var(--graphite); font: 22px/1 var(--pen); width: auto; height: auto; }
+/* Appendix A: the leads in a grid */
+.leadgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px 24px; margin-top: 16px; }
+.leadfig .sketch { max-width: none; margin: 0; }
+.leadfig figcaption { font: 14px/1.3 var(--body); color: var(--ink); text-align: left; margin-top: 2px; }
+.leadfig figcaption .m { font: 500 12.5px var(--mono); color: var(--muted); }
+@media screen and (max-width: 640px) {
+  .leadgrid { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  /* the schedule on a phone: three short lines a lead */
+  table.chart.stack.sched tr { display: grid; grid-template-columns: max-content 1fr; column-gap: 10px; row-gap: 2px; }
+  table.chart.stack.sched td { padding: 0; margin: 0; }
+  table.chart.stack.sched td::before { display: none; }
+  table.chart.stack.sched td:first-child, table.chart.stack.sched td:last-child { grid-column: 1 / -1; }
+  table.chart.stack.sched td:nth-child(3)::before { display: inline; position: static; content: "→ "; font: inherit; letter-spacing: 0; color: var(--muted); }
+  table.chart.stack.sched td:nth-child(4)::after { content: "-pin"; }
+  table.chart.stack.sched td:nth-child(5)::before { display: inline; position: static; content: "· "; font: inherit; color: var(--muted); }
+  table.chart.stack.sched td:last-child { color: var(--muted); font-size: 14px; }
+  table.chart.stack.setlist td.ltr { position: absolute; left: 0; top: 12px; padding: 0; }
+  table.chart.stack.setlist tr { position: relative; padding-left: 30px; }
+  table.chart.stack.setlist td + td { padding-left: 0; } table.chart.stack.setlist td + td::before { display: none; }
+  table.chart.stack.setlist td:nth-child(2) { font-weight: 600; }
+}
+@media print { .leadgrid { grid-template-columns: repeat(3, 1fr); } .leadfig { break-inside: avoid; } }
+
+figure.setfig { max-width: 640px; margin: 18px auto 0; }
+@media screen and (max-width: 640px) {
+  table.chart.stack.closed tbody tr:last-child td { border-bottom: 0; }
+  table.chart.stack.closed tbody tr:last-child { border-bottom: 1px solid var(--ink); }
+}
+
+/* Intro: a manual's cover. The title, the board laid on the page, a title block as on an engineering drawing, the
+   contents with dotted leaders, the features keyed to the board's zones */
+.cover { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px 40px; margin: 40px 0 0; align-items: end; }
+.cover .kicker { font: 600 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.cover h1 { font: 800 clamp(44px, 7vw, 76px)/.95 var(--display); letter-spacing: -.02em; margin: 0; }
+.cover .lede { margin-top: 20px; font-size: 19px; color: var(--muted); }
+.cover .photo { margin: 0; }
+.cover .photo .sheet { padding: 0; }
+.cover .photo img { display: block; width: 100%; height: auto; }
+@media screen { .cover .photo img { box-shadow: 0 1px 0 #0002, 0 10px 24px -8px #0006; transform: rotate(1.2deg); } }
+.titleblock { grid-column: 1 / -1; width: 100%; min-width: 0; border-collapse: collapse; margin-top: 18px; border: 2px solid var(--ink); font-size: 15px; }
+.titleblock th { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 8px 10px;
+  border: 1px solid var(--ink); width: 90px; vertical-align: top; }
+.titleblock td { padding: 8px 12px; border: 1px solid var(--ink); }
+.titleblock td.m { font: 600 16px var(--mono); }
+.titleblock ul.printlinks { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; }
+.titleblock ul.printlinks li { margin: 0; }
+.titleblock ul.printlinks a { min-height: 0; padding: 0; border: 0; }
+ol.toc { list-style: none; padding: 0; margin: 10px 0 0; }
+ol.toc a { display: grid; grid-template-columns: 34px auto 1fr auto; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--rule);
+  text-decoration: none; color: var(--ink); }
+ol.toc li.first a { background: linear-gradient(90deg, #f7d15438, transparent 70%); }
+ol.toc .n { font: 600 14px var(--mono); }
+ol.toc b { font: 800 22px/1.1 var(--display); }
+ol.toc i { border-bottom: 2px dotted #0003; transform: translateY(-5px); }
+ol.toc small { font-size: 15px; color: var(--muted); }
+ol.toc a:hover b { color: var(--mask); }
+figure.tour { margin: 12px 0 0; }
+dl.feats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin: 18px 0 0; }
+dl.feats > div { padding: 12px 0; border-top: 1px solid var(--rule); break-inside: avoid; }
+dl.feats dt a { font-weight: 600; display: flex; gap: 10px; align-items: baseline; color: var(--ink); text-decoration: none; }
+dl.feats dt a:hover { color: var(--mask); }
+dl.feats .z { font: 20px/22px var(--pen); color: var(--graphite); width: 22px; height: 22px; flex: none; text-align: center;
+  border: 1.2px solid var(--graphite); border-radius: 50%; box-sizing: border-box; }
+dl.feats dd { margin: 4px 0 0 32px; font-size: 15px; color: var(--muted); }
+@media screen and (max-width: 760px) {
+  .cover { grid-template-columns: 1fr; margin-top: 24px; }
+  .cover .photo { max-width: 300px; justify-self: end; }
+  .titleblock, .titleblock tbody { display: block; }
+  .titleblock tr { display: grid; grid-template-columns: 64px 1fr; }
+  .titleblock tr:first-child { grid-template-columns: 64px 1fr 56px auto; }
+  .titleblock th, .titleblock td { display: block; width: auto; border-width: 0 0 1px 0; }
+  .titleblock th { border-right-width: 1px; }
+  .titleblock tr:last-child > * { border-bottom: 0; }
+  ol.toc a { grid-template-columns: 28px 1fr; } ol.toc i { display: none; } ol.toc small { grid-column: 2; }
+  dl.feats { grid-template-columns: 1fr; }
+}
+ol.toc { display: block; font-size: 16px; }   /* not manual.css's older grid of the same name */
+ol.toc a .n { min-width: 0; padding: 0; color: var(--ink); font: 600 14px var(--mono); }
+figure.tour { max-width: 720px; margin-left: auto; margin-right: auto; }
+ol.toc li { max-width: none; }
+
+/* Assembly: Heathkit's tick. A pair of brackets you fill in pencil; on screen a tap writes the tick in them */
+ul.parts input { appearance: none; -webkit-appearance: none; width: 30px; height: 22px; border: 0; border-radius: 0; background: none;
+  position: relative; }
+ul.parts input::before { content: "(\2002)"; white-space: pre; position: absolute; inset: 0; font: 500 17px/22px var(--mono); color: var(--ink); }
+ul.parts input:checked { background: none; }
+ul.parts input:checked::after { content: "\2713"; position: absolute; left: 6px; top: -10px; font: 32px/1 var(--pen); color: var(--graphite); }
+ul.parts label { grid-template-columns: 30px minmax(52px, auto) minmax(0, 1fr) auto; }
+ul.parts label.chk { grid-template-columns: 30px minmax(0, 1fr); }
+@media (max-width: 520px) { ul.parts label { grid-template-columns: 30px 46px minmax(0, 1fr); } }
+ul.parts li:has(input:checked) :is(.ref, .val) { opacity: .55; }
+h3.grp { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 2px solid var(--ink); margin-bottom: 0; }
+h3.grp small { font: 500 12px var(--mono); letter-spacing: .04em; text-transform: none; }
+ul.parts li:first-child { border-top: 0; }
+/* a tip is a NOTE, as a manual sets one: a rule above, the word in small capitals */
+.tip { background: none; border: 0; border-top: 1px solid var(--ink); border-left: 0; padding: 8px 0 0; font-size: 15px; }
+.tip::before { content: "NOTE"; display: block; font: 600 12px var(--mono); letter-spacing: .14em; color: var(--ink); margin-bottom: 3px; }
+@media print {
+  ul.parts input { width: 24px; height: 14px; border: 0; }
+  ul.parts input::before { font-size: 11pt; line-height: 14px; }
+}
+/* a step reads down the sheet: the picture across the page, then the note and the list */
+@media screen {
+  .stepbody { grid-template-columns: minmax(0, 1fr) !important; }
+  .stepbody .pics { position: static !important; max-width: 680px; width: 100%; justify-self: center; }
+  .stepside { max-width: 680px; width: 100%; justify-self: center; }
+}
+.step .eyebrow { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+ol.stepindex li[style] .n, ol.stepindex li:not([style]) .n { color: var(--ink); }
+.stepside .sketch { margin: 10px 0 12px; }
+/* every table's column heads as the charts set them */
+main table:not(.titleblock) thead th { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+/* the page number: large and quiet, but still readable (3:1 for large type) */
+.pagehead h1 .num { opacity: 1; color: #8c7a5e; }
+/* a whole-board or area picture needs the sheet's width for its pencil to stay legible: picture over text */
+@media screen { .split:has(.sheet.wide) { grid-template-columns: minmax(0, 1fr); }
+  .split:has(.sheet.wide) > figure { max-width: 680px; width: 100%; justify-self: center; } }
+@media screen and (max-width: 420px) { .leadgrid { grid-template-columns: 1fr; } .leadfig .sketch svg { max-width: 300px; } }
+@media screen and (min-width: 1100px) { .thumbs a { min-height: 44px; padding-top: 0; padding-bottom: 0; } }
+.titleblock ul.printlinks a { display: inline-flex; align-items: center; min-height: 44px; }
+.titleblock td:has(ul.printlinks) { padding-top: 0; padding-bottom: 0; }
+@media screen { .pager.runfoot a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; } }
+@media print { .titleblock tr:has(.printlinks) { display: none; } .cover .photo img { transform: none; } }
+@media print { table.chart .m, table.chart td.m, .sw { font-size: 9pt; } }
