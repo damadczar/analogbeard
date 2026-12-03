@@ -440,3 +440,27 @@ a.xref:hover { text-decoration: underline; }
 .gamepanel table td, table.door td { padding: 9px 14px 9px 0; }
 .gamepanel table td.ref, table.door td.ref { font: 500 14px var(--mono); }
 #notes ~ .tip { margin: 16px 0 0; max-width: 66ch; }
+
+/* the pod manual (owner, 2026-12-02) */
+.titleblock ul.plainlist { display: inline; margin: 0; padding: 0; list-style: none; }
+.titleblock ul.plainlist li { display: inline; font-weight: 400; margin: 0; }
+.titleblock ul.plainlist li:not(:last-child)::after { content: " · "; color: var(--muted); }
+.titleblock ul.plainlist + a { margin-left: 8px; }
+ul.modelist { list-style: none; padding: 0; margin: 14px 0 0; border-top: 2px solid var(--ink); }
+ul.modelist li { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); max-width: none; }
+ul.modelist li:last-child { border-bottom: 1px solid var(--ink); }
+ul.modelist code { font: 600 14px var(--mono); color: var(--ink); background: none; }
+@media screen and (max-width: 640px) { ul.modelist li { grid-template-columns: 1fr; gap: 2px; } }
+table.chart.finds td:first-child { width: 34%; }
+table.chart.index td a { color: var(--ink); text-decoration: none; font-weight: 600; } table.chart.index td a:hover { color: var(--mask); }
+/* a code's entry, as a service manual sets one: the code and its title as on the screen, then means / causes / do this
+   with the label in the margin (the firmware's tests/test_codes.c reads each entry's <h3>: CSS only here) */
+.fix[id] { display: block; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
+.fix[id] > h3 { font: 700 15px var(--mono); letter-spacing: .02em; margin: 0 0 8px; }
+.fix[id] > div > p { position: relative; padding-left: 128px; margin: 6px 0 0; max-width: none; }
+.fix[id] > div > p > b:first-child { position: absolute; left: 0; top: 2px; font: 600 12px/1.6 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); width: 116px; }
+@media screen and (max-width: 640px) { .fix[id] > div > p { padding-left: 0; } .fix[id] > div > p > b:first-child { position: static; display: block; } }
+table.codes { width: auto; min-width: 0; border-collapse: collapse; margin-top: 14px; }
+table.codes td { padding: 6px 18px 6px 0; border-bottom: 1px solid var(--rule); font: 500 13.5px var(--mono); }
+table.codes a code { font: 600 13.5px var(--mono); }

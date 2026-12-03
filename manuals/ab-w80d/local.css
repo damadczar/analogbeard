@@ -1,0 +1,55 @@
+/* AB-W80D manual: only what is particular to this manual. The shared look is ../pages.css on top of
+   ../manual.css; see docs/manual/STYLE.md. */
+
+ul.modelist { list-style: none; padding: 0; margin: 12px 0 0; }
+ul.modelist li { border-top: 1px solid var(--rule); padding: 8px 0; }
+ul.modelist li:last-child { border-bottom: 1px solid var(--rule); }
+ul.modelist code { display: inline-block; min-width: 11em; font-weight: 600; }
+ol.lettered { list-style: none; padding: 0; margin: 0; }
+ol.lettered li { border-top: 1px solid var(--rule); padding: 6px 0; display: flex; gap: 10px; align-items: baseline; }
+ol.lettered li:last-child { border-bottom: 1px solid var(--rule); }
+.versionlist h3 { margin: 22px 0 0; font: 600 18px var(--body); }
+.versionlist ul.versions { margin: 6px 0 0; padding-left: 22px; }
+p.big { font-size: 18px; max-width: 66ch; }
+
+/* The Test page: the modes laid out like the Mk II's build steps (seven, not ten: four rows in the list) */
+@media (min-width: 640px) { ol.stepindex { grid-template-rows: repeat(4, auto); } }
+.step .menuline { margin-top: 14px; max-width: 66ch; white-space: pre; }
+.stepside h3 { margin-top: 22px; }
+.step .runs { margin-top: 12px; color: var(--muted); max-width: 66ch; }
+.step h3 { margin-top: 22px; }
+ul.finds { margin: 8px 0 0; padding-left: 22px; max-width: 66ch; }
+ul.finds li { margin: 6px 0; }
+.itstests { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); max-width: 66ch; }
+/* Games and ROMs: a column per version; a chip the same as the version before it greyed */
+table.roms { min-width: 0; font-size: 14px; }
+table.roms th { white-space: nowrap; }
+table.roms td.crc { font: 500 13px var(--mono); }
+table.roms td.same { color: var(--muted); }
+table.roms small { color: var(--muted); font: 400 12px var(--body); }
+.gamepanel h4 { margin: 22px 0 0; font: 600 17px var(--body); }
+.gamepanel .versions { margin-top: 8px; }
+.credit { margin-top: 28px; font-size: 14px; color: var(--muted); }
+table.roms td:first-child { white-space: nowrap; }
+ol.vlist { margin: 6px 0 12px; padding-left: 26px; max-width: 66ch; }
+ol.vlist li { margin: 2px 0; }
+.readout + .cap { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.step .clipbox { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.step .clipbox p { max-width: 66ch; }
+.step .watchbox { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.step .watchbox p { max-width: 66ch; }
+table.watch { margin-top: 12px; font-size: 15px; min-width: 0; }
+table.watch td:first-child { width: 42%; }
+table.watch td code { white-space: normal; }
+table.watch td code { overflow-wrap: anywhere; }
+@media (max-width: 640px) {   /* a phone: each line, then what it means, stacked */
+  table.watch, table.watch tbody, table.watch tr, table.watch td { display: block; width: auto; }
+  table.watch thead { display: none; }
+  table.watch td:first-child { width: auto; border-bottom: 0; padding-bottom: 2px; }
+  table.watch tr.group td { padding-top: 18px; }
+}
+
+/* One accent, no colour per mode or test (owner, 2026-11-29): the colours meant nothing on the board or the pod's
+   screen. Numbers as the page numbers are. */
+.step { --step: var(--mask); }
+.vbar button[aria-pressed="true"] { color: var(--on-mask); }   /* on the accent, its own text colour (both themes) */

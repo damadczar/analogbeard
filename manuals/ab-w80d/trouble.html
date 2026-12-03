@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head><!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Faults · AB-W80D Manual</title>
+<meta name="manual-search" content="search-index.js?v=452ff467">
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="../manual.css?v=00f89664">
+<link rel="stylesheet" href="../pages.css?v=a817aa43">
+<link rel="stylesheet" href="../paper.css?v=65ae717e">
+<link rel="stylesheet" href="local.css?v=5e51ebf3">
+<script>document.documentElement.classList.add("js")</script>
+<!-- /gen:head --></head>
+<body>
+<!-- gen:nav --><aside class="bench" aria-label="Manual">
+  <a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a>
+  <a class="manualname" href="index.html">AB-W80D<br>Manual · rev X1</a>
+  <form class="search" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form>
+</aside>
+<nav class="thumbs" aria-label="Pages"><a href="index.html"><span class="n">0</span><span class="t">Intro</span></a><a href="how.html"><span class="n">1</span><span class="t">Theory</span></a><a href="setup.html"><span class="n">2</span><span class="t">Setup</span></a><a href="test.html"><span class="n">3</span><span class="t">Modes</span></a><a href="tests.html"><span class="n">4</span><span class="t">Tests</span></a><a href="roms.html"><span class="n">5</span><span class="t">ROMs</span></a><a href="trouble.html" aria-current="page"><span class="n">6</span><span class="t">Faults</span></a><a href="games.html"><span class="n">A</span><span class="t">Checksums</span></a></nav>
+<header class="topbar slim">
+  <div class="bar">
+    <a class="home" href="index.html"><img class="mark" src="../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="docname">AB-W80D Manual</span></span></a>
+    <nav class="tabs" aria-label="Manual"><a href="index.html">Intro</a><a href="how.html">Theory</a><a href="setup.html">Setup</a><a href="test.html">Modes</a><a href="tests.html">Tests</a><a href="roms.html">ROMs</a><a href="trouble.html" aria-current="page">Faults</a><a href="games.html">Checksums</a><form class="search intabs" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form></nav>
+    <details class="pagemenu"><summary aria-label="Pages in this manual"><b class="cur"><span>6</span>Faults</b><b class="short">Pages</b><i aria-hidden="true">☰</i></summary><ol><li class="menutools"><form class="search" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><a class="sitelink" href="https://analogbeard.com/">analogbeard.com</a></li><li><a href="index.html"><span>0</span>Intro</a></li><li><a href="how.html"><span>1</span>Theory of operation</a></li><li><a href="setup.html"><span>2</span>Setup</a></li><li><a href="test.html"><span>3</span>Diagnostic modes</a></li><li><a href="tests.html"><span>4</span>Tests</a></li><li><a href="roms.html"><span>5</span>ROM files</a></li><li><a href="trouble.html" aria-current="page"><span>6</span>Faults</a></li><li><a href="games.html"><span>7</span>Checksums</a></li></ol></details>
+  </div>
+</header>
+<script src="../manual-search.js?v=ed277666" defer></script>
+<script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })(); (() => { const t = document.querySelector(".topbar"), tabs = t && t.querySelector(".tabs"), home = t && t.querySelector(".home .name"); if (!tabs || !home) return; const fit = () => { t.classList.remove("crowded"); if (getComputedStyle(tabs).display === "none") return; if (tabs.getBoundingClientRect().left < home.getBoundingClientRect().right + 16 || home.scrollWidth > home.clientWidth + 1 || tabs.scrollWidth > tabs.clientWidth + 1) t.classList.add("crowded"); }; fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit); })(); addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true)); (() => { const d = new Date(), y = d.getFullYear(), t = 22 + (11 - new Date(y, 10, 1).getDay()) % 7; if (/[?&]festive\b/.test(location.search) || (d >= new Date(y, 10, t + 1) && d < new Date(y, 11, 31))) document.querySelectorAll("img[data-festive]").forEach(i => { i.src = i.dataset.festive; }); })();</script><!-- /gen:nav -->
+<main class="wrap"><!-- gen:runhead --><div class="runhead"><a href="index.html">AB-W80D · Manual</a><span>Faults</span></div><!-- /gen:runhead -->
+  <div class="pagehead">
+    <h1><span class="num">6</span>Faults</h1>
+    <p class="lede">Find the code the pod printed, or what you see: each entry says what it means and what to do.</p>
+  </div>
+
+  <h2 id="usb">USB</h2>
+  <table class="chart svc stack"><thead><tr><th>Symptom</th><th>Probable cause</th><th>Remedy</th></tr></thead><tbody><tr><td>PWR stays dark</td><td class="cause" data-l="Cause">No VBUS from the cable or the port.</td><td data-l="Remedy">Try another cable and another port. Some USB-C cables carry power only from a charger, and some carry no data.</td></tr><tr><td>No port for the pod on the computer</td><td class="cause" data-l="Cause">A charge-only cable, or the pod is waiting for a firmware update.</td><td data-l="Remedy">If a drive called RP2350 appeared, the pod is in update mode: copy the firmware's <code>.uf2</code> onto it (<a href="setup.html#update">how</a>). Otherwise try a cable you know carries data.</td></tr><tr><td>The terminal opens but shows nothing</td><td class="cause" data-l="Cause">The pod printed its first screen before the terminal was ready.</td><td data-l="Remedy">Type <code>screen</code> and press <kbd>Enter</kbd>: the pod shows the current screen again.</td></tr></tbody></table>
+
+  <!-- Every code the pod prints has an entry here, its heading the code and its title exactly as on the screen:
+       ab-w80d/firmware/tests/test_codes.c checks them against lib/firmware/pod/podcodes.c (owner, 2026-11-28). -->
+  <h2 id="codes">Codes</h2>
+<p>When the pod stops, it prints a code in brackets, what happened, and what to check. Before it prints a code, it has opened both banks and released its ground switches, or it hadn't yet driven any line. Each entry below explains one code. The pins are header
+    pins on the pod's ribbon, which are the same as the board's connector pins when the cable is on the right way.</p>
+
+  <h2 id="ground">Ground (G): finding the board's ground</h2>
+  <p>Before the pod connects to a board, it finds which ribbon pin is the board's ground. No pin is ground on every
+    Williams board: the Stargate set has ground on pin 1 and /IRQ on pin 2; Bubbles has 4MS IRQ on pin 1 and ground on
+    pin 2; Defender has ground on both. The pod looks through a soft ground (about 1 kΩ, safe on a wrong pin) and closes
+    the hard one only when every rule for that board set holds.</p>
+
+  <table class="codes"><tbody><tr><td><a href="#G01"><code>G01</code></a></td><td>BOARD TURNED ROUND</td></tr><tr><td><a href="#G02"><code>G02</code></a></td><td>NOISE ON THE RIBBON</td></tr><tr><td><a href="#G03"><code>G03</code></a></td><td>GROUND PIN IS NOT GROUND</td></tr><tr><td><a href="#G04"><code>G04</code></a></td><td>PIN 40 NEVER HIGH (BUBBLES: 39)</td></tr><tr><td><a href="#G05"><code>G05</code></a></td><td>PIN 2 IS NOT /IRQ</td></tr><tr><td><a href="#G06"><code>G06</code></a></td><td>PIN 1 IS NOT 4MS IRQ</td></tr><tr><td><a href="#G07"><code>G07</code></a></td><td>PIN 1 IS NOT GROUND</td></tr></tbody></table>
+
+  <div class="fix" id="G01"><h3>G01 BOARD TURNED ROUND</h3><div>
+    <p><b>What it means:</b> the board set's clock (the 1 MHz E or /E) turned up on the pins a board would put it on
+      if the cable or the socket adapter were plugged in turned round.</p>
+    <p><b>Likely causes:</b> an unkeyed cable or plug, or the adapter in the CPU socket the wrong way round.</p>
+    <p><b>Do this:</b> cabinet off, unplug it, turn it round, plug it back in. Nothing was grounded or driven.</p></div></div>
+
+  <div class="fix" id="G02"><h3>G02 NOISE ON THE RIBBON</h3><div>
+    <p><b>What it means:</b> several pins changed faster than any Williams ribbon line does. That happens when the
+      pod's ground isn't joined to the board's: neither pin 1 nor pin 2 is a ground, so the pod reads its inputs
+      against nothing.</p>
+    <p><b>Likely causes:</b> the cable on the wrong connector, half seated, or off by a row; a broken ground wire in
+      the cable.</p>
+    <p><b>Do this:</b> reseat the cable at both ends, on the CPU board's 1J4 (Defender 1J1). Check pin 1 (or pin 2 on
+      Bubbles and Defender) for continuity to the board's ground with a meter.</p></div></div>
+
+  <div class="fix" id="G03"><h3>G03 GROUND PIN IS NOT GROUND</h3><div>
+    <p><b>What it means:</b> the pin that is ground on the board set you picked reads high against the other of pins
+      1 and 2, so it isn't a ground here.</p>
+    <p><b>Likely causes:</b> the wrong board set picked. For example, Bubbles picked on a Stargate-set board: Bubbles'
+      ground pin 2 is the Stargate set's /IRQ, which sits high. Or the cable on the wrong header.</p>
+    <p><b>Do this:</b> pick the board set again (SET on the screen). If it's right, check the cable and its red
+      stripe on pin 1.</p></div></div>
+
+  <div class="fix" id="G04"><h3>G04 PIN 40 NEVER HIGH (BUBBLES: 39)</h3><div>
+    <p><b>What it means:</b> pin 40 (39 for Bubbles) never went high. With the cable turned round, the board's ground
+      would land on exactly that pin, so the pod doesn't connect its ground.</p>
+    <p><b>Likely causes:</b> the cable turned round; or, on a board fitted the right way, that line is stuck low by a
+      fault on the board.</p>
+    <p><b>Do this:</b> check which way round the cable is. If it's right, probe pin 40 (39) on the board: it should
+      be high.</p></div></div>
+
+  <div class="fix" id="G05"><h3>G05 PIN 2 IS NOT /IRQ</h3><div>
+    <p><b>What it means:</b> on a Stargate-set board pin 2 is /IRQ, which is pulled high, but it never went high.</p>
+    <p><b>Likely causes:</b> the board is really a Bubbles or Defender board, which have ground on pin 2; the board
+      isn't powered.</p>
+    <p><b>Do this:</b> pick the board set again; check the board's +5V.</p></div></div>
+
+  <div class="fix" id="G06"><h3>G06 PIN 1 IS NOT 4MS IRQ</h3><div>
+    <p><b>What it means:</b> on a Bubbles board pin 1 is the 4MS IRQ, but it never went high.</p>
+    <p><b>Likely causes:</b> the board is really a Defender board (ground on pin 1); the board isn't powered.</p>
+    <p><b>Do this:</b> pick the board set again; check the board's +5V.</p></div></div>
+
+  <div class="fix" id="G07"><h3>G07 PIN 1 IS NOT GROUND</h3><div>
+    <p><b>What it means:</b> on a Defender board pins 1 and 2 are both ground, but pin 1 reads high against pin 2.</p>
+    <p><b>Likely causes:</b> the board is really a Bubbles board (4MS IRQ on pin 1); the cable on the wrong
+      connector.</p>
+    <p><b>Do this:</b> pick the board set again; check the cable is on the CPU board's 1J1.</p></div></div>
+
+  <h2 id="ground-g1x-the-widget-header">Ground (G1x): the widget header</h2>
+  <p>The typed command <code>ground widget</code> (the pod on a CPU board's 1J5, Defender 1J2) finds the board by
+    the CPU board's E on widget pin 14, and its ground on pin 16.</p>
+
+  <table class="codes"><tbody><tr><td><a href="#G11"><code>G11</code></a></td><td>WIDGET CABLE TURNED ROUND</td></tr><tr><td><a href="#G12"><code>G12</code></a></td><td>NOISE ON THE WIDGET PINS</td></tr><tr><td><a href="#G13"><code>G13</code></a></td><td>NO E ON WIDGET PIN 14</td></tr><tr><td><a href="#G14"><code>G14</code></a></td><td>/NMI, /FIRQ OR /RESET STUCK LOW</td></tr></tbody></table>
+
+  <div class="fix" id="G11"><h3>G11 WIDGET CABLE TURNED ROUND</h3><div>
+    <p><b>What it means:</b> the CPU board's E is on widget pin 7 instead of pin 14. A 2 × 10 cable turned round at
+      one end puts pin n on pin 21 − n.</p>
+    <p><b>Do this:</b> cabinet off, turn the cable round at one end.</p></div></div>
+
+  <div class="fix" id="G12"><h3>G12 NOISE ON THE WIDGET PINS</h3><div>
+    <p><b>What it means:</b> the widget pins changed faster than any Williams line: pin 16 isn't joined to the
+      board's ground.</p>
+    <p><b>Do this:</b> reseat the cable at both ends, on the CPU board's 1J5 (Defender 1J2).</p></div></div>
+
+  <div class="fix" id="G13"><h3>G13 NO E ON WIDGET PIN 14</h3><div>
+    <p><b>What it means:</b> no 1 MHz clock on widget pin 14.</p>
+    <p><b>Likely causes:</b> the CPU board isn't powered or isn't running; the cable isn't on its widget connector.</p>
+    <p><b>Do this:</b> check the CPU board runs (the probe on the 6809E's pin 34 should read PULSING about
+      1000000 Hz), then the cable.</p></div></div>
+
+  <div class="fix" id="G14"><h3>G14 /NMI, /FIRQ OR /RESET STUCK LOW</h3><div>
+    <p><b>What it means:</b> E is on pin 14, but pin 2, 4 or 8 (/NMI, /FIRQ, /RESET) never went high.</p>
+    <p><b>Likely causes:</b> the CPU board held in reset, or one of those lines stuck low on the board.</p>
+    <p><b>Do this:</b> check /RESET on the CPU board with the probe, then the cable.</p></div></div>
+
+  <h2 id="drive">Drive check (D): before the pod drives a pin</h2>
+  <p>After grounding, and before it drives anything, the pod checks every line it would drive is free, and that the
+    board drives the lines it should. It senses only, with test pulses of about 2 mA. The screen names the pins: header
+    pin, signal, and what was wrong with each.</p>
+
+  <table class="codes"><tbody><tr><td><a href="#D01"><code>D01</code></a></td><td>A PIN TO DRIVE ISN'T FREE</td></tr><tr><td><a href="#D02"><code>D02</code></a></td><td>BOARD OUTPUTS NOT DRIVEN</td></tr></tbody></table>
+
+  <div class="fix" id="D01"><h3>D01 A PIN TO DRIVE ISN'T FREE</h3><div>
+    <p><b>What it means:</b> a line the pod would drive is already driven or held by something: <i>held low</i> (it
+      stays low against the pod's pull-up), <i>pulled low</i>, <i>driven</i>, <i>too slow to judge</i>, or
+      <i>shorted to another line</i> the pod would drive.</p>
+    <p><b>Likely causes:</b> the wrong board set or mode (the pod would drive a line the board drives); the other
+      board still connected (in CPU BD: ROM mode the ROM board must be unplugged); a fault on that line, like a
+      shorted buffer or a solder bridge.</p>
+    <p><b>Do this:</b> check the mode and board set. If they're right, probe the pins it names.</p></div></div>
+
+  <div class="fix" id="D02"><h3>D02 BOARD OUTPUTS NOT DRIVEN</h3><div>
+    <p><b>What it means:</b> lines the board should drive (its address, clocks, or control outputs) weren't seen
+      driven.</p>
+    <p><b>Likely causes:</b> the board isn't powered or its CPU isn't running; the wrong board set or mode; a dead
+      buffer for those lines.</p>
+    <p><b>Do this:</b> check the board's power, then the mode and set, then probe the pins it names.</p></div></div>
+
+  <h2 id="self">Self test (S): the pod on its own</h2>
+  <p>SELF TEST, under NONE on the first screen, checks the pod with nothing plugged in but USB. It switches each
+    isolation bank on by itself and asks what the RIBBON and WIDGET lights show (each LED sits on its bank's enable line, so it
+    lights exactly when that bank connects), then reads the probe input with nothing on it. Unplug every cable first:
+    a bank switched on with a board connected but not grounded would join the pod's pins to the board with no shared
+    ground.</p>
+
+  <table class="codes"><tbody><tr><td><a href="#S01"><code>S01</code></a></td><td>RIBBON BANK LED WRONG</td></tr><tr><td><a href="#S02"><code>S02</code></a></td><td>WIDGET BANK LED WRONG</td></tr><tr><td><a href="#S03"><code>S03</code></a></td><td>A BANK LED STAYS LIT</td></tr><tr><td><a href="#S04"><code>S04</code></a></td><td>PROBE INPUT OUT OF RANGE</td></tr></tbody></table>
+
+  <div class="fix" id="S01"><h3>S01 RIBBON BANK LED WRONG</h3><div>
+    <p><b>What it means:</b> with only the ribbon bank on, RIBBON wasn't lit, or WIDGET was.</p>
+    <p><b>Likely causes:</b> Q7, the 2N7002 that GPIO 46 switches to turn the ribbon bank on, or LED D4 and its 1 kΩ resistor R22; less likely,
+      a misread LED: run it again in a dim light.</p>
+    <p><b>Do this:</b> run SELF TEST again. If S01 repeats, don't connect the ribbon headers to a board: the bank may
+      not switch, and the pod can't tell.</p></div></div>
+
+  <div class="fix" id="S02"><h3>S02 WIDGET BANK LED WRONG</h3><div>
+    <p><b>What it means:</b> with only the widget bank on, WIDGET wasn't lit, or RIBBON was.</p>
+    <p><b>Likely causes:</b> Q8, the 2N7002 that GPIO 47 switches, or LED D5 and its resistor R26.</p>
+    <p><b>Do this:</b> run SELF TEST again. If S02 repeats, don't use the widget header until it's fixed.</p></div></div>
+
+  <div class="fix" id="S03"><h3>S03 A BANK LED STAYS LIT</h3><div>
+    <p><b>What it means:</b> with both banks switched off, RIBBON or WIDGET was still lit, so that bank may still be
+      connected.</p>
+    <p><b>Likely causes:</b> Q7 or Q8 shorted, or its gate stuck high (each gate has a 100 kΩ pull-down, R20 and R24, that keeps the bank off).</p>
+    <p><b>Do this:</b> run SELF TEST again. If S03 repeats, don't connect the pod to a board: a bank that stays on
+      joins the pod's pins to it before any ground is found.</p></div></div>
+
+  <div class="fix" id="S04"><h3>S04 PROBE INPUT OUT OF RANGE</h3><div>
+    <p><b>What it means:</b> with nothing on it, the probe input should read FLOAT at about 1.31 V, set by its resistor
+      divider (rev X1 measured 1.27 V). It read something else, or saw pulses.</p>
+    <p><b>Likely causes:</b> something touching the PROBE socket or the lead; one of the divider's resistors or the
+      clamp diode at fault.</p>
+    <p><b>Do this:</b> unplug the probe lead and run it again. If S04 repeats, measure the probe input against ground
+      with a meter.</p></div></div>
+</div>
+</body>
+</html>
+
+
+  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="roms.html"><small>← 5</small> <b>ROM files</b></a><span class="folio">6</span><a class="next" href="games.html"><b>Checksums</b> <small>A →</small></a></nav><!-- /gen:pager -->
+</main>
+</body>
+</html>
