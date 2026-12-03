@@ -1,4 +1,4 @@
-/* Search in a guide (owner, 2026-11-29: "simple text search"): the guide's generator (tools/guidekit.py) writes
+/* Search in a manual (owner, 2026-11-29: "simple text search"): the manual's generator (tools/manualkit.py) writes
    search-index.js beside the pages, every section's page, heading, anchor and text, from the pages it just wrote. The
    index loads the first time a search box is used; a section matches when it holds every word typed, its heading
    counting most. No server: it works from a local copy too. */
@@ -8,8 +8,8 @@
     if (index) return Promise.resolve(index);
     return new Promise(res => {
       const s = document.createElement("script");
-      s.src = (document.querySelector('meta[name="guide-search"]') || {}).content || "search-index.js";
-      s.onload = () => res(index = window.GUIDE_SEARCH || []);
+      s.src = (document.querySelector('meta[name="manual-search"]') || {}).content || "search-index.js";
+      s.onload = () => res(index = window.MANUAL_SEARCH || []);
       s.onerror = () => res(index = []);
       document.head.appendChild(s);
     });

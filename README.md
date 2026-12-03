@@ -27,16 +27,17 @@ reduced motion get one random word and no flicker.
 | `tools/taglines.sh` | Previews the page with other tagline words: `tools/taglines.sh Uncanny Wondrous "Golden-age machinery"` screenshots each and opens them in Preview |
 | `tools/phone.html` | Open in Chrome to see the page at phone widths (390 and 320 px) |
 
-## Guides
+## Manuals
 
-`guides/` holds the board user guides. They're unlisted for now: not linked from the home page, and every page has
-`noindex`. Don't edit them here: they're built in the analogbeard-pcbs repo and copied in with `make guide-export`
+`manuals/` holds the board manuals. They're unlisted for now: not linked from the home page, and every page has
+`noindex`. Don't edit them here: they're built in the analogbeard-pcbs repo and copied in with `make manual-export`
 there.
 
 | Path | What |
 |---|---|
-| `guides/ab-w80j-mk2/` | AB-W80J Mk II (Williams JAMMA Bench) user guide and its printable kit map (`kit-map.html`) |
-| `guides/manual.css`, `guides/guide.css`, `guides/guide-search.js`, `guides/brand/` | Shared by every guide (`guide-search.js` is the search box's code; each guide has its own `search-index.js`, written by its generator) (the pages link `../manual.css`, `../guide.css` and `../brand/`). `brand/analogbeard_lit_festive.svg` is the guides' header mark in holiday bling: `update_logo.py` draws it here from the same strand as the home page (bulbs bigger, to read at 64 px); copy it into the pcbs repo's `docs/manual/brand/` after changing the lights |
+| `manuals/ab-w80j-mk2/` | AB-W80J Mk II (Williams JAMMA Bench): `index.html` is "which board do you have?", linking each revision's manual |
+| `manuals/ab-w80j-mk2/x2/` | The rev X2 manual and its printable kit map (`kit-map.html`). Each revision gets its own folder (`a/`, `b/` ...) |
+| `manuals/manual.css`, `manuals/pages.css`, `manuals/paper.css`, `manuals/kit-map.css`, `manuals/manual-search.js`, `manuals/brand/` | Shared by every manual (`manual-search.js` is the search box's code; each manual has its own `search-index.js`, written by its generator, and its own `local.css`). `brand/analogbeard_lit_festive.svg` is the manuals' header mark in holiday bling: `update_logo.py` draws it here from the same strand as the home page (bulbs bigger, to read at 64 px); copy it into the pcbs repo's `docs/manual/brand/` after changing the lights |
 
 ## The logo
 

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- The AB-W80J Mk II's landing page, analogbeard.com/manuals/ab-w80j-mk2/ (owner, 2026-12-02): each board revision
+     has its own manual at its own address (x2/, a/, b/ ...); this page sends a reader to theirs by the rev line on
+     their board. Add a row to the list (newest first) when a revision's manual is published. Copied by
+     `make manual-export`; the links to ../manual.css and ../brand/ work both here and on the site. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AB-W80J Mk II Manual</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="../paper.css">
+<style>
+  .cover { grid-template-columns: minmax(0, 1fr) 300px; align-items: center; }   /* the title block in pencil beside the title */
+  .cover .lede { max-width: 646px; }
+  .revfig { margin: 0; }
+  .revfig .sheet { margin: 0; }
+  @media (max-width: 720px) { .cover { grid-template-columns: minmax(0, 1fr); } .revfig { max-width: 320px; } }
+  .revline { font: 500 15px var(--mono); white-space: nowrap; }
+  ol.toc small .revline { font-size: 15px; }
+</style>
+</head>
+<body>
+<aside class="bench" aria-label="Manual">
+  <a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../brand/analogbeard_lit.svg" data-festive="../brand/analogbeard_lit_festive.svg" alt="" width="56" height="74"><img class="word" src="../brand/analogbeard_name_stacked_dark.svg" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a>
+  <a class="manualname" href="index.html">AB-W80J Mk II<br>Manual</a>
+</aside>
+<header class="topbar slim">
+  <div class="bar">
+    <a class="home" href="https://analogbeard.com/"><img class="mark" src="../brand/analogbeard_lit.svg" data-festive="../brand/analogbeard_lit_festive.svg" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="docname">AB-W80J Mk II Manual</span></span></a>
+  </div>
+</header>
+<main class="wrap"><div class="runhead"><a href="index.html">AB-W80J Mk II · Manual</a><span>Revisions</span></div>
+
+  <section class="cover">
+    <div class="covertitle">
+      <p class="kicker">Assembly &amp; operation manual</p>
+      <h1>Williams JAMMA Bench</h1>
+      <p class="lede">Each revision of the board has its own manual, listed below newest first. Find the revision on your board, then open its manual.</p>
+    </div>
+    <figure class="revfig"><!-- gen:rev-line --><div class="sheet detail"><svg class="pfig" viewBox="123 144.5 31.88 21.88" role="img" aria-label="The board&#x27;s title block, the revision line (rev X2) highlighted"><defs><clipPath id="pac68d762"><rect x="125.5" y="147" width="26.88" height="11"/></clipPath><marker id="pac68d762a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#3b3430" stroke-width="1.4" stroke-linecap="round"/></marker></defs><rect x="123" y="144.5" width="31.88" height="21.88" fill="#f4ecdc"/><g clip-path="url(#pac68d762)"><rect x="125.5" y="147" width="26.88" height="11" fill="#fffdf7"/><rect x="132.36" y="153.96" width="10.63" height="1.7" rx=".3" fill="#f7d154"/><image href="board.svg" x="50" y="50" width="115.97" height="117.98" style="mix-blend-mode:multiply"/></g><path class="lead frame" d="M125.7 147.3L152.07 146.8L152.47 157.8L125.3 158.2Z"/><text class="pen" x="137.68" y="162.68" font-size="3.22" text-anchor="middle">your revision</text><path class="lead" d="M137.68 159.62Q137.68 157.86 137.68 156.41" marker-end="url(#pac68d762a)"/></svg></div><!-- /gen:rev-line --></figure>
+  </section>
+
+  <h2 id="revisions">Revisions</h2>
+  <ol class="toc">
+    <li class="first"><a href="x2/"><span class="n">X2</span><b>Rev X2</b><i aria-hidden="true"></i><small>Prototype, 2026 · <span class="revline">rev X2&nbsp; PROTO</span></small></a></li>
+  </ol>
+</main>
+<script>/* holiday bling, as on the manual pages (tools/manualkit.py): the day after Thanksgiving to Dec 30; ?festive any time */
+(() => { const d = new Date(), y = d.getFullYear(), t = 22 + (11 - new Date(y, 10, 1).getDay()) % 7;
+  if (/[?&]festive\b/.test(location.search) || (d >= new Date(y, 10, t + 1) && d < new Date(y, 11, 31)))
+    document.querySelectorAll("img[data-festive]").forEach(i => { i.src = i.dataset.festive; }); })();</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-/* The Analog Beard guide look, shared by every user guide under guides/ (owner, 2026-11-28): the header banner,
+/* The Analog Beard manual look, shared by every manual under manuals/ (owner, 2026-11-28): the header banner,
    pencil pictures on paper sheets, build steps with a list to tick, step chips, ruled entries, print. Sits on top of
-   ../manual.css (colours and type); a guide's own guide.css adds only what is particular to it. Rules: STYLE.md. */
+   ../manual.css (colours and type); a manual's own local.css adds only what is particular to it. Rules: STYLE.md. */
 html { scroll-padding-top: 24px; }
 body { margin: 0; font-size: 17px; line-height: 1.65; }
 .wrap { padding-block: 28px 64px; }
@@ -25,7 +25,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topbar .mark { width: 38px; height: 50px; flex: none; }
 .topbar .name { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .topbar .ab { font: 800 19px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; color: #ffb347; white-space: nowrap; }
-.topbar .guide { font-size: 14px; line-height: 1; color: #d8c9b0; white-space: nowrap; }
+.topbar .docname { font-size: 14px; line-height: 1; color: #d8c9b0; white-space: nowrap; }
 
 .tabs { display: none; align-self: stretch; gap: 2px; }
 /* the band is dark in both themes, so its text uses the dark theme's cream and amber directly */
@@ -58,11 +58,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .topbar .bar { min-height: 120px; }
   .topbar .mark { width: 64px; height: 84px; }
   .topbar .ab { font-size: 28px; }
-  .topbar .guide { font-size: 17px; }
+  .topbar .docname { font-size: 17px; }
   .topbar .name { gap: 8px; }
 }
 @media (min-width: 1100px) { .tabs { display: flex; } .pagemenu { display: none; } }
-.topbar.crowded .tabs { display: none; } .topbar.crowded .pagemenu { display: block; }   /* the tabs would touch the name (guidekit nav) */
+.topbar.crowded .tabs { display: none; } .topbar.crowded .pagemenu { display: block; }   /* the tabs would touch the name (manualkit nav) */
 @media (max-width: 420px) {
   .topbar .mark { width: 30px; height: 40px; }
   .topbar .ab { font-size: 16px; }
@@ -70,7 +70,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 
 /* Start page: a cover, not a product page (owner, 2026-11-28). The title, one line on what the board does, the
-   guide's contents as a numbered list (the first row is where to begin), the print links; the board beside it on its
+   manual's contents as a numbered list (the first row is where to begin), the print links; the board beside it on its
    paper sheet. A phone stacks them, title first. */
 .cover { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 18px 0 8px; align-items: center; }
 @media (min-width: 900px) { .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 56px; margin-top: 32px; } }
@@ -129,7 +129,7 @@ h2 { font-size: 24px; margin-top: 52px; }
 h3 { font-size: 19px; }
 
 
-/* "cards": ruled entries, not boxes (owner, 2026-11-28: the guide reads like a manual, not a product page) */
+/* "cards": ruled entries, not boxes (owner, 2026-11-28: a manual, not a product page) */
 /* breakpoints used throughout: phone < 640 px (one column), 640 and up (two), 900 and up (figure beside text) */
 .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 40px; margin-top: 14px; }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -316,7 +316,7 @@ dl.settings dt { font-weight: 700; margin-top: 12px; }
 dl.settings dt code { font-weight: 600; color: var(--mask); }
 dl.settings dd { margin: 2px 0 0; max-width: 66ch; }
 
-/* a game picker (a guide's supported games): one game at a time. Narrow: a dropdown above the table. Wide: the games as a list beside it. */
+/* a game picker (a manual's supported games): one game at a time. Narrow: a dropdown above the table. Wide: the games as a list beside it. */
 .gamesplit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 32px; margin-top: 20px; }
 .gamesel { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 .gamesel select { flex: 1; max-width: 320px; font: 600 16px var(--body); color: var(--ink); background: var(--panel);
@@ -359,7 +359,7 @@ table.codes td:first-child { padding-right: 18px; }
 .pager a.next { text-align: right; grid-column: 2; }
 .pager a:hover { border-color: var(--mask); }
 
-/* the whole guide, to print (print.html, generated from the pages) */
+/* the whole manual, to print (print.html, generated from the pages) */
 .printhead { display: flex; gap: 20px; align-items: center; margin: 24px 0 8px; }
 .printhead .beard { width: 76px; height: auto; flex: none; }
 .printhead h1 { margin: 4px 0 0; }
@@ -403,7 +403,7 @@ table.codes td:first-child { padding-right: 18px; }
 }
 }
 
-/* Variants: one picture drawn several ways, a switch above it (guidekit variants) */
+/* Variants: one picture drawn several ways, a switch above it (manualkit variants) */
 .variants .vbar { display: none; gap: 0; margin: 0 0 10px; }
 html.js .variants .vbar { display: inline-flex; }
 .vbar button { font: 600 14px var(--body); color: var(--ink); background: none; border: 1.5px solid var(--rule); padding: 9px 14px;
@@ -419,7 +419,7 @@ html.js .variant:not(.on) { display: none; }
   .variant .vname { display: block; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; margin: 8px 0 4px; }
 }
 
-/* Clips of the game (STYLE.md, "Clips of the game"; guidekit.clip): MAME's picture at whole pixels, the pod's lines
+/* Clips of the game (STYLE.md, "Clips of the game"; manualkit.clip): MAME's picture at whole pixels, the pod's lines
    under it as its screen showed them, the one for the moment marked; the still in print */
 figure.clip { margin: 20px 0 0; max-width: 584px; }
 figure.clip video { display: block; width: 100%; height: auto; aspect-ratio: 292 / 240; background: #000; image-rendering: pixelated; }
@@ -435,7 +435,7 @@ ol.podlines .t { color: var(--phosphor-dim); }
   ol.podlines li { color: var(--phosphor); }
 }
 
-/* The side layout (guidekit G.layout = "side", a prototype on the AB-W80D guide, owner 2026-11-29): on a computer no
+/* The side layout (manualkit G.layout = "side", a prototype on the AB-W80D manual, owner 2026-11-29): on a computer no
    banner; a column on the left with the stacked lockup, the pages, and the current page's sections (the one in view
    marked). Narrower, the column gives way to one slim top line with the Pages menu. */
 .siderail { display: none; }
@@ -444,7 +444,7 @@ ol.podlines .t { color: var(--phosphor-dim); }
 .topbar.slim .bar { min-height: 60px; }
 .topbar.slim .mark { width: 32px; height: 42px; }
 .topbar.slim .ab { font-size: 17px; }
-.topbar.slim .guide { font-size: 13px; }
+.topbar.slim .docname { font-size: 13px; }
 .topbar.slim .name { gap: 4px; }
 @media (min-width: 1100px) {
   body:has(> .siderail) { padding-left: 216px; }
@@ -454,12 +454,12 @@ ol.podlines .t { color: var(--phosphor-dim); }
     overflow-y: auto; box-sizing: border-box; padding: 30px 14px 24px; background: var(--band);
     border-right: 2px solid var(--band-line); }
   .siderail .sidehome { display: flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; }
-  .siderail .guidename { display: block; text-align: center; margin: 10px 0 18px; padding: 4px 0 22px;
+  .siderail .manualname { display: block; text-align: center; margin: 10px 0 18px; padding: 4px 0 22px;
     border-bottom: 1px solid #4a3c32; font-size: 14px; color: #b8a68c; text-decoration: none; }
-  .siderail .guidename:hover { color: #f3e6cf; }
+  .siderail .manualname:hover { color: #f3e6cf; }
   .siderail .mark { width: 100px; height: 132px; }
   .siderail .word { width: 100%; height: auto; }
-  .siderail .guide { font-size: 14px; line-height: 1; color: #b8a68c; }
+  .siderail .docname { font-size: 14px; line-height: 1; color: #b8a68c; }
   .sidepages, .sidesecs { list-style: none; margin: 0; padding: 0; }
   .sidepages > li > a { display: flex; gap: 10px; align-items: baseline; padding: 6px 4px; color: #b8a68c;
     text-decoration: none; font-size: 15px; }
@@ -480,7 +480,7 @@ ol.podlines .t { color: var(--phosphor-dim); }
 .pagemenu ol.menusecs a { padding: 6px 10px; font-size: 15px; color: var(--muted); }
 .pagemenu ol { max-height: calc(100vh - 90px); overflow-y: auto; }
 
-/* Search (../guide-search.js, the guide's search-index.js) and the way back to analogbeard.com (owner, 2026-11-29) */
+/* Search (../manual-search.js, the manual's search-index.js) and the way back to analogbeard.com (owner, 2026-11-29) */
 form.search { position: relative; margin: 0 0 14px; }
 form.search input { width: 100%; box-sizing: border-box; min-height: 40px; padding: 6px 10px; font: 15px var(--body);
   color: #f3e6cf; background: #211a16; border: 1px solid #5a4a3e; border-radius: 0; }

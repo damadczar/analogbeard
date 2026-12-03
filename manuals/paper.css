@@ -1,8 +1,8 @@
-/* The paper layout (guidekit G.layout = "paper", owner 2026-11-30): each page of the guide is a sheet of a service
+/* The paper layout (manualkit G.layout = "paper", owner 2026-11-30): each page of the manual is a sheet of a service
    manual lying on the dark bench. The lockup sits on the bench beside the sheet, thumb-index tabs stand off the
    sheet's right edge, a running head and foot frame the page. The sheet is always paper-coloured (light in a dark
    room too: the bench around it stays dark). On a phone the sheet runs edge to edge under a slim dark bar, the tabs a
-   strip across its top. Loaded after ../guide.css by pages whose guide uses the layout; print keeps guide.css's ink
+   strip across its top. Loaded after ../pages.css by pages whose manual uses the layout; print keeps pages.css's ink
    on white, so the frame is screen only. Rules: STYLE.md. */
 
 /* the sheet's colours, whatever the system theme: the pencil sheet's own cream, so a drawing has no edge on it */
@@ -29,9 +29,9 @@
     .bench .sidehome { display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; }
     .bench .mark { width: 96px; height: auto; }
     .bench .word { width: 160px; height: auto; }
-    .bench .guidename { display: block; margin: 14px 0 22px; font: 500 12px/1.5 var(--mono); letter-spacing: .1em;
+    .bench .manualname { display: block; margin: 14px 0 22px; font: 500 12px/1.5 var(--mono); letter-spacing: .1em;
       text-transform: uppercase; color: #b8a68c; text-decoration: none; }
-    .bench .guidename:hover { color: #f3e6cf; }
+    .bench .manualname:hover { color: #f3e6cf; }
     .bench form.search { width: 100%; }
     .bench form.search .hits { left: 0; }
     body:has(> .bench) > .railwrap { grid-column: 3; grid-row: 1; }
@@ -332,7 +332,7 @@ main table:not(.titleblock) thead th { font: 600 12px var(--mono); letter-spacin
 .optgrp h3.grp { justify-content: flex-start; } .optgrp h3.grp .gnote { margin-left: auto; }
 dl.feats dt a { min-height: 44px; align-items: center; } dl.feats > div { padding-top: 2px; }
 
-/* Assembly's step bar (guidekit step_bar), in place of the ten chips: the step on screen, its colour, back / next */
+/* Assembly's step bar (manualkit step_bar), in place of the ten chips: the step on screen, its colour, back / next */
 .railin { justify-content: stretch; }
 .stepbar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; position: relative; }
 .stepbar .sq { width: 12px; height: 12px; flex: none; background: var(--c, #ccc); outline: 1px solid #0004; }
