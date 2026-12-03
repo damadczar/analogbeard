@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Tests · AB-W80D Manual</title>
-<meta name="manual-search" content="search-index.js?v=452ff467">
+<meta name="manual-search" content="search-index.js?v=60fde199">
 <link rel="icon" type="image/png" sizes="32x32" href="../../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
@@ -49,15 +49,15 @@
   <h3>What it checks</h3>
   <p>Reads each ROM and checks it against the checksums of all the versions of the game the pod knows.</p>
   <h3>What it can find</h3>
-  <table class="chart stack closed finds"><thead><tr><th>It finds</th><th>Which points to</th></tr></thead><tbody><tr><td>Good</td><td data-l="Means">It matches the version on the board.</td></tr><tr><td>From another version</td><td data-l="Means">A good chip, but a mixed set. The game may still play.</td></tr><tr><td>Bad</td><td data-l="Means">It matches nothing: the chip, its socket, or an address line.</td></tr><tr><td>Empty</td><td data-l="Means">It reads all FF: the chip is missing, not seated, or its select is dead.</td></tr><tr><td>In the wrong socket</td><td data-l="Means">It holds another socket's chip, and the pod says which.</td></tr></tbody></table>
+  <table class="chart stack closed finds"><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>Good</td><td data-l="Meaning">It matches the version on the board.</td></tr><tr><td>From another version</td><td data-l="Meaning">A good chip, but a mixed set. The game may still play.</td></tr><tr><td>Bad</td><td data-l="Meaning">It matches nothing: the chip, its socket, or an address line.</td></tr><tr><td>Empty</td><td data-l="Meaning">It reads all FF: the chip is missing, not seated, or its select is dead.</td></tr><tr><td>In the wrong socket</td><td data-l="Meaning">It holds another socket's chip, and the pod says which.</td></tr></tbody></table>
 </section>
 <section class="step" id="test-ram">
   <h2 id="the-cpu-board-s-ram">The CPU board&#x27;s RAM</h2>
   <p class="runs">On the <b>TESTS</b> menu as <code>RAM</code>. Runs in: <a href="test.html#tap">TAP</a>.</p>
   <h3>What it checks</h3>
-  <p>Writes and reads back the CPU board's 48K of RAM, three banks of 4116s, then puts the game's own data back. It checks for −5V first: without it a 4116 can't work, so it isn't tested.</p>
+  <p>Writes and reads back the CPU board's 48K of RAM, three banks of 4116s, then puts the game's own data back. It checks for −5V first: if −5V is missing, the RAM isn't tested, because a 4116 is damaged by +12V without −5V.</p>
   <h3>What it can find</h3>
-  <table class="chart stack closed finds"><thead><tr><th>It finds</th><th>Which points to</th></tr></thead><tbody><tr><td>One chip</td><td data-l="Means">By bank and bit, with the address of its first failure for probing.</td></tr><tr><td>Four chips of one nibble</td><td data-l="Means">In a bank: that nibble's write enable.</td></tr><tr><td>A whole bank</td><td data-l="Means">Its select.</td></tr><tr><td>One bit in every bank</td><td data-l="Means">That data line's path, not the chips.</td></tr><tr><td>Every chip</td><td data-l="Means">Shared timing (CAS, the address multiplexer) or no +12V.</td></tr><tr><td>A stuck address line</td><td data-l="Means">On the CPU side or the RAM's own.</td></tr><tr><td>No write lands</td><td data-l="Means">R/W or the write-enable logic.</td></tr><tr><td>The ROMs stay switched in</td><td data-l="Means">So the RAM underneath can't be read.</td></tr></tbody></table>
+  <table class="chart stack closed finds"><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>One chip fails</td><td data-l="Meaning">The pod names its bank and bit, and the address of its first failure for probing.</td></tr><tr><td>Four chips of one nibble fail in a bank</td><td data-l="Meaning">That nibble's write enable.</td></tr><tr><td>A whole bank fails</td><td data-l="Meaning">That bank's select.</td></tr><tr><td>One bit fails in every bank</td><td data-l="Meaning">That data line's path, not the chips.</td></tr><tr><td>Every chip fails</td><td data-l="Meaning">Shared timing (CAS, the address multiplexer) or no +12V.</td></tr><tr><td>An address line is stuck</td><td data-l="Meaning">On the CPU side, or on the RAM's own address lines.</td></tr><tr><td>No write lands</td><td data-l="Meaning">R/W or the write-enable logic.</td></tr><tr><td>The ROMs stay switched in</td><td data-l="Meaning">The RAM underneath them can't be read.</td></tr></tbody></table>
 </section>
 <section class="step" id="test-cmos">
   <h2 id="the-settings-memory">The settings memory</h2>
@@ -65,7 +65,7 @@
   <h3>What it checks</h3>
   <p>Checks the CMOS RAM that keeps the settings, bookkeeping and high scores, and its write protect. Every value is saved first and written back last, so your settings survive the test.</p>
   <h3>What it can find</h3>
-  <table class="chart stack closed finds"><thead><tr><th>It finds</th><th>Which points to</th></tr></thead><tbody><tr><td>Dead</td><td data-l="Means">One value everywhere and no writes: the chip, its socket or its select.</td></tr><tr><td>One data bit</td><td data-l="Means">Fails everywhere: the chip's pin or that line.</td></tr><tr><td>An address bit</td><td data-l="Means">Aliases: the chip's pin or its trace.</td></tr><tr><td>Scattered cells</td><td data-l="Means">A failing chip.</td></tr><tr><td>Protect stuck on</td><td data-l="Means">Settings and high scores can't be saved.</td></tr><tr><td>Protect never on</td><td data-l="Means">The MEMORY PROTECT switch doesn't block writes (minor).</td></tr></tbody></table>
+  <table class="chart stack closed finds"><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>The chip reads one value everywhere and takes no writes</td><td data-l="Meaning">The chip, its socket or its select.</td></tr><tr><td>One data bit fails everywhere</td><td data-l="Meaning">The chip's pin or that line.</td></tr><tr><td>An address bit aliases</td><td data-l="Meaning">The chip's pin or its trace.</td></tr><tr><td>Scattered cells fail</td><td data-l="Meaning">A failing chip.</td></tr><tr><td>Protect is stuck on</td><td data-l="Meaning">Settings and high scores can't be saved.</td></tr><tr><td>Protect never comes on</td><td data-l="Meaning">The MEMORY PROTECT switch doesn't block writes, so the settings and high scores aren't protected.</td></tr></tbody></table>
 </section>
 <section class="step" id="test-io">
   <h2 id="the-pias-and-the-video-counter">The PIAs and the video counter</h2>
@@ -73,7 +73,7 @@
   <h3>What it checks</h3>
   <p>Checks the PIAs on the widget board and the ROM board (their registers and data bus), the sound-command path out to the sound board, and that the video counter sweeps with the beam.</p>
   <h3>What it can find</h3>
-  <table class="chart stack closed finds"><thead><tr><th>It finds</th><th>Which points to</th></tr></thead><tbody><tr><td>A PIA</td><td data-l="Means">That doesn't hold what's written to it, by register.</td></tr><tr><td>The sound-command path</td><td data-l="Means">Through the ROM board's PIA.</td></tr><tr><td>A video counter</td><td data-l="Means">That doesn't count.</td></tr></tbody></table>
+  <table class="chart stack closed finds"><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>A PIA doesn't hold what's written to it</td><td data-l="Meaning">That PIA's chip select, a data pin, its register select (A0/A1) or R/W, as the pod reports.</td></tr><tr><td>A sound-command line doesn't follow the ROM board's PIA</td><td data-l="Meaning">That PIA's port B pin, or the 2J4 cable.</td></tr><tr><td>The video counter doesn't move, or one of its bits never changes</td><td data-l="Meaning">The counter at CB00 (Defender C800).</td></tr></tbody></table>
 </section>
 <section class="step" id="test-blitter">
   <h2 id="the-special-chips">The special chips</h2>
@@ -81,7 +81,7 @@
   <h3>What it checks</h3>
   <p>On the games with the blitter: writes a known pattern into video RAM, has the special chips copy it, and compares the result with the pod's own copy, over several kinds of blit. The video RAM it uses is put back afterwards.</p>
 <p><b>Games:</b> Robotron: 2084, Joust, Bubbles, Splat!, Sinistar, Blaster.</p>  <h3>What it can find</h3>
-  <table class="chart stack closed finds"><thead><tr><th>It finds</th><th>Which points to</th></tr></thead><tbody><tr><td>Which chip</td><td data-l="Means">(upper or lower nibble) and which kind of blit goes wrong.</td></tr><tr><td>Sinistar and Blaster</td><td data-l="Means">That the window that clips blits works.</td></tr></tbody></table>
+  <table class="chart stack closed finds"><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>A kind of blit goes wrong</td><td data-l="Meaning">The pod names the chip (upper or lower nibble) and the kind of blit.</td></tr><tr><td>Blits stop at the window (Sinistar, Blaster)</td><td data-l="Meaning">The clip is stuck on, so blits land only below 7400 (Blaster: 9700).</td></tr><tr><td>Blits pass the window (Sinistar, Blaster)</td><td data-l="Meaning">The window never clips, so graphics spill over.</td></tr></tbody></table>
 </section>
 <section class="step" id="test-rom-bd-ram">
   <h2 id="the-rom-board-s-ram">The ROM board&#x27;s RAM</h2>
@@ -89,7 +89,7 @@
   <h3>What it checks</h3>
   <p>On Sinistar, whose ROM board carries 4K of RAM (D000–DFFF, two 2K chips): writes and reads it all back, saving every byte first and writing it back last.</p>
   <h3>What it can find</h3>
-  <table class="chart stack closed finds"><thead><tr><th>It finds</th><th>Which points to</th></tr></thead><tbody><tr><td>Which chip</td><td data-l="Means">Lower or upper 2K, and how it fails.</td></tr></tbody></table>
+  <table class="chart stack closed finds"><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>A chip fails</td><td data-l="Meaning">The pod names it, lower or upper 2K, and how it fails.</td></tr></tbody></table>
 </section>
 <script>(() => {
   const rail = [...document.querySelectorAll(".steprail a")], secs = [...document.querySelectorAll("section.step")];
