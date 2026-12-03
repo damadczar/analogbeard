@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- analogbeard.com/manuals/ (owner, 2026-12-02): which board do you have? A row per board, its photo from its newest
+     revision's manual; each board's own page then picks the revision. Copied by both export targets. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Analog Beard manuals</title>
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="manual.css?v=00f89664">
+<link rel="stylesheet" href="pages.css?v=a817aa43">
+<link rel="stylesheet" href="paper.css?v=c0017cd7">
+<style>
+  ul.boards { display: block; }
+  .boards li { display: block; max-width: none; margin: 0; }
+  .boards { list-style: none; margin: 18px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .boards a { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--rule);
+    text-decoration: none; color: var(--ink); }
+  .boards img { display: block; width: 100%; height: auto; box-shadow: 0 1px 0 #0002, 0 8px 18px -8px #0006; }
+  .boards .model { font: 600 13px var(--mono); letter-spacing: .1em; color: var(--muted); }
+  .boards b { display: block; font: 800 28px/1.1 var(--display); margin: 6px 0; }
+  .boards small { font-size: 16px; color: var(--muted); }
+  .boards a:hover b { color: var(--mask); }
+  @media (max-width: 560px) { .boards a { grid-template-columns: 110px 1fr; gap: 16px; } .boards b { font-size: 22px; } }
+</style>
+</head>
+<body>
+<aside class="bench" aria-label="Manual">
+  <a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="brand/analogbeard_lit.svg?v=91f772d2" data-festive="brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a>
+  <a class="manualname" href="index.html">Manuals</a>
+</aside>
+<header class="topbar slim">
+  <div class="bar">
+    <a class="home" href="https://analogbeard.com/"><img class="mark" src="brand/analogbeard_lit.svg?v=91f772d2" data-festive="brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="docname">Manuals</span></span></a>
+  </div>
+</header>
+<main class="wrap"><div class="runhead"><span>Analog Beard</span><span>Manuals</span></div>
+
+  <section class="pagehead">
+    <h1>Manuals</h1>
+    <p class="lede">A manual for each Analog Beard board. Pick your board, then its revision.</p>
+  </section>
+
+  <ul class="boards">
+    <li><a href="ab-w80j-mk2/"><img src="ab-w80j-mk2/x2/board.jpg" alt="" width="1400" height="1400"><span><span class="model">AB-W80J MK II</span><b>Williams JAMMA Bench</b><small>Runs a Williams 1980–83 board set from a JAMMA test rig, a bench supply or a JAMMA cabinet. A kit to build.</small></span></a></li>
+    <li><a href="ab-w80d/"><img src="ab-w80d/x1/board.jpg" alt="" width="1400" height="1400"><span><span class="model">AB-W80D</span><b>Williams Diagnostics Pod</b><small>Tests a Williams 1980–83 board set: a board on its own, or the whole set while the game runs.</small></span></a></li>
+  </ul>
+</main>
+<script>/* holiday bling, as on the manual pages (tools/manualkit.py): the day after Thanksgiving to Dec 30; ?festive any time */
+(() => { const d = new Date(), y = d.getFullYear(), t = 22 + (11 - new Date(y, 10, 1).getDay()) % 7;
+  if (/[?&]festive\b/.test(location.search) || (d >= new Date(y, 10, t + 1) && d < new Date(y, 11, 31)))
+    document.querySelectorAll("img[data-festive]").forEach(i => { i.src = i.dataset.festive; }); })();</script>
+</body>
+</html>
