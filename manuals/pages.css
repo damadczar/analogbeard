@@ -509,3 +509,8 @@ form.search .hits .none { padding: 8px 12px; color: var(--muted); font-size: 14p
 .pagemenu li.menutools form.search .hits { position: static; width: auto; max-height: 50vh; box-shadow: none; margin-top: 6px; }
 ol.stepindex a:has(> .n:empty) { grid-template-columns: minmax(0, 1fr); }   /* an unnumbered list: no number column */
 ol.stepindex .n:empty { display: none; }
+
+/* A whole-board picture's lettered parts, listed under it (the pod's tour, the adapter's) */
+ol.lettered { list-style: none; padding: 0; margin: 0; }
+ol.lettered li { border-top: 1px solid var(--rule); padding: 6px 0; display: flex; gap: 10px; align-items: baseline; }
+ol.lettered li:last-child { border-bottom: 1px solid var(--rule); }

@@ -5,9 +5,6 @@ ul.modelist { list-style: none; padding: 0; margin: 12px 0 0; }
 ul.modelist li { border-top: 1px solid var(--rule); padding: 8px 0; }
 ul.modelist li:last-child { border-bottom: 1px solid var(--rule); }
 ul.modelist code { display: inline-block; min-width: 11em; font-weight: 600; }
-ol.lettered { list-style: none; padding: 0; margin: 0; }
-ol.lettered li { border-top: 1px solid var(--rule); padding: 6px 0; display: flex; gap: 10px; align-items: baseline; }
-ol.lettered li:last-child { border-bottom: 1px solid var(--rule); }
 .versionlist h3 { margin: 22px 0 0; font: 600 18px var(--body); }
 .versionlist ul.versions { margin: 6px 0 0; padding-left: 22px; }
 p.big { font-size: 18px; max-width: 66ch; }
