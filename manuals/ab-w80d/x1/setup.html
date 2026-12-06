@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Setup · AB-W80D Manual</title>
-<meta name="manual-search" content="search-index.js?v=f817af12">
+<meta name="manual-search" content="search-index.js?v=b2e58439">
 <link rel="icon" type="image/png" sizes="32x32" href="../../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="../../manual.css?v=00f89664">
 <link rel="stylesheet" href="../../pages.css?v=d748bb08">
-<link rel="stylesheet" href="../../paper.css?v=c0017cd7">
+<link rel="stylesheet" href="../../paper.css?v=d25aa8d4">
 <link rel="stylesheet" href="local.css?v=6d7e4438">
 <script>document.documentElement.classList.add("js")</script>
 <!-- /gen:head --></head>
@@ -50,11 +50,52 @@
   </div>
 
   <h2 id="terminal">A terminal</h2>
+  <p>You work the pod from a terminal program on your computer: the pod prints its menus there and you type the
+    numbers. The pod is a USB serial port to the computer, and needs no driver on a Mac, Linux or Windows 10 and
+    later. The speed setting doesn't matter; leave it as it is.</p>
+  <h3>On a Mac</h3>
+  <ol>
+    <li>Plug the pod in. Its <b>PWR</b> light comes on.</li>
+    <li>Open <b>Terminal</b> (in Applications, Utilities).</li>
+    <li>Type <code>ls /dev/cu.usbmodem*</code> and <kbd>Enter</kbd>. The Mac answers with the pod's port, a name like
+      <code>/dev/cu.usbmodem2101</code>. The digits depend on which USB socket the pod is in.</li>
+    <li>Type <code>screen</code>, a space, then that name, and <kbd>Enter</kbd>:
+      <code>screen /dev/cu.usbmodem2101</code>. The window clears and the pod's first screen appears (below).</li>
+    <li>To leave: <kbd>Ctrl</kbd>-<kbd>A</kbd>, then <kbd>K</kbd>, then <kbd>Y</kbd>. Leaving disconnects the pod from
+      the board.</li>
+  </ol>
+  <h3>On Linux or Windows</h3>
   <table class="chart stack closed"><thead><tr><th>Computer</th><th>Find the pod's port</th><th>Open the terminal</th><th>Leave</th></tr></thead><tbody>
-    <tr><td>Mac</td><td data-l="Find">In Terminal: <code>ls /dev/cu.usbmodem*</code></td><td data-l="Open"><code>screen /dev/cu.usbmodem…</code> with that name</td><td data-l="Leave"><kbd>Ctrl</kbd>-<kbd>A</kbd> then <kbd>K</kbd>, then <kbd>Y</kbd></td></tr>
-    <tr><td>Linux</td><td data-l="Find"><code>/dev/ttyACM0</code></td><td data-l="Open"><code>screen /dev/ttyACM0</code></td><td data-l="Leave">The same way as on a Mac</td></tr>
-    <tr><td>Windows</td><td data-l="Find">Device Manager, Ports (COM &amp; LPT), names the pod's COM port</td><td data-l="Open">In PuTTY: Connection type <b>Serial</b>, that port, Open</td><td data-l="Leave"></td></tr>
+    <tr><td>Linux</td><td data-l="Find"><code>ls /dev/ttyACM*</code>: usually <code>/dev/ttyACM0</code></td><td data-l="Open"><code>screen /dev/ttyACM0</code></td><td data-l="Leave">The same way as on a Mac</td></tr>
+    <tr><td>Windows</td><td data-l="Find">Device Manager, Ports (COM &amp; LPT), names the pod's COM port</td><td data-l="Open">In PuTTY: Connection type <b>Serial</b>, that port, Open</td><td data-l="Leave">Close the PuTTY window</td></tr>
   </tbody></table>
+  <p>The Mac steps are as tried with the pod. The Linux and Windows rows are how those systems treat any USB serial
+    device.</p>
+  <h3>If it doesn't work</h3>
+  <table class="chart stack closed"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+    <tr><td><code>ls</code> answers <code>no matches found</code></td><td data-l="What to do">The computer doesn't see the pod. Check the <b>PWR</b> light, try another USB lead (some only charge) and another socket.</td></tr>
+    <tr><td>The window clears but stays empty</td><td data-l="What to do">Press <kbd>Enter</kbd>, or type <code>screen</code> and <kbd>Enter</kbd>: the pod prints its screen again.</td></tr>
+    <tr><td><code>Resource busy</code>, or <code>Could not open</code></td><td data-l="What to do">Another window already has the port. Close it, or leave its <code>screen</code> as above.</td></tr>
+    <tr><td><code>ls</code> lists two ports</td><td data-l="What to do">The log port is on (below). The menu is the lower-numbered one.</td></tr>
+    <tr><td>The first line says <code>AB-W80D LOG</code></td><td data-l="What to do">You opened the log port. Leave, and open the other one.</td></tr>
+  </tbody></table>
+
+  <h2 id="logport">The log port</h2>
+  <p>As it comes, the pod is one serial port: the menu. <code>SETTINGS</code>, <code>LOG PORT</code>, <code>ON</code>
+    adds a second one that carries every line the pod prints and every line you type, as it happens, whatever the menu
+    is showing. Use it to keep a record of a repair, or to send one to someone helping you. The pod's serial number is
+    never in it. Unplug the pod and plug it back in after changing the setting.</p>
+  <ul>
+    <li><b>Which is which:</b> the menu is always the lower-numbered port. On a Mac the menu's name ends in
+      <code>1</code> and the log's in <code>4</code> (<code>/dev/cu.usbmodem2101</code> and
+      <code>/dev/cu.usbmodem2104</code>); on Linux they are <code>/dev/ttyACM0</code> and <code>/dev/ttyACM1</code>.
+      Each also says what it is: the log port's first line is <code>AB-W80D LOG</code>, and it answers anything typed
+      into it with <code>AB-W80D LOG: read only</code>.</li>
+    <li><b>To watch it:</b> open a second Terminal window and <code>screen</code> the log port there.</li>
+    <li><b>To save it to a file</b> on a Mac or Linux: <code>cat /dev/cu.usbmodem2104 &gt; repair.txt</code> in a second
+      window, with your port's name. <kbd>Ctrl</kbd>-<kbd>C</kbd> stops it. A port opened late first gets the last few
+      screens the pod printed.</li>
+  </ul>
 
   <h2 id="first">The first screen</h2>
   <p>The pod shows its first screen as soon as the terminal opens (type <code>screen</code> and <kbd>Enter</kbd> to see it again):</p>
@@ -136,7 +177,7 @@ SELF&gt; <!-- /gen:self-screens --></pre>
 
 INFO
 AB-W80D WILLIAMS DIAGNOSTICS POD
-firmware 0.5.0, built Nov 28 2026
+firmware 0.7.0, built Nov 28 2026
 chip RP2350 A3, package QFN80, 48 GPIOs, clock 150 MHz
 flash JEDEC EF 40 15: 2048 KB
 serial 0123456789ABCDEF
@@ -153,15 +194,50 @@ INFO&gt; <!-- /gen:info-screen --></pre>
   </ul>
   <p>Copy the whole screen into any question you send us, with the code you saw.</p>
 
+  <h2 id="settings">SETTINGS</h2>
+  <p>In every menu but the first screen. <code>SETTINGS</code> shows each setting's value now; choose one to change it,
+    and its screen marks the value set now <code>(CURRENT)</code>. The pod keeps them in its flash through power-off.</p>
+  <pre class="readout"><!-- gen:settings-screens -->SETTINGS
+ 1  AFTER SETUP  WATCH  in TAP mode, once the ground is found
+ 2  BELL         ON     on a FAULT, CLEAR or AGAIN in TAP mode
+ 3  LOG PORT     OFF    a second serial port carrying the log
+ 4  SCREEN       ASK    the full screen or lines while watching in TAP mode
+ 5  COLOUR       ON     on the full screen
+ 0  BACK
+SETTINGS&gt; 2
+
+BELL
+The terminal&#x27;s bell on a FAULT, CLEAR or AGAIN while watching in TAP mode:
+ 1  ON   it rings  (CURRENT)
+ 2  OFF  silent
+ 0  BACK
+SETTINGS&gt; <!-- /gen:settings-screens --></pre>
+  <ul>
+    <li><b>AFTER SETUP</b>: in TAP mode, once the ground is found, <code>WATCH</code> (the first looks, then the TAP
+      menu) or <code>RUN ALL</code> (every test at once; it halts the game). As the pod comes: <code>WATCH</code>.</li>
+    <li><b>BELL</b>: the terminal's bell on a <code><span data-w="FAULT">FAULT</span></code>, a <code><span data-w="CLEAR">CLEAR</span></code> or an <code><span data-w="AGAIN">AGAIN</span></code> while
+      watching (<a href="watch.html">Reading WATCH</a>). On, you can listen for a loose contact while you wiggle
+      a cable or press on a chip. As the pod comes: <code>ON</code>.</li>
+    <li><b>LOG PORT</b>: a second serial port that carries the log (<a href="#logport">The log port</a>). It takes
+      effect the next time the pod is plugged in. As the pod comes: <code>OFF</code>.</li>
+    <li><b>SCREEN</b>: how <code>WATCH</code> shows what it sees (<a href="watch.html#screen">The full screen</a>).
+      <code>ASK</code>: the full screen when the terminal says it is at least 80 x 24, else lines.
+      <code>SCREEN</code>: the full screen without asking, for a terminal that doesn't answer the question.
+      <code>LINES</code>: always lines, for saving or copying what the pod prints. As the pod comes:
+      <code>ASK</code>.</li>
+    <li><b>COLOUR</b>: colour on the full screen: faults red, what is right green, the step yellow. Every word is the
+      same without it. As the pod comes: <code>ON</code>.</li>
+  </ul>
+
   <h2 id="commands">Typed commands</h2>
   <p>Besides the menu's numbers, the pod takes these commands at any prompt. Type <code>help</code> for the same list.</p>
-  <!-- gen:commands --><table class="chart stack closed"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>ground</code></td><td data-l="What it does">CPU board on the ribbon: find it by its clock, ground it</td></tr><tr><td><code>ground stargate|bubbles|defender</code></td><td data-l="What it does">CPU board with no clock: that board set, checked</td></tr><tr><td><code>ground rom stargate|bubbles|defender</code></td><td data-l="What it does">ROM board alone on the ribbon</td></tr><tr><td><code>ground widget</code></td><td data-l="What it does">CPU board&#x27;s widget header (1J5; Defender 1J2) on WIDGET 1J5</td></tr><tr><td><code>off</code></td><td data-l="What it does">every ground and bank off (before unplugging)</td></tr><tr><td><code>status</code></td><td data-l="What it does">what is grounded</td></tr><tr><td><code>probe [s]</code></td><td data-l="What it does">probe for s seconds (default 1): level, rails, pulses</td></tr><tr><td><code>drive</code></td><td data-l="What it does">after ground: drive check of the pins the role needs</td></tr><tr><td><code>bank ribbon|widget|off</code></td><td data-l="What it does">NOTHING plugged in: one isolation bank on (RIBBON or WIDGET lights)</td></tr><tr><td><code>cycles</code></td><td data-l="What it does">TAP: bus cycles around each check&#x27;s first finding</td></tr><tr><td><code>stats</code></td><td data-l="What it does">TAP: core 1&#x27;s load: cycles, gaps, time a cycle, backlog</td></tr><tr><td><code>id</code></td><td data-l="What it does">chip, package, flash, firmware</td></tr><tr><td><code>bootsel</code></td><td data-l="What it does">restart into the USB drive, to load firmware</td></tr><tr><td><code>menu</code></td><td data-l="What it does">current screen again</td></tr><tr><td><code>mode json | mode text</code></td><td data-l="What it does">one JSON line per screen (for a web page), or text</td></tr><tr><td><code>help</code></td><td data-l="What it does">this list</td></tr></tbody></table><!-- /gen:commands -->
+  <!-- gen:commands --><table class="chart stack closed"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>ground</code></td><td data-l="What it does">CPU board on the ribbon: find it by its clock, ground it</td></tr><tr><td><code>ground stargate|bubbles|defender</code></td><td data-l="What it does">CPU board with no clock: that board set, checked</td></tr><tr><td><code>ground rom stargate|bubbles|defender</code></td><td data-l="What it does">ROM board alone on the ribbon</td></tr><tr><td><code>ground widget</code></td><td data-l="What it does">CPU board&#x27;s widget header (1J5; Defender 1J2) on WIDGET 1J5</td></tr><tr><td><code>off</code></td><td data-l="What it does">every ground and bank off (before unplugging)</td></tr><tr><td><code>status</code></td><td data-l="What it does">what is grounded</td></tr><tr><td><code>probe [s]</code></td><td data-l="What it does">probe for s seconds (default 1): level, rails, pulses</td></tr><tr><td><code>drive</code></td><td data-l="What it does">after ground: drive check of the pins the role needs</td></tr><tr><td><code>bank ribbon|widget|off</code></td><td data-l="What it does">NOTHING plugged in: one isolation bank on (RIBBON or WIDGET lights)</td></tr><tr><td><code>cycles</code></td><td data-l="What it does">TAP: bus cycles around each check&#x27;s first finding</td></tr><tr><td><code>step</code></td><td data-l="What it does">TAP: the probe read at the point ORIGIN asked for, the suspects narrowed</td></tr><tr><td><code>skip</code></td><td data-l="What it does">TAP: that probe point can&#x27;t be reached, ask for another</td></tr><tr><td><code>stats</code></td><td data-l="What it does">TAP: core 1&#x27;s load: cycles, gaps, time a cycle, backlog</td></tr><tr><td><code>bench</code></td><td data-l="What it does">the ROM check timed, chips in flash and in RAM (not while watching)</td></tr><tr><td><code>tapbench</code></td><td data-l="What it does">the whole watch timed over BENCH.BIN, a recorded game (not while watching)</td></tr><tr><td><code>wipe yes</code></td><td data-l="What it does">POD ROMS and the pod&#x27;s chip store emptied (after firmware before 0.6)</td></tr><tr><td><code>id</code></td><td data-l="What it does">chip, package, flash, firmware</td></tr><tr><td><code>bootsel</code></td><td data-l="What it does">restart into the USB drive, to load firmware</td></tr><tr><td><code>menu</code></td><td data-l="What it does">current screen again</td></tr><tr><td><code>mode json | mode text</code></td><td data-l="What it does">one JSON line per screen (for a web page), or text</td></tr><tr><td><code>help</code></td><td data-l="What it does">this list</td></tr></tbody></table><!-- /gen:commands -->
 
   <h2 id="update">Firmware updates</h2>
   <ol class="steps">
     <li><b>7 NONE</b>, then <b>UPDATE</b>, then <b>RESTART</b>. Or unplug USB, hold <b>BOOT</b>, and plug it back in.</li>
     <li>A drive called <b>RP2350</b> appears on your computer.</li>
-    <li>Copy the firmware, <!-- gen:fw-file --><a href="abw80d-0.5.0.uf2" download>abw80d-0.5.0.uf2</a><!-- /gen:fw-file -->, onto it. The pod restarts on the new firmware.</li>
+    <li>Copy the firmware, <!-- gen:fw-file --><a href="abw80d-0.7.0.uf2" download>abw80d-0.7.0.uf2</a><!-- /gen:fw-file -->, onto it. The pod restarts on the new firmware.</li>
   </ol>
 
   <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="how.html"><small>← 1</small> <b>Theory of operation</b></a><span class="folio">2</span><a class="next" href="test.html"><b>Diagnostic modes</b> <small>3 →</small></a></nav><!-- /gen:pager -->

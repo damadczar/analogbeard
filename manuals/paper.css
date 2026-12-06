@@ -123,8 +123,9 @@ table.chart.svc td:first-child { width: 30%; } table.chart.svc td.cause { width:
   table.chart.stack tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
   table.chart.stack tr:has(> th) { padding: 0; border: 0; }
   table.chart.stack td { border: 0; padding: 0; }
-  table.chart.stack td + td { margin-top: 6px; position: relative; padding-left: 70px; }
-  table.chart.stack td + td::before { content: attr(data-l); position: absolute; left: 0; top: 0; font: 600 10.5px/2.3 var(--mono);
+  table.chart.stack td + td { margin-top: 6px; }
+  /* the column's name on its own line above its text: a long one ("WHAT IT DOES") never runs into it */
+  table.chart.stack td + td::before { content: attr(data-l); display: block; font: 600 10.5px/1.8 var(--mono);
     letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 }
 @media print {

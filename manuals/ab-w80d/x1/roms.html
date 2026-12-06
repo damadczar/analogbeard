@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>ROM files · AB-W80D Manual</title>
-<meta name="manual-search" content="search-index.js?v=f817af12">
+<meta name="manual-search" content="search-index.js?v=b2e58439">
 <link rel="icon" type="image/png" sizes="32x32" href="../../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="../../manual.css?v=00f89664">
 <link rel="stylesheet" href="../../pages.css?v=d748bb08">
-<link rel="stylesheet" href="../../paper.css?v=c0017cd7">
+<link rel="stylesheet" href="../../paper.css?v=d25aa8d4">
 <link rel="stylesheet" href="local.css?v=6d7e4438">
 <script>document.documentElement.classList.add("js")</script>
 <!-- /gen:head --></head>
@@ -47,12 +47,13 @@
   </ul>
 
   <h2 id="copy">Copying them on</h2>
-  <p>The pod's flash holds a 1.5 MB drive called <b>POD ROMS</b>. Your computer sees it only while you ask for it, so the pod never changes the drive while your computer has it open.</p>
+  <p>The pod's flash holds a 0.5 MB drive called <b>POD ROMS</b>, where files arrive, and a 1 MB chip store of its own, where it keeps them. Your computer sees the drive only while you ask for it, so the pod never changes the drive while your computer has it open.</p>
   <ol class="steps">
     <li>Choose <b>7</b> <code>NONE</code>, then <code>ROMS</code>, then <code>DRIVE</code>. POD ROMS appears on your computer. A new pod formats it first.</li>
     <li>Drag your ROM files onto it: a MAME <code>.zip</code> as it comes, or the loose files, in any folder. The pod goes by each chip's checksum (CRC-32), so names don't matter.</li>
     <li>A second after the copying stops, the pod lists what it found.</li>
-    <li>Eject POD ROMS on your computer, then press Enter on the pod. It lists the drive again.</li>
+    <li>Eject POD ROMS on your computer, then press Enter on the pod. It takes each chip it doesn't have yet into its chip store, once, however many versions use it, and deletes the files it has taken everything from. A file with no chip the pod knows is left on the drive. Then it lists what it holds.</li>
+    <li>Keep your own copy of the files: the pod doesn't give them back. The store holds every version of every supported game (1 MB) at once.</li>
   </ol>
   <pre class="readout"><!-- gen:roms-drive-screen -->NO BOARD
  1  PROBE
@@ -72,15 +73,36 @@ ROMS&gt; 1
 
 POD ROMS ON YOUR COMPUTER (ENTER STOPS) ...
 POD ROMS on your computer. Copy ROM files on (a MAME .zip as it comes, or loose files) or DUMPS off. Eject it, then press Enter.
-Written. POD ROMS: 8 files, 8 zips; 100 supported chips.
-Defender: Red label complete. T.T Defender 8 of 10 chips.
-Stargate: Release complete.
-Robotron: 2084: Release 5, solid blue label complete; Unidesa license 11 of 12 chips; 1987 &#x27;shot-in-the-corner&#x27; bug fix 10 of 12 chips; 2012 &#x27;wave 201 start&#x27; hack 9 of 12 chips; 3 other versions partly (their MAME clone sets not copied).
-Joust: Green label complete; Yellow label 10 of 12 chips; 1 other version partly (its MAME clone set not copied).
-Bubbles: Release complete; 2 other versions partly (their MAME clone sets not copied).
-Splat!: Release complete.
-Sinistar: revision 3, upright / revision 3, cockpit complete; revision 2, upright / revision 2, cockpit 9 of 11 chips; 1 other version partly (its MAME clone set not copied).
-Blaster: Release complete; location test 9 of 17 chips; conversion kit 9 of 17 chips.
+Written. CHIPS IN THE POD: 0. ON THE DRIVE, NOT TAKEN IN YET: 100.
+Defender
+  Red label: complete
+  T.T Defender: 8 of 10 chips
+Stargate
+  Release: complete
+Robotron: 2084
+  Release 5, solid blue label: complete
+  Unidesa license: 11 of 12 chips
+  1987 &#x27;shot-in-the-corner&#x27; bug fix: 10 of 12 chips
+  2012 &#x27;wave 201 start&#x27; hack: 9 of 12 chips
+  3 other versions: under half their chips (their MAME clone sets not copied)
+Joust
+  Green label: complete
+  Yellow label: 10 of 12 chips
+  1 other version: under half its chips (its MAME clone set not copied)
+Bubbles
+  Release: complete
+  2 other versions: under half their chips (their MAME clone sets not copied)
+Splat!
+  Release: complete
+Sinistar
+  revision 3, upright / revision 3, cockpit: complete
+  revision 2, upright / revision 2, cockpit: 9 of 11 chips
+  1 other version: under half its chips (its MAME clone set not copied)
+Blaster
+  Release: complete
+  location test: 9 of 17 chips
+  conversion kit: 9 of 17 chips
+ON THE DRIVE: 8 files, 0 with no chip the pod knows (other games, notes, the computer&#x27;s own).
 Ejected. Press Enter.
 (Enter)
 <!-- /gen:roms-drive-screen --></pre>
@@ -92,15 +114,36 @@ Ejected. Press Enter.
   <pre class="readout"><!-- gen:roms-list-screen -->READING POD ROMS ...
 
 POD ROMS
-POD ROMS: 8 files, 8 zips; 100 supported chips.
-Defender: Red label complete. T.T Defender 8 of 10 chips.
-Stargate: Release complete.
-Robotron: 2084: Release 5, solid blue label complete; Unidesa license 11 of 12 chips; 1987 &#x27;shot-in-the-corner&#x27; bug fix 10 of 12 chips; 2012 &#x27;wave 201 start&#x27; hack 9 of 12 chips; 3 other versions partly (their MAME clone sets not copied).
-Joust: Green label complete; Yellow label 10 of 12 chips; 1 other version partly (its MAME clone set not copied).
-Bubbles: Release complete; 2 other versions partly (their MAME clone sets not copied).
-Splat!: Release complete.
-Sinistar: revision 3, upright / revision 3, cockpit complete; revision 2, upright / revision 2, cockpit 9 of 11 chips; 1 other version partly (its MAME clone set not copied).
-Blaster: Release complete; location test 9 of 17 chips; conversion kit 9 of 17 chips.
+CHIPS IN THE POD: 100.
+Defender
+  Red label: complete
+  T.T Defender: 8 of 10 chips
+Stargate
+  Release: complete
+Robotron: 2084
+  Release 5, solid blue label: complete
+  Unidesa license: 11 of 12 chips
+  1987 &#x27;shot-in-the-corner&#x27; bug fix: 10 of 12 chips
+  2012 &#x27;wave 201 start&#x27; hack: 9 of 12 chips
+  3 other versions: under half their chips (their MAME clone sets not copied)
+Joust
+  Green label: complete
+  Yellow label: 10 of 12 chips
+  1 other version: under half its chips (its MAME clone set not copied)
+Bubbles
+  Release: complete
+  2 other versions: under half their chips (their MAME clone sets not copied)
+Splat!
+  Release: complete
+Sinistar
+  revision 3, upright / revision 3, cockpit: complete
+  revision 2, upright / revision 2, cockpit: 9 of 11 chips
+  1 other version: under half its chips (its MAME clone set not copied)
+Blaster
+  Release: complete
+  location test: 9 of 17 chips
+  conversion kit: 9 of 17 chips
+TAKEN IN: 117 chips; 8 files removed from the drive.
  0  BACK
 ROMS&gt; 0
 <!-- /gen:roms-list-screen --></pre>
@@ -111,7 +154,7 @@ ROMS&gt; 0
   <video src="clips/tap-roms.mp4" poster="clips/tap-roms.png" muted loop playsinline controls preload="none" aria-label="Robotron&#x27;s high score screen in attract mode, running normally"></video>
   <img class="clipstill" src="clips/tap-roms.png" alt="Robotron&#x27;s high score screen in attract mode, running normally">
   <figcaption>Robotron in MAME, its set on POD ROMS; the pod switched on at 0.1 s.</figcaption>
-  <ol class="podlines" aria-label="What the pod printed"><li data-t="0.119"><span class="t">0.1 s</span>/E on pin 20, 1 MHz. Watchdog CBFF fed. CPU running.</li><li data-t="0.235"><span class="t">0.2 s</span>/E on pin 20, 1 MHz. Watchdog CBFF fed. CPU running. ROMS: Robotron: 2084 (Release 5, solid blue label), from 421 reads at D000-FFFF.</li><li data-t="0.252"><span class="t">0.3 s</span>/E on pin 20, 1 MHz. Watchdog CBFF fed. CPU running. ROMS: Robotron: 2084 (Release 5, solid blue label), from 421 reads at D000-FFFF. ROM CHECK: every ROM read right so far.</li></ol>
+  <ol class="podlines" aria-label="What the pod printed"><li data-t="0.135"><span class="t">0.1 s</span>WATCHING  ROM --  RAM ok  CPU waiting  0 faults</li><li data-t="0.235"><span class="t">0.2 s</span>ROMS: Robotron: 2084 (Release 5, solid blue label), from 421 reads at D000-FFFF.</li><li data-t="0.252"><span class="t">0.3 s</span>ROM CHECK: every ROM read right so far.</li><li data-t="0.252"><span class="t">0.3 s</span>WATCHING  ROM ok  RAM ok  CPU waiting  0 faults</li></ol>
 </figure><!-- /gen:roms-clip -->
 
   <h2 id="dump">Dumping a ROM board</h2>
