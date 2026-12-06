@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analog Beard: curious inventions, greybeard ingenuity</title>
-<meta name="description" content="Analog Beard: curious inventions, greybeard ingenuity. Circuits, code and coin-op. Coming soon.">
+<meta name="description" content="Analog Beard: curious inventions, greybeard ingenuity. Coming soon.">
 <meta name="theme-color" content="#1c1714">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://analogbeard.com/">
 <meta property="og:title" content="Analog Beard">
-<meta property="og:description" content="Curious inventions. Greybeard ingenuity. Circuits, code and coin-op. Coming soon.">
+<meta property="og:description" content="Curious inventions. Greybeard ingenuity. Coming soon.">
 <meta property="og:image" content="https://analogbeard.com/assets/analogbeard_banner_1600.png">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="640">
@@ -60,14 +60,6 @@
   }
   /* the tagline is always two lines, one statement each */
   h1 > span { display: block; }
-  .fields {
-    margin-top: 0.9rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .fields span { color: var(--amber); padding: 0 0.35em; }
   /* film grain over everything, and a soft vignette, so the page doesn't look like clean vector output */
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2;
@@ -107,7 +99,7 @@
   .logo .fil      { animation: filament 6.1s infinite; }
 
   /* the tagline's first word is on the tube's circuit: when the tube goes out the word flickers out
-     with it, and when the tube relights a new word flickers on with a brief amber glow. */
+     with it, and when the tube relights the word flickers back on with a brief amber glow. */
   @keyframes word-out {
     0% { opacity: 1; }    20% { opacity: .25; }  35% { opacity: .9; }
     55% { opacity: .1; }  70% { opacity: .55; }  100% { opacity: 0; }
@@ -256,16 +248,13 @@
 <!-- logo:end -->
   </div>
   <h1><span><span class="word">Curious</span> inventions.</span> <span>Greybeard ingenuity.</span></h1>
-  <p class="fields">Circuits<span>·</span>Code<span>·</span>Coin-op</p>
   <p class="soon">Coming soon</p>
 </main>
 <script>
   // The tube and the tagline's first word. The opening sketch-and-light-up runs once; then every 15 to
-  // 35 seconds the tube goes dark for 1 to 3 seconds, taking the word with it, and when it relights a
-  // different word comes on. "Curious" is the word in the page (what search engines and link previews
-  // see). With reduced motion: one random word, the lit tube, and nothing moves.
+  // 35 seconds the tube goes dark for 1 to 3 seconds, taking the word with it, and when it relights
+  // the word comes back on. With reduced motion: the lit tube, and nothing moves.
   (function () {
-    var WORDS = ["Uncanny", "Curious", "Wondrous"];
     var word = document.querySelector("h1 .word"), logo = document.querySelector(".logo");
     // holiday bling: Christmas lights in the beard from the day after Thanksgiving (the fourth
     // Thursday of November) to Dec 30. Add ?festive to the address to see them any time.
@@ -273,11 +262,7 @@
     var thanksgiving = 22 + (11 - new Date(year, 10, 1).getDay()) % 7;
     if (/[?&]festive\b/.test(location.search) ||
         (now >= new Date(year, 10, thanksgiving + 1) && now < new Date(year, 11, 31))) logo.classList.add("xmas");
-    function next() {
-      var options = WORDS.filter(function (w) { return w !== word.textContent; });
-      return options[Math.floor(Math.random() * options.length)];
-    }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { word.textContent = next(); return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setTimeout(function () { logo.classList.remove("intro"); }, 2800);
     function outage() {
       logo.classList.add("off");
@@ -285,8 +270,7 @@
       setTimeout(function () {
         logo.classList.remove("off"); logo.classList.add("relight");
         setTimeout(function () { logo.classList.remove("relight"); }, 1000);
-        setTimeout(function () {   // the word comes on as the filament catches
-          word.textContent = next();
+        setTimeout(function () {   // the word comes back on as the filament catches
           word.classList.remove("out"); void word.offsetWidth; word.classList.add("in");
         }, 400);
         setTimeout(outage, 15000 + Math.random() * 20000);

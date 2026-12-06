@@ -1,13 +1,11 @@
 # analogbeard.com
 
 The Analog Beard website: for now a single "coming soon" page. Curious inventions. Greybeard
-ingenuity. Circuits, code, coin-op.
+ingenuity.
 
-The tagline's first word rotates: the page says "Curious" (what search engines and link previews
-see), and it changes only when the tube goes out and relights (every 15 to 35 seconds, see below):
-the word goes dark with the tube and a new one comes on as the filament catches: Uncanny, Curious,
-Wondrous. Edit `WORDS` there to change the set. Visitors who ask for
-reduced motion get one random word and no flicker.
+The tagline's first word, "Curious", is on the tube's circuit: when the tube goes out (every 15 to
+35 seconds, see below) the word goes dark with it and comes back on as the filament catches. The
+word itself never changes. Visitors who ask for reduced motion get no flicker.
 
 ## How it's served
 
