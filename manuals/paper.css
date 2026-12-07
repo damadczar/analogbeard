@@ -390,10 +390,9 @@ body:has(> .bench) .railwrap { background: var(--paper); backdrop-filter: none; 
   .crumbs li + li::before { content: "›"; padding: 0 5px; color: #a3927b; }
   .crumbs a { display: inline-flex; align-items: center; min-height: 32px; color: #e8d9bf; text-decoration: none; }
   .crumbs a:hover { color: #ffb347; text-decoration: underline; }
-  /* the manual's own title, as its intro page has it: the kicker, then the product name in the title face */
-  .panetitle { margin: 4px 0 10px; }
-  .panetitle .kicker { margin: 0 0 6px; font: 600 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #b8a68c; }
-  .panetitle .name { margin: 0; font: 800 26px/1.02 var(--display); letter-spacing: -.01em; color: #f3e6cf; text-wrap: balance; }
+  /* the product name: the interface face at the contents' size (item 37: the display face is for page titles) */
+  .panetitle { margin: 28px 0 10px; }   /* the search is one group, the manual's name and stamp the next */
+  .panetitle .name { margin: 0; font: 700 14px/1.3 var(--body); color: #f3e6cf; text-wrap: balance; }
   .stamp { margin: 0 0 6px; font: 12px/1.5 var(--mono); color: #b8a68c; }
   .stamp span { display: block; }
   .crumbs { margin: 0 0 14px; padding: 0 0 12px; border-bottom: 1px solid #3a302a; }   /* the rule above the contents */
@@ -537,7 +536,7 @@ table.codes a code { font: 600 13.5px var(--mono); }
 }
 
 /* The landing pages (manualkit write_landings, owner 2026-12-07 item 31): "which board?" and each product's "which
-   revision?". The manuals' pane and running head and foot; their contents rows carry a second line. */
+   revision?". The manuals' pane, no running head or foot; their contents rows carry a second line. */
 @media screen {
   .landingrows > li > a { display: flex; align-items: baseline; }
   .landingrows > li > a .n { width: 22px; flex: none; }
@@ -552,11 +551,11 @@ body.landing .boards li { display: block; max-width: none; margin: 0; }
 .boards a { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; padding: 22px 0;
   border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
 .boards img { display: block; width: 100%; height: auto; box-shadow: 0 1px 0 #0002, 0 8px 18px -8px #0006; }
-.boards .model { font: 600 13px var(--mono); letter-spacing: .1em; color: var(--muted); }
-.boards b { display: block; font: 800 28px/1.1 var(--display); margin: 6px 0; }
-.boards small { font-size: 16px; color: var(--muted); }
+.boards b { display: block; font: 700 17px/1.3 var(--body); }
+.boards .model { display: block; margin: 2px 0 8px; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.boards small { display: block; font-size: 16px; line-height: 1.5; color: var(--muted); }
 .boards a:hover b { color: var(--mask); }
-@media screen and (max-width: 560px) { .boards a { grid-template-columns: 110px 1fr; gap: 16px; } .boards b { font-size: 22px; } }
+@media screen and (max-width: 560px) { .boards a { grid-template-columns: 110px 1fr; gap: 16px; } }
 /* the title block's revision line in pencil beside the title */
 body.landing .cover { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: none; align-items: center; gap: 0 40px; }
 body.landing .cover .covertitle { display: block; }
@@ -565,8 +564,13 @@ body.landing .cover .lede { max-width: 646px; }
 .revfig { margin: 0; }
 .revfig .sheet { margin: 0; }
 @media screen and (max-width: 720px) { body.landing .cover { grid-template-columns: minmax(0, 1fr); } .revfig { max-width: 320px; } }
-.revline { font: 500 15px var(--mono); white-space: nowrap; }
-body.landing ol.toc small .ver { display: block; font: 500 13px/1.6 var(--mono); }
+/* a revision: its name as the link, the year beside it, the board's marking and the versions small under it */
+body.landing ol.revs { list-style: none; margin: 10px 0 0; padding: 0; }
+body.landing .revs li { max-width: none; margin: 0; }
+.revs a { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink);
+  font: 14px/1.5 var(--body); }
+.revs b { margin-right: 10px; color: var(--mask); text-decoration: underline; }
+.revs small { display: block; font: 12px/1.6 var(--mono); color: var(--muted); }
 /* search results in the pane, as wide as it is: a floating list was cut off at the pane's edge */
 @media screen {
   .bench form.search .hits, .panebox form.search .hits { position: static; width: auto; max-height: none; margin-top: 6px; box-shadow: none; }
