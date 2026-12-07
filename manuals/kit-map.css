@@ -39,3 +39,4 @@ ol.legend .o i { font-style: normal; }
   .sheet { margin: 0; box-shadow: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+header .docstamp { font-size: 7pt; color: var(--muted); margin: 0; }

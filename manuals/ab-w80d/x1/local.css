@@ -52,7 +52,12 @@ table.watch td code { overflow-wrap: anywhere; }
 .vbar button[aria-pressed="true"] { color: var(--on-mask); }   /* on the accent, its own text colour (both themes) */
 /* The charts of docs/repair-logs/modes.toml. Modes page: a row a mode, a column a part, one word a cell. Tests page:
    a section a part, a row a mode; the mode's column narrow, its "not built yet" under it. */
+table.modeparts th { vertical-align: top; letter-spacing: .06em; }
+table.modeparts th small { display: block; font: 400 12px var(--mono); letter-spacing: 0; text-transform: none; color: var(--muted); }
 table.modeparts td, table.modeparts th { padding-right: 10px; }
+@media screen and (min-width: 640.02px), print {   /* a rule between columns; the phone's stacked rows have none */
+  table.modeparts td + td, table.modeparts th + th { border-left: 1px solid var(--rule); padding-left: 10px; }
+}
 table.modeparts td:first-child code, table.modefinds td:first-child code { white-space: nowrap; }
 table.modeparts th a { color: inherit; }
 p.chartkey { max-width: 66ch; font-size: 15px; color: var(--muted); }

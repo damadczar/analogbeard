@@ -44,15 +44,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pagemenu summary span { font: 600 12px var(--mono); color: #ffb347; }
 .pagemenu summary i { font-style: normal; color: #b8a68c; margin-left: 4px; }
 .pagemenu[open] summary { border-color: #ffb347; }
-.pagemenu ol { position: absolute; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px;
+.pagemenu > ol { position: absolute; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px;
   min-width: 240px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-.pagemenu li a { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 6px;
+.pagemenu > ol li a { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 6px;
   text-decoration: none; color: var(--ink); font-size: 16px; }
-.pagemenu li a span { font: 600 12px var(--mono); color: var(--mask); width: 12px; }
-.pagemenu li a:hover { background: var(--paper); }
-.pagemenu li a[aria-current="page"] { background: var(--mask); color: var(--on-mask); font-weight: 600; }
-.pagemenu li a[aria-current="page"] span { color: var(--on-mask); }
+.pagemenu > ol li a span { font: 600 12px var(--mono); color: var(--mask); width: 12px; }
+.pagemenu > ol li a:hover { background: var(--paper); }
+.pagemenu > ol li a[aria-current="page"] { background: var(--mask); color: var(--on-mask); font-weight: 600; }
+.pagemenu > ol li a[aria-current="page"] span { color: var(--on-mask); }
 /* desktop: twice the height, a big mark (owner, 2026-11-28) */
 @media (min-width: 760px) {
   .topbar .bar { min-height: 120px; }
@@ -478,7 +478,7 @@ ol.podlines .t { color: var(--phosphor-dim); }
 .pagemenu ol.menusecs { position: static; margin: 0 0 6px 34px; padding: 0; min-width: 0; border: 0; background: none;
   box-shadow: none; }
 .pagemenu ol.menusecs a { padding: 6px 10px; font-size: 15px; color: var(--muted); }
-.pagemenu ol { max-height: calc(100vh - 90px); overflow-y: auto; }
+.pagemenu > ol { max-height: calc(100vh - 90px); overflow-y: auto; }
 
 /* Search (../manual-search.js, the manual's search-index.js) and the way back to analogbeard.com (owner, 2026-11-29) */
 form.search { position: relative; margin: 0 0 14px; }
