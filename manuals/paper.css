@@ -238,8 +238,8 @@ dl.feats dd { margin: 4px 0 0 32px; font-size: 15px; color: var(--muted); }
   .cover { grid-template-columns: 1fr; margin-top: 24px; }
   .cover .photo { max-width: 300px; justify-self: end; }
   .titleblock, .titleblock tbody { display: block; }
-  .titleblock tr { display: grid; grid-template-columns: 64px 1fr; }
-  .titleblock tr:first-child { grid-template-columns: 64px 1fr 56px auto; }
+  .titleblock tr { display: grid; grid-template-columns: 88px 1fr; }
+  .titleblock tr:first-child { grid-template-columns: 88px 1fr 56px auto; }
   .titleblock th, .titleblock td { display: block; width: auto; border-width: 0 0 1px 0; }
   .titleblock th { border-right-width: 1px; }
   .titleblock tr:last-child > * { border-bottom: 0; }
@@ -291,6 +291,15 @@ main table:not(.titleblock) thead th { font: 600 12px var(--mono); letter-spacin
 @media screen and (min-width: 1100px) { .thumbs a { min-height: 44px; padding-top: 0; padding-bottom: 0; } }
 .titleblock ul.printlinks a { display: inline-flex; align-items: center; min-height: 44px; }
 .titleblock td:has(ul.printlinks) { padding-top: 0; padding-bottom: 0; }
+/* the firmware row: the version, and beside it the download (not on paper: .noprint) */
+.titleblock .ver { font: 600 16px var(--mono); margin-right: 18px; }
+.titleblock .fwget a { display: inline-flex; align-items: center; min-height: 44px; }
+.titleblock .fwget small { display: inline-block; margin-left: 6px; color: var(--muted); }
+.titleblock .fwget a.log { margin-left: 18px; }
+@media screen and (max-width: 520px) { .titleblock .ver { display: inline-block; padding-top: 8px; }
+  .titleblock .fwget small { display: block; margin: -8px 0 8px; }
+  .titleblock .fwget a.log { display: flex; margin: -8px 0 0; } }
+.titleblock td:has(.fwget) { padding-top: 0; padding-bottom: 0; }
 @media screen { .pager.runfoot a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; } }
 @media print { .titleblock tr:has(.printlinks) { display: none; } .cover .photo img { transform: none; } }
 @media print { table.chart .m, table.chart td.m, .sw { font-size: 9pt; } }

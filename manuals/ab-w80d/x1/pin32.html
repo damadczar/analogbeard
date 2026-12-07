@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head><!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The pin 32 switch · AB-W80D Manual</title>
+<meta name="manual-search" content="search-index.js?v=febf443a">
+<link rel="icon" type="image/png" sizes="32x32" href="../../brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="../../manual.css?v=00f89664">
+<link rel="stylesheet" href="../../pages.css?v=d748bb08">
+<link rel="stylesheet" href="../../paper.css?v=a92467cd">
+<link rel="stylesheet" href="local.css?v=bf032cb3">
+<script>document.documentElement.classList.add("js")</script>
+<!-- /gen:head --></head>
+<body>
+<!-- gen:nav --><aside class="bench" aria-label="Manual">
+  <a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a>
+  <a class="manualname" href="index.html">AB-W80D<br>Manual · rev X1</a>
+  <form class="search" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form>
+</aside>
+<nav class="thumbs" aria-label="Pages"><a href="index.html"><span class="n">0</span><span class="t">Intro</span></a><a href="how.html"><span class="n">1</span><span class="t">Theory</span></a><a href="setup.html"><span class="n">2</span><span class="t">Setup</span></a><a href="test.html"><span class="n">3</span><span class="t">Modes</span></a><a href="mode-tap.html"><span class="n">4</span><span class="t">TAP</span></a><a href="tests.html"><span class="n">5</span><span class="t">Tests</span></a><a href="roms.html"><span class="n">6</span><span class="t">ROMs</span></a><a href="trouble.html"><span class="n">7</span><span class="t">Faults</span></a><a href="games.html"><span class="n">A</span><span class="t">Checksums</span></a><a href="watch.html"><span class="n">B</span><span class="t">Watch</span></a><a href="pin32.html" aria-current="page"><span class="n">C</span><span class="t">Pin 32</span></a><a href="changelog.html"><span class="n">D</span><span class="t">Changes</span></a></nav>
+<header class="topbar slim">
+  <div class="bar">
+    <a class="home" href="index.html"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="docname">AB-W80D Manual</span></span></a>
+    <nav class="tabs" aria-label="Manual"><a href="index.html">Intro</a><a href="how.html">Theory</a><a href="setup.html">Setup</a><a href="test.html">Modes</a><a href="mode-tap.html">TAP</a><a href="tests.html">Tests</a><a href="roms.html">ROMs</a><a href="trouble.html">Faults</a><a href="games.html">Checksums</a><a href="watch.html">Watch</a><a href="pin32.html" aria-current="page">Pin 32</a><a href="changelog.html">Changes</a><form class="search intabs" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form></nav>
+    <details class="pagemenu"><summary aria-label="Pages in this manual"><b class="cur"><span>10</span>The pin 32 switch</b><b class="short">Pages</b><i aria-hidden="true">☰</i></summary><ol><li class="menutools"><form class="search" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><a class="sitelink" href="https://analogbeard.com/">analogbeard.com</a></li><li><a href="index.html"><span>0</span>Intro</a></li><li><a href="how.html"><span>1</span>Theory of operation</a></li><li><a href="setup.html"><span>2</span>Setup</a></li><li><a href="test.html"><span>3</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span>4</span>TAP in use</a></li><li><a href="tests.html"><span>5</span>Tests</a></li><li><a href="roms.html"><span>6</span>ROM files</a></li><li><a href="trouble.html"><span>7</span>Faults</a></li><li><a href="games.html"><span>8</span>Checksums</a></li><li><a href="watch.html"><span>9</span>Reading WATCH</a></li><li><a href="pin32.html" aria-current="page"><span>10</span>The pin 32 switch</a></li><li><a href="changelog.html"><span>11</span>Changelog</a></li></ol></details>
+  </div>
+</header>
+<script src="../../manual-search.js?v=ed277666" defer></script>
+<script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })(); (() => { const t = document.querySelector(".topbar"), tabs = t && t.querySelector(".tabs"), home = t && t.querySelector(".home .name"); if (!tabs || !home) return; const fit = () => { t.classList.remove("crowded"); if (getComputedStyle(tabs).display === "none") return; if (tabs.getBoundingClientRect().left < home.getBoundingClientRect().right + 16 || home.scrollWidth > home.clientWidth + 1 || tabs.scrollWidth > tabs.clientWidth + 1) t.classList.add("crowded"); }; fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit); })(); addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true)); (() => { const d = new Date(), y = d.getFullYear(), t = 22 + (11 - new Date(y, 10, 1).getDay()) % 7; if (/[?&]festive\b/.test(location.search) || (d >= new Date(y, 10, t + 1) && d < new Date(y, 11, 31))) document.querySelectorAll("img[data-festive]").forEach(i => { i.src = i.dataset.festive; }); })();</script><!-- /gen:nav -->
+<main class="wrap"><!-- gen:runhead --><div class="runhead"><a href="index.html">AB-W80D · Manual</a><span>The pin 32 switch</span></div><!-- /gen:runhead -->
+  <div class="pagehead">
+    <h1><span class="num">C</span>The pin 32 switch</h1>
+    <p class="lede">Rev X1 joins ribbon pin 32 straight through from the CPU board to the ROM board. This hand modification breaks that one line and puts a slide switch in it, so the ROM board's pin 32 can be held high while the pod owns the bus. The ROM board and its ribbon are not touched.</p>
+  </div>
+  <!-- The approved draft is docs/design/pin32-switch/page.html (owner, 2026-12-06: "put it in an appendix"). The
+       pictures are tools/gen_pod_manual.py p32_figures: kicad-cli renders of ab-w80d.kicad_pcb, every mark placed from
+       the board file. -->
+  <p class="warn"><b>Read first.</b> The cut is permanent. On the blitter games the pod's RAM test in TAP asks for the switch on TEST first (<a href="mode-tap.html#halt">Halting to test</a>). Set it to TEST for that test only, and back to RUN after: on TEST the blits never reach the screen.</p>
+  <!-- gen:in-section --><nav class="insection" aria-label="In this section"><b>In this section</b><ol><li><a href="#why">Why rev X1 needs it</a></li><li><a href="#need">What you need</a></li><li><a href="#back">The back: one cut, three joints</a></li><li><a href="#cut">Step 1: cut the trace 3 mm above joint A</a></li><li><a href="#wires">Step 2: solder the three wires on the back</a></li><li><a href="#switch">Step 3: fit the switch on the front</a></li><li><a href="#check">Step 4: check it before plugging into a game</a></li><li><a href="#positions">What the two positions do</a></li><li><a href="#next">How the next revision fixes it</a></li></ol></nav><!-- /gen:in-section -->
+
+  <h2 id="why">Why rev X1 needs it</h2>
+  <p>To test a board set from the middle of the ribbon, the pod halts the 6809E and drives the address and data lines itself. When the CPU halts, the CPU board pulls ribbon pin 32 (/BA-BS) low to say the bus is free.</p>
+  <p>On the ROM boards that carry the blitter chips, the same low on pin 32 turns on the ROM board's own address buffers, which drive A0-A15 onto the ribbon for the blitter. The pod would be driving the same sixteen lines at the same time: two outputs fighting, and addresses that can't be trusted.</p>
+  <p>Rev X1 wires its two ribbon headers pin for pin, so the ROM board always gets the CPU board's pin 32. The pod can read the line but can't give the ROM board a different level. Its firmware therefore refuses to halt these games from the ribbon, and says why.</p>
+  <ul>
+    <li><b>Affected:</b> ROM boards D9144, the Bubbles ROM board, D9176 and D9919. Their address buffers are enabled from pin 32.</li>
+    <li><b>Not affected:</b> Defender (D8572, D8520: pin 32 is not connected) and Stargate (D8730: no buffers on pin 32).</li>
+  </ul>
+  <p>The switch breaks pin 32 between the two headers. On TEST the ROM board sees pin 32 high, as if the CPU still owned the bus, and its buffers stay off.</p>
+  <p class="src">Sources: the board tables' <code>buffers.ribbon</code> and <code>ribbon.32</code> facts (D9144: Robotron drawing set p9); <code>docs/williams-design.md</code>, "Halting in the tap: the blitter ROM boards drive the address bus".</p>
+
+  <h2 id="need">What you need</h2>
+  <ul>
+    <li>A small slide switch with three legs in a row (SPDT)</li>
+    <li>One 1k resistor, 1/4 W or smaller</li>
+    <li>Thin insulated wire (30 AWG wire-wrap wire): two pieces of 7 cm and one of 12 cm</li>
+    <li>A sharp hobby knife, a fine soldering tip, hot glue or double-sided foam tape, heat-shrink for the resistor</li>
+    <li>A meter with a continuity beeper</li>
+  </ul>
+  <p>Unplug USB and both ribbons before you start.</p>
+
+  <h2 id="back">The back: one cut, three joints</h2>
+  <!-- gen:p32-back --><figure class="p32fig"><div class="sheet"><svg class="p32" viewBox="-3 -3 106.1 96.1" role="img" aria-label="The back of the AB-W80D with the cut and the three joints marked" font-family="Saira, Helvetica, Arial, sans-serif"><image href="pin32-back.png" x="-4.0" y="-4.0" width="108.1" height="98.1" preserveAspectRatio="none"/><polyline points="41.02,4.3 41.02,1.8 12,1.8 2.5,12 0,14.5 -2.2,14.5" fill="none" stroke="#10140f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="41.02,4.3 41.02,1.8 12,1.8 2.5,12 0,14.5 -2.2,14.5" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="41.02,24.3 28.02,17.5 0,17.5 -2.2,17.5" fill="none" stroke="#10140f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="41.02,24.3 28.02,17.5 0,17.5 -2.2,17.5" fill="none" stroke="#35c8ff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="80.68,68.22 23.68,31.22 7,22 0,22 -2.2,22" fill="none" stroke="#10140f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="80.68,68.22 23.68,31.22 7,22 0,22 -2.2,22" fill="none" stroke="#ff6a55" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><line x1="39.72" y1="21" x2="42.32" y2="21" stroke="#10140f" stroke-width="0.9" stroke-linecap="round"/><line x1="39.72" y1="21" x2="42.32" y2="21" stroke="#ff4fc3" stroke-width="0.6" stroke-linecap="round"/><circle cx="41.02" cy="24.3" r="1.5" fill="none" stroke="#10140f" stroke-width="0.72"/><circle cx="41.02" cy="24.3" r="1.5" fill="none" stroke="#35c8ff" stroke-width="0.45"/><circle cx="41.02" cy="4.3" r="1.5" fill="none" stroke="#10140f" stroke-width="0.72"/><circle cx="41.02" cy="4.3" r="1.5" fill="none" stroke="#ffffff" stroke-width="0.45"/><circle cx="80.68" cy="68.22" r="1.5" fill="none" stroke="#10140f" stroke-width="0.72"/><circle cx="80.68" cy="68.22" r="1.5" fill="none" stroke="#ff6a55" stroke-width="0.45"/><line x1="36.12" y1="31.9" x2="40.32" y2="25.7" stroke="#10140f" stroke-width="0.59"/><line x1="36.12" y1="31.9" x2="40.32" y2="25.7" stroke="#35c8ff" stroke-width="0.35"/><rect x="33.82" y="29.6" width="4.6" height="4.6" rx="2.3" fill="#35c8ff" stroke="#10140f" stroke-width="0.21"/><text x="36.12" y="32.94" text-anchor="middle" font-size="2.9" font-weight="700" fill="#10140f">A</text><line x1="47.42" y1="1.4" x2="42.12" y2="4.2" stroke="#10140f" stroke-width="0.59"/><line x1="47.42" y1="1.4" x2="42.12" y2="4.2" stroke="#ffffff" stroke-width="0.35"/><rect x="45.12" y="-0.9" width="4.6" height="4.6" rx="2.3" fill="#ffffff" stroke="#10140f" stroke-width="0.21"/><text x="47.42" y="2.44" text-anchor="middle" font-size="2.9" font-weight="700" fill="#10140f">B</text><line x1="88.48" y1="63.42" x2="81.88" y2="67.22" stroke="#10140f" stroke-width="0.59"/><line x1="88.48" y1="63.42" x2="81.88" y2="67.22" stroke="#ff6a55" stroke-width="0.35"/><rect x="86.18" y="61.12" width="4.6" height="4.6" rx="2.3" fill="#ff6a55" stroke="#10140f" stroke-width="0.21"/><text x="88.48" y="64.46" text-anchor="middle" font-size="2.9" font-weight="700" fill="#10140f">C</text><line x1="53.42" y1="15.5" x2="42.42" y2="20.9" stroke="#10140f" stroke-width="0.59"/><line x1="53.42" y1="15.5" x2="42.42" y2="20.9" stroke="#ff4fc3" stroke-width="0.35"/><rect x="49.95" y="13.2" width="6.95" height="4.6" rx="2.3" fill="#ff4fc3" stroke="#10140f" stroke-width="0.21"/><text x="53.42" y="16.4" text-anchor="middle" font-size="2.5" font-weight="700" fill="#10140f">CUT</text></svg></div><figcaption>The back, with the ROM RIBBON header (J2) at the top. This view is mirrored from the front: each header's square joint is pin 1, at the right. The three wires leave over the left edge to the switch on the front.</figcaption></figure><!-- /gen:p32-back -->
+  <ul class="p32key">
+    <li><span class="p32tag tX">CUT</span><span>The trace that joins the two pin 32 joints.</span></li>
+    <li><span class="p32tag tA">A</span><span>J1 pin 32, the CPU board's side. Lower header, upper row, fifth joint from the left.</span></li>
+    <li><span class="p32tag tB">B</span><span>J2 pin 32, the ROM board's side. Upper header, upper row, fifth joint from the left.</span></li>
+    <li><span class="p32tag tC">C</span><span>+5V. The square joint of the three JP1 joints (the WIDGET 5V jumper's USB pin).</span></li>
+  </ul>
+
+  <h2 id="cut">Step 1: cut the trace 3 mm above joint A</h2>
+  <div class="p32pair">
+    <!-- gen:p32-cut --><figure class="p32fig"><div class="sheet"><svg class="p32" viewBox="29.02 0 22 29" role="img" aria-label="Close-up of the trace between the two ribbon headers, with the cut marked 3 mm above J1 pin 32" font-family="Saira, Helvetica, Arial, sans-serif"><image href="pin32-back.png" x="-4.0" y="-4.0" width="108.1" height="98.1" preserveAspectRatio="none"/><polyline points="41.02,4.3 39.75,5.57 39.75,15.23 41.02,16.5 41.02,24.3" fill="none" stroke="#ffffff" stroke-width=".12" stroke-dasharray=".5 .35" opacity=".95"/><line x1="40.47" y1="21" x2="41.57" y2="21" stroke="#10140f" stroke-width="0.52" stroke-linecap="round"/><line x1="40.47" y1="21" x2="41.57" y2="21" stroke="#ff4fc3" stroke-width="0.22" stroke-linecap="round"/><circle cx="41.02" cy="24.3" r="1.15" fill="none" stroke="#10140f" stroke-width="0.32"/><circle cx="41.02" cy="24.3" r="1.15" fill="none" stroke="#35c8ff" stroke-width="0.2"/><circle cx="41.02" cy="4.3" r="1.15" fill="none" stroke="#10140f" stroke-width="0.32"/><circle cx="41.02" cy="4.3" r="1.15" fill="none" stroke="#ffffff" stroke-width="0.2"/><line x1="47.22" y1="19.4" x2="41.72" y2="21" stroke="#10140f" stroke-width="0.24"/><line x1="47.22" y1="19.4" x2="41.72" y2="21" stroke="#ff4fc3" stroke-width="0.14"/><rect x="45.65" y="18.4" width="3.14" height="2" rx="1" fill="#ff4fc3" stroke="#10140f" stroke-width="0.09"/><text x="47.22" y="19.81" text-anchor="middle" font-size="1.15" font-weight="700" fill="#10140f">CUT</text><line x1="47.22" y1="22.7" x2="42.12" y2="23.9" stroke="#10140f" stroke-width="0.24"/><line x1="47.22" y1="22.7" x2="42.12" y2="23.9" stroke="#35c8ff" stroke-width="0.14"/><rect x="46.22" y="21.7" width="2" height="2" rx="1" fill="#35c8ff" stroke="#10140f" stroke-width="0.09"/><text x="47.22" y="23.17" text-anchor="middle" font-size="1.3" font-weight="700" fill="#10140f">A</text><line x1="47.22" y1="2.2" x2="42.02" y2="3.6" stroke="#10140f" stroke-width="0.24"/><line x1="47.22" y1="2.2" x2="42.02" y2="3.6" stroke="#ffffff" stroke-width="0.14"/><rect x="46.22" y="1.2" width="2" height="2" rx="1" fill="#ffffff" stroke="#10140f" stroke-width="0.09"/><text x="47.22" y="2.67" text-anchor="middle" font-size="1.3" font-weight="700" fill="#10140f">B</text><g stroke="#ff4fc3" stroke-width=".1"><line x1="37.22" y1="21" x2="37.22" y2="24.3"/><line x1="36.82" y1="21" x2="40.32" y2="21" stroke-dasharray=".25 .25"/><line x1="36.82" y1="24.3" x2="37.62" y2="24.3"/></g><rect x="32.32" y="21.8" width="4.5" height="1.7" rx=".3" fill="#10140f" opacity=".8"/><text x="34.57" y="23.07" text-anchor="middle" font-size="1.15" fill="#fff">3 mm</text></svg></div><figcaption>The dashed line follows pin 32's trace from B down to A. It is 0.15 mm wide. The traces on each side of the cut are 1.1 mm away.</figcaption></figure><!-- /gen:p32-cut -->
+    <div>
+      <ol>
+        <li>Find joint A and the thin trace that runs straight up from it toward the other header.</li>
+        <li>About 3 mm above the centre of the joint, make two knife cuts across that trace, 1 mm apart, down to the bare board.</li>
+        <li>Lift out the sliver of copper between the cuts with the knife tip.</li>
+        <li>Keep the cuts short. Stay on the one trace; the neighbours carry pins <!-- gen:p32-neighbours -->18 and 31<!-- /gen:p32-neighbours -->.</li>
+      </ol>
+      <p><b>Check with the beeper:</b></p>
+      <ul>
+        <li>A to B: silent.</li>
+        <li>A to the joint below it (pin 31): silent.</li>
+        <li>B to the joints beside it in its row (pins 30 and 34) and below it (pin 31): silent.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="wires">Step 2: solder the three wires on the back</h2>
+  <div class="p32pair">
+    <!-- gen:p32-c --><figure class="p32fig"><div class="sheet"><svg class="p32" viewBox="69.98 56.92 22 30" role="img" aria-label="Close-up of the three JP1 joints on the back; the square one is +5V" font-family="Saira, Helvetica, Arial, sans-serif"><image href="pin32-back.png" x="-4.0" y="-4.0" width="108.1" height="98.1" preserveAspectRatio="none"/><circle cx="80.68" cy="68.22" r="1.25" fill="none" stroke="#10140f" stroke-width="0.35"/><circle cx="80.68" cy="68.22" r="1.25" fill="none" stroke="#ff6a55" stroke-width="0.22"/><line x1="86.18" y1="64.12" x2="81.68" y2="67.32" stroke="#10140f" stroke-width="0.24"/><line x1="86.18" y1="64.12" x2="81.68" y2="67.32" stroke="#ff6a55" stroke-width="0.14"/><rect x="85.18" y="63.12" width="2" height="2" rx="1" fill="#ff6a55" stroke="#10140f" stroke-width="0.09"/><text x="86.18" y="64.59" text-anchor="middle" font-size="1.3" font-weight="700" fill="#10140f">C</text></svg></div><figcaption>JP1's three joints, near the bottom right of the back. C is the square one.</figcaption></figure><!-- /gen:p32-c -->
+    <div>
+      <ol>
+        <li>Solder a 7 cm wire to joint A and another to joint B. These are through-hole joints: reheat the joint and lay the stripped end into it.</li>
+        <li>Solder the 12 cm wire to joint C.</li>
+        <li>Lead all three across the back to the left edge, level with the gap between the two headers, as the picture of the back shows.</li>
+        <li>Check that no stripped end touches the joint next to it.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="switch">Step 3: fit the switch on the front</h2>
+  <!-- gen:p32-front --><figure class="p32fig"><div class="sheet"><svg class="p32" viewBox="-3 -3 106.1 96.1" role="img" aria-label="The front of the AB-W80D with the switch glued beside the ROM RIBBON header" font-family="Saira, Helvetica, Arial, sans-serif"><image href="pin32-front.png" x="-4.0" y="-4.0" width="108.1" height="98.1" preserveAspectRatio="none"/><rect x="81.3" y="15.4" width="11.4" height="4.2" rx=".5" fill="#d9dde0" stroke="#10140f" stroke-width=".3"/><rect x="87.6" y="16.1" width="3.6" height="2.8" rx=".3" fill="#2a2e31"/><polyline points="102.19,14.5 99.99,14.5 87,14.5 87,17.5" fill="none" stroke="#10140f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="102.19,14.5 99.99,14.5 87,14.5 87,17.5" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="102.19,17.5 99.99,17.5 90,17.5" fill="none" stroke="#10140f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="102.19,17.5 99.99,17.5 90,17.5" fill="none" stroke="#35c8ff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="102.19,22 99.99,22 84,22 84,17.5" fill="none" stroke="#10140f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="102.19,22 99.99,22 84,22 84,17.5" fill="none" stroke="#ff6a55" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="92.2" y="21.1" width="5" height="1.8" rx=".5" fill="#d8b98a" stroke="#10140f" stroke-width=".25"/><text x="94.7" y="22.52" text-anchor="middle" font-size="1.5" font-weight="700" fill="#10140f">1k</text><circle cx="90" cy="17.5" r=".55" fill="#f2c94c" stroke="#10140f" stroke-width=".2"/><circle cx="87" cy="17.5" r=".55" fill="#f2c94c" stroke="#10140f" stroke-width=".2"/><circle cx="84" cy="17.5" r=".55" fill="#f2c94c" stroke="#10140f" stroke-width=".2"/><line x1="75.5" y1="17.5" x2="81.3" y2="17.5" stroke="#10140f" stroke-width="0.59"/><line x1="75.5" y1="17.5" x2="81.3" y2="17.5" stroke="#f2c94c" stroke-width="0.35"/><rect x="70.27" y="15.6" width="10.46" height="3.8" rx="1.9" fill="#f2c94c" stroke="#10140f" stroke-width="0.17"/><text x="75.5" y="18.33" text-anchor="middle" font-size="2.3" font-weight="700" fill="#10140f">SWITCH</text></svg></div><figcaption>The front. The switch sits in the clear area to the right of the ROM RIBBON header, under its label. The wires come round the right edge.</figcaption></figure><!-- /gen:p32-front -->
+  <!-- gen:p32-switch --><figure class="p32fig"><div class="sheet"><svg class="p32sw" viewBox="-70 20 800 262" role="img" aria-label="The switch: leg nearest RUN to A, middle leg to B, third leg through the 1k resistor to C" font-family="Saira, Helvetica, Arial, sans-serif"><g font-size="15">
+<rect x="210" y="70" width="220" height="70" rx="8" fill="#d9dde0" stroke="#2a211b" stroke-width="2"/>
+<rect x="330" y="50" width="56" height="28" rx="4" fill="#2a211b"/>
+<text x="358" y="40" text-anchor="middle" fill="#2a211b" font-weight="700">RUN</text>
+<text x="256" y="40" text-anchor="middle" fill="#6b5d4c">TEST</text>
+<path d="M300 36 h-18 m18 0 h18" stroke="#6b5d4c" stroke-width="1.5"/>
+<g stroke="#2a211b" stroke-width="5" stroke-linecap="round"><line x1="250" y1="140" x2="250" y2="172"/><line x1="320" y1="140" x2="320" y2="172"/><line x1="390" y1="140" x2="390" y2="172"/></g>
+<path d="M390 172 V214 H520" fill="none" stroke="#1d9fd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 172 V256 H520" fill="none" stroke="#8a918a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 172 V214 H206 M150 214 H110" fill="none" stroke="#e2543f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="203" width="56" height="22" rx="6" fill="#d8b98a" stroke="#2a211b" stroke-width="2"/>
+<text x="178" y="247" text-anchor="middle" fill="#2a211b">1k resistor</text>
+<text x="100" y="210" text-anchor="end" fill="#2a211b" font-weight="700">C</text><text x="100" y="229" text-anchor="end" fill="#6b5d4c">JP1 square joint, +5V</text>
+<text x="530" y="210" fill="#2a211b" font-weight="700">A</text><text x="530" y="229" fill="#6b5d4c">J1 pin 32, CPU board</text>
+<text x="530" y="252" fill="#2a211b" font-weight="700">B</text><text x="530" y="271" fill="#6b5d4c">J2 pin 32, ROM board</text>
+<text x="320" y="112" text-anchor="middle" fill="#2a211b">middle leg is B</text>
+</g></svg></div><figcaption>The slider connects the middle leg to the leg it is pushed toward.</figcaption></figure><!-- /gen:p32-switch -->
+  <ol>
+    <li>Wire B to the middle leg.</li>
+    <li>Wire A to the leg nearest the board's edge. Slider toward the edge is RUN.</li>
+    <li>Wire C to one end of the 1k resistor, and the resistor's other end to the third leg. Cover the resistor and its joints with heat-shrink. Slider away from the edge is TEST.</li>
+    <li>Glue or tape the switch down with its legs clear of the board, and tack the wires at the edge.</li>
+  </ol>
+
+  <h2 id="check">Step 4: check it before plugging into a game</h2>
+  <table class="chart stack closed"><thead><tr><th>Switch</th><th>Measure</th><th>Expect</th></tr></thead><tbody>
+    <tr><td>RUN</td><td data-l="Measure">A to B, beeper, no power</td><td data-l="Expect">beep</td></tr>
+    <tr><td>TEST</td><td data-l="Measure">A to B, beeper, no power</td><td data-l="Expect">silent</td></tr>
+    <tr><td>TEST</td><td data-l="Measure">B to C, ohms, no power</td><td data-l="Expect">1.0 k</td></tr>
+    <tr><td>TEST</td><td data-l="Measure">B to ground, volts, USB plugged in, no ribbons</td><td data-l="Expect">about 5 V</td></tr>
+    <tr><td>RUN</td><td data-l="Measure">B to C, ohms, no power</td><td data-l="Expect">open</td></tr>
+  </tbody></table>
+  <p>Ground is the GND pad of the EXT +5V connector.</p>
+
+  <h2 id="positions">What the two positions do</h2>
+  <ul>
+    <li><b>RUN:</b> pin 32 passes straight through, as on an unmodified rev X1. Use this to watch a running game.</li>
+    <li><b>TEST:</b> the ROM board's pin 32 is held high through 1k, so its address buffers stay off the ribbon while the CPU is halted. The pod still sees the CPU board's pin 32.</li>
+    <li>A blitter game left running on TEST will not show its blits' addresses on the ribbon.</li>
+    <li>Defender and Stargate do not need the switch.</li>
+  </ul>
+  <p class="src">Why 1k to +5V is enough: on Robotron's ROM board (D9144, Robotron drawing set p9) pin 32 feeds the 74LS245 and 74LS244 address buffers and two more gate inputs, with no pull-up of its own. A 74LS input takes at most 20 µA when high, so the line sits within 0.1 V of +5V. On TEST the +5V reaches only the ROM board's side; the pod's own input is on the CPU side of the cut.</p>
+  <p class="src"><!-- gen:p32-where -->Positions are from the rev X1 board file: J1 pin 32 and J2 pin 32 are 20 mm apart; the cut is on the back copper, 3.3 mm from the centre of J1 pin 32.<!-- /gen:p32-where --></p>
+
+  <h2 id="next">How the next revision fixes it</h2>
+  <p>The next revision has this switch built in, worked by the pod itself. No modification is needed, and nothing is set by hand before a test.</p>
+
+  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="watch.html"><small>← B</small> <b>Reading WATCH</b></a><span class="folio">C</span><a class="next" href="changelog.html"><b>Changelog</b> <small>D →</small></a></nav><!-- /gen:pager -->
+</main>
+</body>
+</html>

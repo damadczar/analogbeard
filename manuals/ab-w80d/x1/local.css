@@ -50,3 +50,32 @@ table.watch td code { overflow-wrap: anywhere; }
    screen. Numbers as the page numbers are. */
 .step { --step: var(--mask); }
 .vbar button[aria-pressed="true"] { color: var(--on-mask); }   /* on the accent, its own text colour (both themes) */
+/* The charts of docs/repair-logs/modes.toml. Modes page: a row a mode, a column a part, one word a cell. Tests page:
+   a section a part, a row a mode; the mode's column narrow, its "not built yet" under it. */
+table.modeparts td, table.modeparts th { padding-right: 10px; }
+table.modeparts td:first-child code, table.modefinds td:first-child code { white-space: nowrap; }
+table.modeparts th a { color: inherit; }
+p.chartkey { max-width: 66ch; font-size: 15px; color: var(--muted); }
+p.chartkey b { color: var(--ink); }
+section.part { margin-top: 12px; }
+section.part > p { max-width: 66ch; }
+section.part h3 { margin-top: 30px; }
+table.modefinds td:first-child { width: 17%; }
+/* A mode's own page (mode-tap.html): a section a subject, then its examples */
+section.inuse { margin-top: 36px; }
+section.inuse p, section.inuse ol, section.inuse ul { max-width: 66ch; }
+
+/* Appendix C, the pin 32 switch (pin32.html): renders of the board with the joints marked; a close-up beside its steps */
+.p32fig { margin: 18px 0; }
+.p32fig svg { display: block; width: 100%; height: auto; }
+.p32fig figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; max-width: 66ch; }
+.p32pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 22px; align-items: start; }
+.p32pair .p32fig { margin-top: 0; }
+@media (max-width: 640px) { .p32pair { grid-template-columns: 1fr; } }
+.p32key { list-style: none; padding: 0; display: grid; gap: 8px; max-width: 66ch; }
+.p32key li { display: grid; grid-template-columns: 3.6em 1fr; gap: 10px; align-items: baseline; }
+.p32tag { font-weight: 700; font-size: 14px; text-align: center; border-radius: 99px; padding: 1px 0; color: #10140f;
+  border: 1px solid #10140f; }
+.p32tag.tA { background: #35c8ff; } .p32tag.tB { background: #fff; } .p32tag.tC { background: #ff6a55; }
+.p32tag.tX { background: #ff4fc3; }
+p.src { font-size: 14px; color: var(--muted); max-width: 66ch; }
