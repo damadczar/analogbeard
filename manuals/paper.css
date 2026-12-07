@@ -202,6 +202,7 @@ figure.setfig { max-width: 640px; margin: 18px auto 0; }
 .cover .photo { grid-area: p; margin-top: 28px !important; } .cover .titleblock { grid-area: b; }
 .cover .kicker { font: 600 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 .cover h1 { font: 800 clamp(40px, 6.4vw, 58px)/.98 var(--display); letter-spacing: -.02em; margin: 0; }
+@media screen and (max-width: 359px) { .cover h1 { font-size: 36px; } }   /* "Diagnostics Pod" stays on one line at 320 */
 .cover .lede { margin-top: 28px; font-size: 19px; color: var(--muted); }
 .cover .photo { margin: 0; }
 .cover .photo .sheet { padding: 0; }
