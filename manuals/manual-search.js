@@ -1,18 +1,32 @@
 /* Search in a manual (owner, 2026-11-29: "simple text search"): the manual's generator (tools/manualkit.py) writes
    search-index.js beside the pages, every section's page, heading, anchor and text, from the pages it just wrote. The
    index loads the first time a search box is used; a section matches when it holds every word typed, its heading
-   counting most. No server: it works from a local copy too. */
+   counting most. No server: it works from a local copy too.
+
+   The landing pages search every manual: a <meta name="manual-search"> per manual, with data-base (its folder, from
+   this page) and data-manual (its part, written before each result). */
 (() => {
   let index = null;
-  function load() {
-    if (index) return Promise.resolve(index);
+  /* every index sets the same window.MANUAL_SEARCH, so one at a time; a manual that isn't there is skipped */
+  function one(meta) {
     return new Promise(res => {
-      const s = document.createElement("script");
-      s.src = (document.querySelector('meta[name="manual-search"]') || {}).content || "search-index.js";
-      s.onload = () => res(index = window.MANUAL_SEARCH || []);
-      s.onerror = () => res(index = []);
-      document.head.appendChild(s);
+      const el = document.createElement("script"), d = meta ? meta.dataset : {};
+      /* another manual's index has no version in its address: a new address each hour, so no cache holds an old one */
+      el.src = ((meta && meta.content) || "search-index.js") + (d.base ? "?h=" + Math.floor(Date.now() / 36e5) : "");
+      el.onload = () => res((window.MANUAL_SEARCH || []).map(e => d.base ? { ...e, u: d.base + e.u, m: d.manual } : e));
+      el.onerror = () => res([]);
+      document.head.appendChild(el);
     });
+  }
+  let loading = null;
+  function load() {
+    if (loading) return loading;
+    const metas = [...document.querySelectorAll('meta[name="manual-search"]')];
+    return loading = (async () => {
+      let all = [];
+      for (const m of metas.length ? metas : [null]) all = all.concat(await one(m));
+      return index = all;
+    })();
   }
   /* the pages write a true minus (−12V) and en dashes (1980–83); a keyboard types a hyphen: the same here */
   const fold = t => t.toLowerCase().replace(/[\u2212\u2013\u2014]/g, "-");
@@ -21,7 +35,7 @@
     const words = fold(q).split(/\s+/).filter(Boolean);
     const out = [];
     for (const e of index) {
-      const head = fold(e.h), all = head + " " + fold(e.t);
+      const head = fold(e.h), all = head + " " + fold((e.m || "") + " " + e.t);
       if (!words.every(w => all.includes(w))) continue;
       let score = 0;
       for (const w of words) score += (head.includes(w) ? 20 : 0) + all.split(w).length - 1;
@@ -47,7 +61,7 @@
       const q = input.value.trim();
       if (q.length < 2) { list.hidden = true; list.innerHTML = ""; return; }
       const words = fold(q).split(/\s+/).filter(Boolean), hits = find(q);
-      list.innerHTML = hits.length ? hits.map(e => `<li><a href="${esc(e.u)}"><b>${esc(e.p)}${e.h && e.h !== e.p ? " › " +
+      list.innerHTML = hits.length ? hits.map(e => `<li><a href="${esc(e.u)}"><b>${e.m ? esc(e.m) + " · " : ""}${esc(e.p)}${e.h && e.h !== e.p ? " › " +
         esc(e.h) : ""}</b><span>${snippet(e.t, words)}</span></a></li>`).join("") : '<li class="none">Nothing found</li>';
       list.hidden = false;
     });

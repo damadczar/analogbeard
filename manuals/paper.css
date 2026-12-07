@@ -534,3 +534,40 @@ table.codes a code { font: 600 13.5px var(--mono); }
   @page { @bottom-left { font: 500 7pt/1.5 "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em;
     text-transform: uppercase; color: #5e5246; white-space: pre; vertical-align: middle; } }
 }
+
+/* The landing pages (manualkit write_landings, owner 2026-12-07 item 31): "which board?" and each product's "which
+   revision?". The manuals' pane and running head and foot; their contents rows carry a second line. */
+@media screen {
+  .landingrows > li > a { display: flex; align-items: baseline; }
+  .landingrows > li > a .n { width: 22px; flex: none; }
+  .landingrows b { display: block; font-weight: 600; }
+  .landingrows small { display: block; font: 12px/1.5 var(--mono); color: #b8a68c; }
+  .landingrows a:hover small { color: #e8d9bf; }
+  .landingrows a[aria-current] small { color: var(--muted); }
+  .panebox .landingrows > li > a { align-items: baseline; padding-top: 10px; padding-bottom: 10px; }
+}
+body.landing ul.boards { display: block; list-style: none; margin: 18px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+body.landing .boards li { display: block; max-width: none; margin: 0; }
+.boards a { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; padding: 22px 0;
+  border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+.boards img { display: block; width: 100%; height: auto; box-shadow: 0 1px 0 #0002, 0 8px 18px -8px #0006; }
+.boards .model { font: 600 13px var(--mono); letter-spacing: .1em; color: var(--muted); }
+.boards b { display: block; font: 800 28px/1.1 var(--display); margin: 6px 0; }
+.boards small { font-size: 16px; color: var(--muted); }
+.boards a:hover b { color: var(--mask); }
+@media screen and (max-width: 560px) { .boards a { grid-template-columns: 110px 1fr; gap: 16px; } .boards b { font-size: 22px; } }
+/* the title block's revision line in pencil beside the title */
+body.landing .cover { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: none; align-items: center; gap: 0 40px; }
+body.landing .cover .covertitle { display: block; }
+body.landing .cover .covertitle > * { grid-area: auto; }
+body.landing .cover .lede { max-width: 646px; }
+.revfig { margin: 0; }
+.revfig .sheet { margin: 0; }
+@media screen and (max-width: 720px) { body.landing .cover { grid-template-columns: minmax(0, 1fr); } .revfig { max-width: 320px; } }
+.revline { font: 500 15px var(--mono); white-space: nowrap; }
+body.landing ol.toc small .ver { display: block; font: 500 13px/1.6 var(--mono); }
+/* search results in the pane, as wide as it is: a floating list was cut off at the pane's edge */
+@media screen {
+  .bench form.search .hits, .panebox form.search .hits { position: static; width: auto; max-height: none; margin-top: 6px; box-shadow: none; }
+  .bench form.search .hits a, .panebox form.search .hits a { overflow-wrap: anywhere; }
+}
