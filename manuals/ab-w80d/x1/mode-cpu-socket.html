@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>CPU BD: SOCKET in use · AB-W80D Manual</title>
-<meta name="manual-search" content="search-index.js?v=116f135d">
+<meta name="manual-search" content="search-index.js?v=1bd8dd5e">
 <link rel="icon" type="image/png" sizes="32x32" href="../../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
@@ -16,13 +16,13 @@
 <script>document.documentElement.classList.add("js")</script>
 <!-- /gen:head --></head>
 <body>
-<!-- gen:nav --><aside class="bench" aria-label="Manual"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.08-9896996</span><span>firmware 0.21.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="test.html"><span class="n">3</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">4</span>TAP in use</a></li><li><a href="mode-cpu-socket.html" aria-current="page"><span class="n">5</span>CPU BD: SOCKET in use</a><ol class="sidesecs"><li><a href="#socket-start">Setting up</a></li><li><a href="#socket-ram">The RAM test</a></li><li><a href="#socket-stops">When it stops</a></li></ol></li><li><a href="tests.html"><span class="n">6</span>Tests</a></li><li><a href="roms.html"><span class="n">7</span>ROM files</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="games.html"><span class="n">A</span>Checksums</a></li><li><a href="watch.html"><span class="n">B</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">C</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">D</span>Changelog</a></li><li><a href="commands.html"><span class="n">E</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.21.0.zip" download>Download firmware 0.21.0</a></li></ul></aside>
-<nav class="thumbs" aria-label="Pages"><a href="index.html"><span class="n">0</span><span class="t">Intro</span></a><a href="how.html"><span class="n">1</span><span class="t">Theory</span></a><a href="setup.html"><span class="n">2</span><span class="t">Setup</span></a><a href="test.html"><span class="n">3</span><span class="t">Modes</span></a><a href="mode-tap.html"><span class="n">4</span><span class="t">TAP</span></a><a href="mode-cpu-socket.html" aria-current="page"><span class="n">5</span><span class="t">CPU BD: SOCKET</span></a><a href="tests.html"><span class="n">6</span><span class="t">Tests</span></a><a href="roms.html"><span class="n">7</span><span class="t">ROMs</span></a><a href="trouble.html"><span class="n">8</span><span class="t">Faults</span></a><a href="games.html"><span class="n">A</span><span class="t">Checksums</span></a><a href="watch.html"><span class="n">B</span><span class="t">Watch</span></a><a href="pin32.html"><span class="n">C</span><span class="t">Pin 32</span></a><a href="changelog.html"><span class="n">D</span><span class="t">Changes</span></a><a href="commands.html"><span class="n">E</span><span class="t">Tech</span></a></nav>
+<!-- gen:nav --><aside class="bench" aria-label="Manual"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.08-53c12e4</span><span>firmware 0.21.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="test.html"><span class="n">3</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">4</span>TAP in use</a></li><li><a href="mode-cpu-socket.html" aria-current="page"><span class="n">5</span>CPU BD: SOCKET in use</a><ol class="sidesecs"><li><a href="#socket-walk">Start to finish</a></li><li><a href="#socket-wrong">If something goes wrong</a></li><li><a href="#socket-start">Setting up</a></li><li><a href="#socket-ram">The RAM test</a></li><li><a href="#socket-stops">When it stops</a></li></ol></li><li><a href="tests.html"><span class="n">6</span>Tests</a></li><li><a href="roms.html"><span class="n">7</span>ROM files</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="games.html"><span class="n">A</span>Checksums</a></li><li><a href="watch.html"><span class="n">B</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">C</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">D</span>Changelog</a></li><li><a href="commands.html"><span class="n">E</span>Technician&#x27;s commands</a></li><li><a href="sets.html"><span class="n">F</span>Board sets</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.21.0.zip" download>Download firmware 0.21.0</a></li></ul></aside>
+<nav class="thumbs" aria-label="Pages"><a href="index.html"><span class="n">0</span><span class="t">Intro</span></a><a href="how.html"><span class="n">1</span><span class="t">Theory</span></a><a href="setup.html"><span class="n">2</span><span class="t">Setup</span></a><a href="test.html"><span class="n">3</span><span class="t">Modes</span></a><a href="mode-tap.html"><span class="n">4</span><span class="t">TAP</span></a><a href="mode-cpu-socket.html" aria-current="page"><span class="n">5</span><span class="t">CPU BD: SOCKET</span></a><a href="tests.html"><span class="n">6</span><span class="t">Tests</span></a><a href="roms.html"><span class="n">7</span><span class="t">ROMs</span></a><a href="trouble.html"><span class="n">8</span><span class="t">Faults</span></a><a href="games.html"><span class="n">A</span><span class="t">Checksums</span></a><a href="watch.html"><span class="n">B</span><span class="t">Watch</span></a><a href="pin32.html"><span class="n">C</span><span class="t">Pin 32</span></a><a href="changelog.html"><span class="n">D</span><span class="t">Changes</span></a><a href="commands.html"><span class="n">E</span><span class="t">Tech</span></a><a href="sets.html"><span class="n">F</span><span class="t">Sets</span></a></nav>
 <header class="topbar slim">
   <div class="bar">
     <a class="home" href="index.html"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="docname">AB-W80D Manual</span></span></a>
-    <nav class="tabs" aria-label="Manual"><a href="index.html">Intro</a><a href="how.html">Theory</a><a href="setup.html">Setup</a><a href="test.html">Modes</a><a href="mode-tap.html">TAP</a><a href="mode-cpu-socket.html" aria-current="page">CPU BD: SOCKET</a><a href="tests.html">Tests</a><a href="roms.html">ROMs</a><a href="trouble.html">Faults</a><a href="games.html">Checksums</a><a href="watch.html">Watch</a><a href="pin32.html">Pin 32</a><a href="changelog.html">Changes</a><a href="commands.html">Tech</a><form class="search intabs" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form></nav>
-    <details class="pagemenu"><summary aria-label="Menu"><b class="cur"><span>5</span>CPU BD: SOCKET in use</b><b class="short">Menu</b><i aria-hidden="true">☰</i></summary><div class="panebox"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.08-9896996</span><span>firmware 0.21.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="test.html"><span class="n">3</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">4</span>TAP in use</a></li><li><a href="mode-cpu-socket.html" aria-current="page"><span class="n">5</span>CPU BD: SOCKET in use</a><ol class="sidesecs"><li><a href="#socket-start">Setting up</a></li><li><a href="#socket-ram">The RAM test</a></li><li><a href="#socket-stops">When it stops</a></li></ol></li><li><a href="tests.html"><span class="n">6</span>Tests</a></li><li><a href="roms.html"><span class="n">7</span>ROM files</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="games.html"><span class="n">A</span>Checksums</a></li><li><a href="watch.html"><span class="n">B</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">C</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">D</span>Changelog</a></li><li><a href="commands.html"><span class="n">E</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.21.0.zip" download>Download firmware 0.21.0</a></li></ul></div></details>
+    <nav class="tabs" aria-label="Manual"><a href="index.html">Intro</a><a href="how.html">Theory</a><a href="setup.html">Setup</a><a href="test.html">Modes</a><a href="mode-tap.html">TAP</a><a href="mode-cpu-socket.html" aria-current="page">CPU BD: SOCKET</a><a href="tests.html">Tests</a><a href="roms.html">ROMs</a><a href="trouble.html">Faults</a><a href="games.html">Checksums</a><a href="watch.html">Watch</a><a href="pin32.html">Pin 32</a><a href="changelog.html">Changes</a><a href="commands.html">Tech</a><a href="sets.html">Sets</a><form class="search intabs" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form></nav>
+    <details class="pagemenu"><summary aria-label="Menu"><b class="cur"><span>5</span>CPU BD: SOCKET in use</b><b class="short">Menu</b><i aria-hidden="true">☰</i></summary><div class="panebox"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.08-53c12e4</span><span>firmware 0.21.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="test.html"><span class="n">3</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">4</span>TAP in use</a></li><li><a href="mode-cpu-socket.html" aria-current="page"><span class="n">5</span>CPU BD: SOCKET in use</a><ol class="sidesecs"><li><a href="#socket-walk">Start to finish</a></li><li><a href="#socket-wrong">If something goes wrong</a></li><li><a href="#socket-start">Setting up</a></li><li><a href="#socket-ram">The RAM test</a></li><li><a href="#socket-stops">When it stops</a></li></ol></li><li><a href="tests.html"><span class="n">6</span>Tests</a></li><li><a href="roms.html"><span class="n">7</span>ROM files</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="games.html"><span class="n">A</span>Checksums</a></li><li><a href="watch.html"><span class="n">B</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">C</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">D</span>Changelog</a></li><li><a href="commands.html"><span class="n">E</span>Technician&#x27;s commands</a></li><li><a href="sets.html"><span class="n">F</span>Board sets</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.21.0.zip" download>Download firmware 0.21.0</a></li></ul></div></details>
   </div>
 </header>
 <script src="../../manual-search.js?v=fe9882d8" defer></script>
@@ -34,9 +34,102 @@
     <p class="lede"><!-- gen:mode-cpu-socket-lede -->CPU BD: SOCKET: the pod in the 6809E's socket, testing the CPU board on its own. What it can find: <a href="tests.html">Tests</a>.<!-- /gen:mode-cpu-socket-lede --></p>
   </div>
   <!-- This page is tools/gen_pod_manual.py MODE_PAGE["CPU-SOCKET"]; modes.toml lists the modes that have one. -->
-  <!-- gen:in-section --><nav class="insection" aria-label="In this section"><b>In this section</b><ol><li><a href="#socket-start">Setting up</a></li><li><a href="#socket-ram">The RAM test</a></li><li><a href="#socket-stops">When it stops</a></li></ol></nav><!-- /gen:in-section -->
+  <!-- gen:in-section --><nav class="insection" aria-label="In this section"><b>In this section</b><ol><li><a href="#socket-walk">Start to finish</a></li><li><a href="#socket-wrong">If something goes wrong</a></li><li><a href="#socket-start">Setting up</a></li><li><a href="#socket-ram">The RAM test</a></li><li><a href="#socket-stops">When it stops</a></li></ol></nav><!-- /gen:in-section -->
 
   <!-- gen:mode-cpu-socket -->
+<section class="inuse">
+  <h2 id="socket-walk">Start to finish</h2>
+  <p>Robotron's CPU board: the RAM test, then the same test with a bad 4116 at 1O. Type a number and press Enter at each prompt.</p>
+  <ol class="steps walk"><li><b>Switch the board set off.</b> The 6809E comes out and the adapter goes in with the power off, every time.</li><li><b>Find the 6809E on the CPU board.</b> It is the 40-pin chip at <b>1E</b> on Robotron, Joust, Splat!, Sinistar, Stargate and Bubbles CPU boards; <b>2I</b> on Defender's later CPU board (R8570), <b>2D</b> on its early one (D8356); <b>U3</b> on Blaster's. Its notch faces away from the ribbon header on Robotron, Joust, Splat! and Sinistar boards (R-8731, 1J4) and on R8570 (1J1); toward 1J1 on D8356 and on Blaster's. Which board set is which: <a href="sets.html">Board sets</a>.</li><li><b>Note which end the notch is at, then lift the 6809E out.</b> Mark that end of the socket: the chip goes back the same way. Lift it a little at each end in turn, with a chip puller or a small flat screwdriver, so the legs come out straight. Put it on antistatic foam.</li><li><b>Fit the AB-W80DS in the socket, its pin 1 at the notch end.</b> Pin 1 is the square pad, marked 1 on both sides of the adapter (<a href="../../ab-w80ds/x1/index.html">the AB-W80DS manual</a>). Press it down evenly: every pin in the socket, none outside it.</li><li><b>Plug a 40-way ribbon from the adapter's J1 into the pod's CPU 1J4, and the pod's USB cable into your computer.</b> Red stripe to pin 1 at both ends. Pictures for each board set: <a href="test.html#cpu-socket">Diagnostic modes</a>.</li><li><b>Open the terminal.</b>
+  <pre class="readout">SELECT DIAGNOSTIC MODE
+ 1  TAP             between CPU and ROM boards, game running
+ 2  CPU BD: SOCKET  pod is the 6809E
+ 3  CPU BD: ROM     pod is the ROM board, on the ROM ribbon
+ 4  ROM BD          pod is the CPU board, on the ROM ribbon
+ 5  SOUND BD        pod is the sound CPU, in its socket
+ 6  WIDGET BD       pod is the CPU board, widget board on WIDGET 1J5
+ 7  NONE            not connected
+MODE&gt; </pre>
+  How to open it: <a href="setup.html#terminal">Setup</a>. This is the pod's first screen. The pod waits at <code>MODE&gt;</code>.</li><li><b>Type 2 and press Enter.</b>
+  <pre class="readout">MODE&gt; 2
+
+CPU BD: SOCKET: grounds to the CPU board ground, found by its clock. Drives nothing.
+PROCEED? Y/N [Y]&gt;</pre>
+  The pod drives nothing yet. It waits for your answer with the board set off.</li><li><b>Switch the board set on, then type Y and press Enter.</b>
+  <pre class="readout">PROCEED? Y/N [Y]&gt; y
+
+FINDING GROUND ...
+
+DRIVE CHECK ...
+
+SELECT BOARD SET
+ 1  STARGATE  Stargate, Robotron, Joust, Splat, Sinistar, Blaster
+ 2  BUBBLES   Bubbles
+ 3  DEFENDER  Defender
+ 0  BACK
+SET&gt;</pre>
+  <code>FINDING GROUND</code>: the pod finds the board's ground by its clock, E on socket pin 34. <code>DRIVE CHECK</code>: each line it will drive is tried with small pulses first. <code>SELECT BOARD SET</code>: the socket is the same on every set, so the pod asks which RAM map to use.</li><li><b>Type your board set's number and press Enter: 1 here, for Robotron.</b>
+  <pre class="readout">SET&gt; 1
+
+CPU BD: SOCKET MODE
+GROUNDED: Stargate family: ground on header pin 1 (found by its clock)
+FREE TO DRIVE: the CPU socket, the pod as the 6809E (3 ms)
+Tests not in this menu: not built yet. Typed commands work (help).
+ 1  RAM       the CPU board&#x27;s RAM, the pod as the CPU
+ 2  PROBE     logic probe: level, rails, pulses
+ 3  SETTINGS  after setup, bell, log port, screen, colour
+ 0  SETUP
+CPU-SOCKET&gt;</pre>
+  <code>GROUNDED</code>: the ground it found. <code>FREE TO DRIVE</code>: nothing on the board fought the drive check, so the pod may be the 6809E. Defender asks one more question first, which ROM board: <a href="sets.html">Board sets</a>.</li><li><b>Type 1 and press Enter.</b>
+  <pre class="readout">CPU-SOCKET&gt; 1
+
+RAM: runs the RAM test as the 6809E, driving the bus. The RAM is put back after.
+PROCEED? Y/N [Y]&gt;</pre>
+  <code>RAM</code> is the RAM test with the pod as the CPU. It needs no ROMs and no working CPU.</li><li><b>Type Y and press Enter.</b>
+  <pre class="readout">PROCEED? Y/N [Y]&gt; y
+
+RUNNING TEST ...
+
+RESULTS
+RAM TEST: Stargate-family RAM map.
+CPU: the pod, 1.2 s, 296008 reads, 295665 writes; the RAM put back.
+-5V: not measured (no sense on this pod): 4116s fail every bit without it.
+RAM: all 24 chips good.
+ 0  BACK
+RESULTS&gt;</pre>
+  The test takes about a second. <code>RAM: all 24 chips good</code> is the result. <code>the RAM put back</code>: every byte the test wrote over is restored. <code>-5V: not measured</code>: without -5V every 4116 fails every bit, so if every chip fails, check -5V with a meter first. What each line can say: <a href="#socket-ram">The RAM test</a>.</li><li><b>If a chip is named, switch the board set off and replace it.</b>
+  <pre class="readout">RESULTS
+RAM TEST: Stargate-family RAM map.
+CPU: the pod, 1.2 s, 296008 reads, 295665 writes; the RAM put back.
+-5V: not measured (no sense on this pod): 4116s fail every bit without it.
+Replace 1O (bank 1, D4), or check its socket.
+ 0  BACK
+RESULTS&gt;</pre>
+  <code>Replace 1O (bank 1, D4)</code>: the 4116 at 1O, bank 1, data bit 4. Reseat it first (<code>check its socket</code>); if it still fails, fit a new one. Then switch the board set on and run the test again: type 0, then 1, then Y.</li><li><b>Type 0 and press Enter, then 0 and Enter again.</b>
+  <pre class="readout">SELECT DIAGNOSTIC MODE
+ 1  TAP             between CPU and ROM boards, game running
+ 2  CPU BD: SOCKET  pod is the 6809E
+ 3  CPU BD: ROM     pod is the ROM board, on the ROM ribbon
+ 4  ROM BD          pod is the CPU board, on the ROM ribbon
+ 5  SOUND BD        pod is the sound CPU, in its socket
+ 6  WIDGET BD       pod is the CPU board, widget board on WIDGET 1J5
+ 7  NONE            not connected
+MODE&gt; </pre>
+  The first <code>0</code> goes back to the CPU-SOCKET menu, the second (SETUP) to the first screen.</li><li><b>Switch the board set off. Unplug the ribbon and lift the adapter out straight.</b> Lift it a little at each end in turn, as the 6809E came out.</li><li><b>Put the 6809E back, its notch at the end you noted.</b> Every leg in the socket, none folded under. The board set is ready to switch on.</li></ol>
+
+</section>
+<section class="inuse">
+  <h2 id="socket-wrong">If something goes wrong</h2>
+  <p><b><code>NOT GROUNDED</code></b> No clock on socket pin 34. Check the board set is on and the adapter is seated, pin 1 at the notch, then <code>RETRY</code>.</p>
+  <pre class="readout">NOT GROUNDED
+ 1  RETRY
+ 2  SET    select the board set
+ 0  SETUP
+GROUND&gt; </pre>
+  <p><b><code>DRIVE CHECK: REFUSED</code></b> Something on the board holds a line the pod would drive. The code it prints says which: <a href="trouble.html#D01"><code>D01</code></a>, a line the pod would drive is already held; <a href="trouble.html#D02"><code>D02</code></a>, lines the board should drive weren't seen driven.</p>
+  <p>The test stops with <code>NO CLOCK</code> or <code>CPU: NOT TAKEN</code>: <a href="#socket-stops">When it stops</a>.</p>
+
+</section>
 <section class="inuse">
   <h2 id="socket-start">Setting up</h2>
   <p>The pod stands in for the CPU board's 6809E, through the AB-W80DS adapter in its socket (setup: <a href="test.html#cpu-socket">Modes</a>). It needs no ROMs and no working CPU: a board that won't boot can still have its RAM tested.</p>
@@ -45,7 +138,7 @@
     <li>The pod finds the board's ground first. It looks for the clock on socket pin 34, E, which the adapter carries to the pin where a Stargate-family ribbon has its clock.</li>
     <li>E (pin 34) and Q (pin 35) are inputs on a 6809E (MC6809E data sheet DS9846-R2 p1). On the CPU board, its clock logic drives them (R8731B schematic p2, 1E).</li>
     <li>The drive check: each pin the pod will drive (A0-A15, R/W, BA, BS, AVMA) is tried with small pulses first. A 6809E still in the socket drives its address pins: refused (<a href="trouble.html#D01"><code>D01</code></a>); E and Q not driven: <a href="trouble.html#D02"><code>D02</code></a>.</li>
-    <li><code>SELECT BOARD SET</code>: the socket's pins are the same on every set, so the pod asks which RAM map to use: Stargate's (Stargate to Blaster), Bubbles' or Defender's.</li>
+    <li><code>SELECT BOARD SET</code>: the socket's pins are the same on every set, so the pod asks which RAM map to use: Stargate's (Stargate to Blaster), Bubbles' or Defender's (<a href="sets.html">Board sets</a>).</li>
     <li>Choose <code>RAM</code> and answer <code>Y</code> to start the test.</li>
   </ol>
 
@@ -84,7 +177,7 @@ RAM: all 24 chips good.</pre>
 })();</script>
 <!-- /gen:mode-cpu-socket -->
 
-  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="mode-tap.html"><small>← 4</small> <b>TAP in use</b></a><span class="folio">5</span><a class="next" href="tests.html"><b>Tests</b> <small>6 →</small></a></nav><p class="docstamp"><span>AB-W80D rev X1</span><span>doc 2026.12.08-9896996 · firmware 0.21.0</span></p><style>@page { @bottom-left { content: "AB-W80D rev X1\A doc 2026.12.08-9896996 · firmware 0.21.0"; } }</style><!-- /gen:pager -->
+  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="mode-tap.html"><small>← 4</small> <b>TAP in use</b></a><span class="folio">5</span><a class="next" href="tests.html"><b>Tests</b> <small>6 →</small></a></nav><p class="docstamp"><span>AB-W80D rev X1</span><span>doc 2026.12.08-53c12e4 · firmware 0.21.0</span></p><style>@page { @bottom-left { content: "AB-W80D rev X1\A doc 2026.12.08-53c12e4 · firmware 0.21.0"; } }</style><!-- /gen:pager -->
 </main>
 </body>
 </html>
