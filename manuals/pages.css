@@ -370,7 +370,7 @@ table.codes td:first-child { padding-right: 18px; }
 /* print: the same pages on paper (owner, 2026-11-28: one source, rendered for the output). Ink on white, the wide
    pictures, empty boxes for a pencil, each build step and each page of the whole manual on a fresh sheet. */
 @media print {
-  @page { margin: 14mm 13mm 16mm; }
+  @page { margin: 16mm 16mm 18mm; }   /* about 5/8 in: clear of any printer's unprintable edge, room to hole-punch */
   :root, :root[data-theme] { --paper: #fff; --ink: #1a1a1a; --muted: #555; --rule: #bbb; --mask: #7a4300; --gold: #6b4c0e;
     --panel: #f3f0ea; --on-mask: #fff; --yes: #2f5f22; --no: #9a3020; --part: #7a4300; --sheet: #fff; color-scheme: light; }
   body { font-size: 10.5pt; line-height: 1.45; background: #fff; }
@@ -382,7 +382,9 @@ table.codes td:first-child { padding-right: 18px; }
   .bfig, .mapfig, .sheet, .sketch { box-shadow: none; border: 1px solid #999; }
   .sheet, .sketch, .tip, .card, ul.parts li, ul.leadset > li, .fix, figure:not(.pics) { break-inside: avoid; }
   h2, h3, .step .eyebrow, .step .count { break-after: avoid; }
-  .step { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
+  /* steps flow on (owner, 2026-12-09: a sheet each left most of a sheet empty); a step's head stays with its picture */
+  .step { break-before: auto; border-top: 1.5pt solid #1a1a1a; margin-top: 7mm; padding-top: 3mm; }
+  .stepbody .pics { break-inside: avoid; }
   .stepbody { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 7mm; margin-top: 4mm; }
   .stepbody .pics { position: static; }
   .sheet { padding: 3px; } .sheet + .sheet { margin-top: 4mm; }
@@ -514,3 +516,73 @@ ol.stepindex .n:empty { display: none; }
 ol.lettered { list-style: none; padding: 0; margin: 0; }
 ol.lettered li { border-top: 1px solid var(--rule); padding: 6px 0; display: flex; gap: 10px; align-items: baseline; }
 ol.lettered li:last-child { border-bottom: 1px solid var(--rule); }
+
+/* A revision's known problems (manualkit rev_fixes / fix_callouts, owner 2026-12-09): a box at the top of Assembly,
+   one line each, worst first, each linked to the same problem boxed in its step. CAUTION in red; FIT and SILK in ink. */
+.revfixes { border: 3px solid var(--no); padding: 16px 20px 10px; margin: 26px 0 8px; break-inside: avoid; }
+.revfixes h2 { margin: 0; border: 0; padding: 0; font: 800 26px/1.15 var(--display); color: var(--no); }
+.revfixes > p { margin: 6px 0 10px; font-size: 15px; color: var(--muted); max-width: none; }
+.revfixes > p b { font: 700 12px var(--mono); letter-spacing: .12em; color: var(--ink); }
+.revfixes ul { list-style: none; margin: 0; padding: 0; }
+.revfixes li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline;
+  padding: 9px 0; border-top: 1px solid var(--rule); max-width: none; }
+.revfixes .what b { font-family: var(--mono); font-weight: 600; margin-right: 4px; }
+.revfixes .what small { color: var(--muted); font-size: .9em; }
+.revfixes a.xref { white-space: nowrap; font-weight: 600; }
+.revfixes .kind, .revfix .kind { font: 700 12px/1 var(--mono); letter-spacing: .12em; padding: 4px 6px; border: 1.5px solid var(--ink);
+  justify-self: start; }
+.k-damage .kind { color: var(--no); border-color: var(--no); }
+.revfix { border: 2px solid var(--ink); padding: 10px 14px 12px; margin: 0 0 18px; break-inside: avoid; }
+.revfix.k-damage { border: 3px solid var(--no); }
+.revfix .fixhead { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 600 12px var(--mono);
+  letter-spacing: .1em; text-transform: uppercase; }
+.revfix p { margin: 0; font-size: 15px; max-width: none; }
+.revfix p + p { margin-top: 0; }
+.revfix:target, .revfixes:target { outline: 3px solid var(--mask); outline-offset: 3px; }
+@media screen and (max-width: 560px) {
+  .revfixes li { grid-template-columns: minmax(0, 1fr) auto; }
+  .revfixes li .kind { grid-column: 1 / -1; }
+}
+@media print {
+  .revfixes { border-width: 2pt; padding: 3mm 4mm 2mm; margin: 4mm 0; }
+  .revfixes h2 { font-size: 16pt; } .revfixes > p, .revfix p { font-size: 9.5pt; }
+  .revfixes li { padding: 1.5mm 0; font-size: 10pt; }
+  .revfix { padding: 2mm 3mm; margin-bottom: 3mm; }
+}
+
+/* paper without the white space (owner, 2026-12-09): a picture never taller than a sheet's room under a heading, so a
+   heading is never left alone at the foot of a sheet; a part's value and colour code on one line */
+@media print {
+  svg.bfig, .sheet svg, figure.setfig svg, figure:not(.pics) > svg { max-height: 200mm; }
+  ul.parts .val small { display: inline; margin-left: 2mm; }
+  ul.parts label { padding: 2px 2px; }
+  .zone { break-inside: auto; margin-top: 6mm; }
+}
+/* a step on paper: the picture beside the fixes and the note, then the parts lists the sheet's full width in two
+   columns (a long list down the right half left the left half empty and spilled onto a sheet of its own) */
+@media print {
+  .stepbody { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 7mm; }
+  .stepbody .pics { grid-column: 1; grid-row: 1 / span 8; }
+  .stepside { display: contents; }
+  .stepside > * { grid-column: 2; }
+  .stepside > :is(h3.grp, ul.parts, .optgrp) { grid-column: 1 / -1; }
+  .stepside > h3.grp { margin-top: 4mm; }
+  .stepside ul.parts { columns: 2; column-gap: 8mm; }
+  .stepside ul.parts li { break-inside: avoid; border-top: 1px solid var(--rule); }
+}
+/* paper is white and ink goes only on content (owner, 2026-12-09): no panel fills, tints or dark screens; colour
+   stays only where it carries meaning (resistor bands and board-map fills are SVG; the step-colour keys below) */
+@media print {
+  :root:not(#_), :root:not(#_)[data-theme] { --panel: #fff; --sheet: #fff; --band: #fff; --screen: #fff; --phosphor: #1a1a1a;
+    --phosphor-dim: #555; --alarm: #9a2a1a; --rule: #bbb; }
+  body *:not(svg, svg *, .step .eyebrow .sq, ol.stepindex .n, ul.parts input) { background: transparent !important; box-shadow: none !important; }
+  details, .revfixes, .optbox, .readout { border: 1px solid #1a1a1a; }
+}
+/* the final audit's print fixes (2026-12-09): running head laid out as on screen, headings kept with what follows,
+   short tables and short parts groups kept whole, figures inside the text box */
+@media print {
+  .runhead { display: flex; justify-content: space-between; gap: 6mm; }
+  h2, h3, h3.grp, p.need, .eyebrow { break-after: avoid; }
+  table:has(tbody > tr:nth-child(-n+8):last-child), ul.parts:has(> li:nth-child(-n+4):last-child) { break-inside: avoid; }
+  figure { box-sizing: border-box; max-width: 100%; }
+}

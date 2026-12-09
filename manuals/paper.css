@@ -545,7 +545,9 @@ table.codes a code { font: 600 13.5px var(--mono); }
 @media print {
   .docstamp { display: none !important; }
   @page { @bottom-left { font: 500 7pt/1.5 "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em;
-    text-transform: uppercase; color: #5e5246; white-space: pre; vertical-align: middle; } }
+    text-transform: uppercase; color: #5e5246; white-space: pre; vertical-align: top; padding-top: 3mm; }
+    @bottom-right { content: counter(page); font: 600 8pt "IBM Plex Mono", ui-monospace, Menlo, monospace; color: #1a1a1a;
+      vertical-align: top; padding-top: 3mm; } }
 }
 
 /* The landing pages (manualkit write_landings, owner 2026-12-07 item 31): "which board?" and each product's "which
