@@ -4,190 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>ROM files · AB-W80D Manual</title>
-<meta name="manual-search" content="search-index.js?v=2decba70">
+<title>Games and ROMs · AB-W80D Manual</title>
+<meta name="manual-search" content="search-index.js?v=eb041fc6">
 <link rel="icon" type="image/png" sizes="32x32" href="../../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="../../manual.css?v=00f89664">
 <link rel="stylesheet" href="../../pages.css?v=d73e020f">
-<link rel="stylesheet" href="../../paper.css?v=e9004bc5">
-<link rel="stylesheet" href="local.css?v=7307ac48">
+<link rel="stylesheet" href="../../paper.css?v=1b0e0c07">
+<link rel="stylesheet" href="local.css?v=f44ce5ed">
 <script>document.documentElement.classList.add("js")</script>
 <!-- /gen:head --></head>
 <body>
-<!-- gen:nav --><aside class="bench" aria-label="Manual"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.09-b3d4795</span><span>firmware 0.28.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="test.html"><span class="n">3</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">4</span>TAP in use</a></li><li><a href="mode-cpu-socket.html"><span class="n">5</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">6</span>Tests</a></li><li><a href="roms.html" aria-current="page"><span class="n">7</span>ROM files</a><ol class="sidesecs"><li><a href="#why">When it needs them</a></li><li><a href="#copy">Copying them on</a></li><li><a href="#list">What&#x27;s on it</a></li><li><a href="#logs">Repair logs</a></li><li><a href="#tap">In TAP</a></li><li><a href="#dump">Dumping a ROM board</a></li></ol></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="games.html"><span class="n">A</span>Checksums</a></li><li><a href="watch.html"><span class="n">B</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">C</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">D</span>Changelog</a></li><li><a href="commands.html"><span class="n">E</span>Technician&#x27;s commands</a></li><li><a href="sets.html"><span class="n">F</span>Board sets</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.28.0.zip" download>Download firmware 0.28.0</a></li></ul></aside>
-<nav class="thumbs" aria-label="Pages"><a href="index.html"><span class="n">0</span><span class="t">Intro</span></a><a href="how.html"><span class="n">1</span><span class="t">Theory</span></a><a href="setup.html"><span class="n">2</span><span class="t">Setup</span></a><a href="test.html"><span class="n">3</span><span class="t">Modes</span></a><a href="mode-tap.html"><span class="n">4</span><span class="t">TAP</span></a><a href="mode-cpu-socket.html"><span class="n">5</span><span class="t">CPU BD: SOCKET</span></a><a href="tests.html"><span class="n">6</span><span class="t">Tests</span></a><a href="roms.html" aria-current="page"><span class="n">7</span><span class="t">ROMs</span></a><a href="trouble.html"><span class="n">8</span><span class="t">Faults</span></a><a href="games.html"><span class="n">A</span><span class="t">Checksums</span></a><a href="watch.html"><span class="n">B</span><span class="t">Watch</span></a><a href="pin32.html"><span class="n">C</span><span class="t">Pin 32</span></a><a href="changelog.html"><span class="n">D</span><span class="t">Changes</span></a><a href="commands.html"><span class="n">E</span><span class="t">Tech</span></a><a href="sets.html"><span class="n">F</span><span class="t">Sets</span></a></nav>
+<!-- gen:nav --><aside class="bench" aria-label="Manual"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.09-753a168</span><span>firmware 0.32.1</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html" aria-current="page"><span class="n">3</span>Games and ROMs</a><ol class="sidesecs"><li><a href="#overview">How it works</a></li><li><a href="#copy">Copying ROMs on</a></li><li><a href="#dump">Dumping a ROM board</a></li><li><a href="#games">Games</a></li></ol></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">5</span>TAP in use</a></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.32.1.zip" download>Download firmware 0.32.1</a></li></ul></aside>
+<nav class="thumbs" aria-label="Pages"><a href="index.html"><span class="n">0</span><span class="t">Intro</span></a><a href="how.html"><span class="n">1</span><span class="t">Theory</span></a><a href="setup.html"><span class="n">2</span><span class="t">Setup</span></a><a href="roms.html" aria-current="page"><span class="n">3</span><span class="t">Games</span></a><a href="test.html"><span class="n">4</span><span class="t">Modes</span></a><a href="mode-tap.html"><span class="n">5</span><span class="t">TAP</span></a><a href="mode-cpu-socket.html"><span class="n">6</span><span class="t">CPU BD: SOCKET</span></a><a href="tests.html"><span class="n">7</span><span class="t">Tests</span></a><a href="trouble.html"><span class="n">8</span><span class="t">Faults</span></a><a href="watch.html"><span class="n">A</span><span class="t">Watch</span></a><a href="pin32.html"><span class="n">B</span><span class="t">Pin 32</span></a><a href="changelog.html"><span class="n">C</span><span class="t">Changes</span></a><a href="commands.html"><span class="n">D</span><span class="t">Tech</span></a></nav>
 <header class="topbar slim">
   <div class="bar">
     <a class="home" href="index.html"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="docname">AB-W80D Manual</span></span></a>
-    <nav class="tabs" aria-label="Manual"><a href="index.html">Intro</a><a href="how.html">Theory</a><a href="setup.html">Setup</a><a href="test.html">Modes</a><a href="mode-tap.html">TAP</a><a href="mode-cpu-socket.html">CPU BD: SOCKET</a><a href="tests.html">Tests</a><a href="roms.html" aria-current="page">ROMs</a><a href="trouble.html">Faults</a><a href="games.html">Checksums</a><a href="watch.html">Watch</a><a href="pin32.html">Pin 32</a><a href="changelog.html">Changes</a><a href="commands.html">Tech</a><a href="sets.html">Sets</a><form class="search intabs" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form></nav>
-    <details class="pagemenu"><summary aria-label="Menu"><b class="cur"><span>7</span>ROM files</b><b class="short">Menu</b><i aria-hidden="true">☰</i></summary><div class="panebox"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.09-b3d4795</span><span>firmware 0.28.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="test.html"><span class="n">3</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">4</span>TAP in use</a></li><li><a href="mode-cpu-socket.html"><span class="n">5</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">6</span>Tests</a></li><li><a href="roms.html" aria-current="page"><span class="n">7</span>ROM files</a><ol class="sidesecs"><li><a href="#why">When it needs them</a></li><li><a href="#copy">Copying them on</a></li><li><a href="#list">What&#x27;s on it</a></li><li><a href="#logs">Repair logs</a></li><li><a href="#tap">In TAP</a></li><li><a href="#dump">Dumping a ROM board</a></li></ol></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="games.html"><span class="n">A</span>Checksums</a></li><li><a href="watch.html"><span class="n">B</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">C</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">D</span>Changelog</a></li><li><a href="commands.html"><span class="n">E</span>Technician&#x27;s commands</a></li><li><a href="sets.html"><span class="n">F</span>Board sets</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.28.0.zip" download>Download firmware 0.28.0</a></li></ul></div></details>
+    <nav class="tabs" aria-label="Manual"><a href="index.html">Intro</a><a href="how.html">Theory</a><a href="setup.html">Setup</a><a href="roms.html" aria-current="page">Games</a><a href="test.html">Modes</a><a href="mode-tap.html">TAP</a><a href="mode-cpu-socket.html">CPU BD: SOCKET</a><a href="tests.html">Tests</a><a href="trouble.html">Faults</a><a href="watch.html">Watch</a><a href="pin32.html">Pin 32</a><a href="changelog.html">Changes</a><a href="commands.html">Tech</a><form class="search intabs" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form></nav>
+    <details class="pagemenu"><summary aria-label="Menu"><b class="cur"><span>3</span>Games and ROMs</b><b class="short">Menu</b><i aria-hidden="true">☰</i></summary><div class="panebox"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.09-753a168</span><span>firmware 0.32.1</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html" aria-current="page"><span class="n">3</span>Games and ROMs</a><ol class="sidesecs"><li><a href="#overview">How it works</a></li><li><a href="#copy">Copying ROMs on</a></li><li><a href="#dump">Dumping a ROM board</a></li><li><a href="#games">Games</a></li></ol></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">5</span>TAP in use</a></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.32.1.zip" download>Download firmware 0.32.1</a></li></ul></div></details>
   </div>
 </header>
 <script src="../../manual-search.js?v=fe9882d8" defer></script>
 <script>(() => { const links = [...document.querySelectorAll(".sidesecs a")]; if (!links.length) return; const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; links.forEach(a => a.classList.toggle("here", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-20% 0px -70% 0px"}); new Set(links.map(a => a.getAttribute("href").slice(1))).forEach(id => { const t = document.getElementById(id); if (t) io.observe(t); }); })();</script>
 <script>(() => { const m = document.querySelector(".pagemenu"); if (!m) return; document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); })(); (() => { const t = document.querySelector(".topbar"), tabs = t && t.querySelector(".tabs"), home = t && t.querySelector(".home .name"); if (!tabs || !home) return; const fit = () => { t.classList.remove("crowded"); if (getComputedStyle(tabs).display === "none") return; if (tabs.getBoundingClientRect().left < home.getBoundingClientRect().right + 16 || home.scrollWidth > home.clientWidth + 1 || tabs.scrollWidth > tabs.clientWidth + 1) t.classList.add("crowded"); }; fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit); })(); addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true)); (() => { const d = new Date(), y = d.getFullYear(), t = 22 + (11 - new Date(y, 10, 1).getDay()) % 7; if (/[?&]festive\b/.test(location.search) || (d >= new Date(y, 10, t + 1) && d < new Date(y, 11, 31))) document.querySelectorAll("img[data-festive]").forEach(i => { i.src = i.dataset.festive; }); })();</script><!-- /gen:nav -->
-<main class="wrap"><!-- gen:runhead --><div class="runhead"><a href="index.html">Williams Diagnostics Pod · Operation manual</a><span>7 ROM files</span></div><!-- /gen:runhead -->
+<main class="wrap"><!-- gen:runhead --><div class="runhead"><a href="index.html">Williams Diagnostics Pod · Operation manual</a><span>3 Games and ROMs</span></div><!-- /gen:runhead -->
   <div class="pagehead">
-    <h1><span class="num">7</span>ROM files</h1>
-    <p class="lede">The pod comes with no ROMs. You copy your own onto it.</p>
+    <h1><span class="num">3</span>Games and ROMs</h1>
+    <p class="lede">Your ROM files on the pod, dumping a ROM board, and each game's board set and checksums.</p>
   </div>
+  <!-- gen:in-section --><nav class="insection" aria-label="On this page"><b>On this page</b><ol><li><a href="#overview">How it works</a></li><li><a href="#copy">Copying ROMs on</a></li><li><a href="#dump">Dumping a ROM board</a></li><li class="hassub"><a href="#games">Games</a><ol><li><a href="#defender">Defender</a></li><li><a href="#stargate">Stargate</a></li><li><a href="#robotron">Robotron: 2084</a></li><li><a href="#joust">Joust</a></li><li><a href="#bubbles">Bubbles</a></li><li><a href="#splat">Splat!</a></li><li><a href="#sinistar">Sinistar</a></li><li><a href="#blaster">Blaster</a></li></ol></li></ol></nav><!-- /gen:in-section -->
   <!-- Facts: docs/mini-pod-study.md, "ROM images" and "How the ROM files get there" (owner, 2026-11-12, 2026-11-28 and
        2026-12-03). The screens are the firmware's own (make pod-manual-roms: ab-w80d/firmware/tools/roms_demo.c). -->
 
-  <h2 id="why">When it needs them</h2>
+  <h2 id="overview">How it works</h2>
+  <!-- gen:covered --><p>The pod covers 8 games on 9 board sets: <a href="#defender">Defender, later boards</a>; <a href="#defender">Defender, early boards</a>; <a href="#stargate">Stargate</a>; <a href="#robotron">Robotron: 2084</a>; <a href="#joust">Joust</a>; <a href="#splat">Splat!</a>; <a href="#bubbles">Bubbles</a>; <a href="#sinistar">Sinistar</a>; <a href="#blaster">Blaster</a>. Each links to its boards and checksums.</p><!-- /gen:covered -->
+  <p>What the pod does with ROMs, by mode:</p>
   <ul>
-    <li><b>To check the ROMs while the game runs</b> (<a href="test.html#tap">TAP</a>): the pod compares every ROM byte the game reads with your files. It finds the version by itself.</li>
-    <li><b>Not to check a ROM board's chips.</b> The pod holds the checksums of every chip in every version it supports (<a href="games.html">Appendix A</a>), so it tells a good chip from a bad one with none of your files.</li>
+    <li><b><a href="test.html#tap">TAP</a></b> compares every ROM byte the game reads with that version's files, so it needs them on the pod. It finds the version itself.</li>
+    <li><b><a href="test.html#rom">ROM BD</a>, <code>DUMP</code></b> reads every socket on a ROM board, checks each chip by the CRC-32s the pod holds and writes it to a file. No ROM files needed.</li>
+    <li><b><code>CPU BD: SOCKET</code> and <code>CPU BD: ROM</code></b> test the CPU board without checking ROM chips. No ROM files needed.</li>
   </ul>
+  <p>The pod keeps ROMs in two places. <b>POD ROMS</b> is a 0.5 MB drive that files arrive on. The pod takes their chips into a 1 MB chip store of its own, which holds all <!-- gen:n-versions -->26<!-- /gen:n-versions --> supported versions. The store can't be read back as files: keep your own copy.</p>
 
-  <h2 id="copy">Copying them on</h2>
-  <p>The pod's flash holds a 0.5 MB drive called <b>POD ROMS</b>, where files arrive, and a 1 MB chip store of its own, where it keeps them. POD ROMS is presented to the computer only from ROMS, DRIVE; the pod doesn't write it while presented.</p>
+  <h2 id="copy">Copying ROMs on</h2>
   <ol class="steps">
-    <li>Choose <b>7</b> <code>NONE</code>, then <code>ROMS</code>, then <code>DRIVE</code>. POD ROMS appears on your computer. A new pod formats it first.</li>
-    <li>Drag your ROM files onto it: a game's <code>.zip</code> as it comes, or the loose files, in any folder. The pod goes by each chip's checksum (CRC-32), so names don't matter.</li>
-    <li>A second after the copying stops, the pod lists what it found.</li>
-    <li>Eject POD ROMS on your computer, then press Enter on the pod. It takes each chip it doesn't have yet into its chip store, once, however many versions use it, and deletes the files it has taken everything from. A file with no chip the pod knows is left on the drive. Then it lists what it holds.</li>
-    <li>Keep a copy: the chip store can't be read back as files. It holds all <!-- gen:n-versions -->26<!-- /gen:n-versions --> supported versions (1 MB).</li>
+    <li>Choose <b>7</b> <code>NONE</code>, then <code>ROMS</code>, then <code>COPY</code>. POD ROMS appears on your computer. A new pod formats it first.</li>
+    <li>Drag your ROM files onto it: a game's <code>.zip</code> as it comes, or the loose files, in any folder. The pod goes by each chip's checksum (CRC-32), so names don't matter. A second after the copying stops, the pod says how many files are on it.</li>
+    <li>Eject POD ROMS on your computer. The pod takes each chip it doesn't have yet into its chip store, once, however many versions use it, and deletes the files it has taken everything from. A file with no chip the pod knows is left on the drive.</li>
   </ol>
   <pre class="readout"><!-- gen:roms-drive-screen -->NO BOARD
- 1  PROBE
+ 1  PROBE      logic probe: level, rails, pulses
  2  SELF TEST  the pod alone: LEDs, banks, probe input
  3  INFO       firmware, chip, flash, serial number
- 4  ROMS       the POD ROMS drive: ROM files on, dumps off
- 5  SETTINGS
- 6  UPDATE     firmware, over USB
+ 4  ROMS       ROM files: copy on, list
+ 5  LOGS       the repair logs kept (S in WATCH)
+ 6  SETTINGS   after setup, bell, log port, screen, colour
+ 7  UPDATE     firmware, over USB
  0  SETUP
 POD&gt; 4
 
 ROMS
- 1  DRIVE  POD ROMS on your computer
- 2  LIST   what&#x27;s on it
- 3  LOGS   the repair logs kept (S in WATCH)
+ 1  COPY  POD ROMS on your computer: ROMs on, dumps and logs off
+ 2  LIST  the games and versions held
  0  BACK
 ROMS&gt; 1
 
-POD ROMS ON YOUR COMPUTER (ENTER STOPS) ...
-POD ROMS on your computer. Copy ROM dumps on (a game&#x27;s .zip as it comes, or loose files) or DUMPS off. Eject it, then press Enter.
-Written. CHIPS IN THE POD: 0. ON THE DRIVE, NOT TAKEN IN YET: 100.
-Defender
-  Red label: complete
-  T.T Defender: 8 of 10 chips
-Stargate
-  Release: complete
-Robotron: 2084
-  Release 5, solid blue label: complete
-  Unidesa license: 11 of 12 chips
-  1987 &#x27;shot-in-the-corner&#x27; bug fix: 10 of 12 chips
-  2012 &#x27;wave 201 start&#x27; hack: 9 of 12 chips
-  3 other versions: under half their chips (their own chips, those that differ from the release, not copied)
-Joust
-  Green label: complete
-  Yellow label: 10 of 12 chips
-  1 other version: under half its chips (its own chips, those that differ from the release, not copied)
-Bubbles
-  Release: complete
-  2 other versions: under half their chips (their own chips, those that differ from the release, not copied)
-Splat!
-  Release: complete
-Sinistar
-  revision 3, upright / revision 3, cockpit: complete
-  revision 2, upright / revision 2, cockpit: 9 of 11 chips
-  1 other version: under half its chips (its own chips, those that differ from the release, not copied)
-Blaster
-  Release: complete
-  location test: 9 of 17 chips
-  conversion kit: 9 of 17 chips
-ON THE DRIVE: 8 files, 0 with no chip the pod knows (other games, notes, the computer&#x27;s own).
-Ejected. Press Enter.
-(Enter)
-<!-- /gen:roms-drive-screen --></pre>
-  <p class="cap">Your own set's versions show here. Some versions' .zip files hold only their own chips, those that differ from the release: copy the release's .zip with them.</p>
-  <p>It works the same on a Mac, Windows or Linux, with no driver.</p>
+COPY (ENTER CANCELS) ...
+Copy ROM files on, then eject POD ROMS.
+ON POD ROMS: 8 files.
+Taken in: 117 chips from 8 files. Left on the drive: 0 files (no ROM chip in them).
 
-  <h2 id="list">What's on it</h2>
-  <p><code>NONE</code>, <code>ROMS</code>, <code>LIST</code> shows the same list at any time without the drive. Each game the drive holds chips for: each version complete, or how many of its chips are there, then the files that hold none.</p>
-  <pre class="readout"><!-- gen:screen-no-board -->NO BOARD
- 1  PROBE      logic probe: level, rails, pulses
- 2  SELF TEST  the pod alone: LEDs, banks, probe input
- 3  INFO       firmware, chip, flash, serial number
- 4  ROMS       the POD ROMS drive: ROM files on, dumps off
- 5  SETTINGS   after setup, bell, log port, screen, colour
- 6  UPDATE     firmware, over USB
- 0  SETUP
-POD&gt; <!-- /gen:screen-no-board --></pre>
-  <pre class="readout"><!-- gen:screen-roms -->ROMS
- 1  DRIVE  POD ROMS on your computer
- 2  LIST   what&#x27;s on it
- 3  LOGS   the repair logs kept (S in WATCH)
+ROMS
+ 1  COPY  POD ROMS on your computer: ROMs on, dumps and logs off
+ 2  LIST  the games and versions held
  0  BACK
-ROMS&gt; <!-- /gen:screen-roms --></pre>
+<!-- /gen:roms-drive-screen --></pre>
+  <p class="cap">Enter instead of the eject cancels: nothing is taken in. The same if the pod is unplugged first; the next <code>COPY</code> says what's waiting.</p>
+  <p><code>ROMS</code>, <code>LIST</code> shows what the pod holds: each game's complete versions, then the partial ones with their chip counts. Pick a game for the missing chips, by socket.</p>
   <pre class="readout"><!-- gen:roms-list-screen -->READING POD ROMS ...
 
 POD ROMS
-CHIPS IN THE POD: 100.
-Defender
-  Red label: complete
-  T.T Defender: 8 of 10 chips
-Stargate
-  Release: complete
-Robotron: 2084
-  Release 5, solid blue label: complete
-  Unidesa license: 11 of 12 chips
-  1987 &#x27;shot-in-the-corner&#x27; bug fix: 10 of 12 chips
-  2012 &#x27;wave 201 start&#x27; hack: 9 of 12 chips
-  3 other versions: under half their chips (their own chips, those that differ from the release, not copied)
-Joust
-  Green label: complete
-  Yellow label: 10 of 12 chips
-  1 other version: under half its chips (its own chips, those that differ from the release, not copied)
-Bubbles
-  Release: complete
-  2 other versions: under half their chips (their own chips, those that differ from the release, not copied)
-Splat!
-  Release: complete
-Sinistar
-  revision 3, upright / revision 3, cockpit: complete
-  revision 2, upright / revision 2, cockpit: 9 of 11 chips
-  1 other version: under half its chips (its own chips, those that differ from the release, not copied)
-Blaster
-  Release: complete
-  location test: 9 of 17 chips
-  conversion kit: 9 of 17 chips
-TAKEN IN: 117 chips; 8 files removed from the drive.
+DEFENDER  COMPLETE  Red label
+          PARTIAL   T.T Defender 8/10
+STARGATE  COMPLETE  Release
+ROBOTRON  COMPLETE  Release 5, solid blue label
+          PARTIAL   Unidesa license 11/12; +5
+JOUST     COMPLETE  Green label
+          PARTIAL   Yellow label 10/12; Red label 4/12
+BUBBLES   COMPLETE  Release
+          PARTIAL   Solid Red label 3/12; prototype 1/12
+SPLAT     COMPLETE  Release
+SINISTAR  COMPLETE  revision 3, upright / revision 3, cockpit
+          PARTIAL   revision 2, upright / revision 2, cockpit 9/11; +1
+BLASTER   COMPLETE  Release
+          PARTIAL   location test 9/17; conversion kit 9/17
+ 1  DEFENDER
+ 2  STARGATE
+ 3  ROBOTRON
+ 4  JOUST
+ 5  BUBBLES
+ 6  SPLAT
+ 7  SINISTAR
+ 8  BLASTER
+ 0  BACK
+ROMS&gt; 3
+
+READING POD ROMS ...
+
+ROBOTRON: MISSING CHIPS
+Release 5, solid blue label: complete
+Release 4, yellow/orange label: missing ROM 3 (4A), ROM 4 (5E), ROM 5 (5C),
+  ROM 6 (5A), ROM 7 (6E), ROM 10 (7A), ROM 11 (7C), ROM 12 (7E)
+Release 3, prototype: missing ROM 1 (4E), ROM 3 (4A), ROM 4 (5E), ROM 5 (5C),
+  ROM 6 (5A), ROM 7 (6E), ROM 8 (6C), ROM 9 (6A), ROM 10 (7A), ROM 11 (7C),
+  ROM 12 (7E)
+Unidesa license: missing ROM 7 (6E)
+1987 &#x27;shot-in-the-corner&#x27; bug fix: missing ROM 5 (5C), ROM 11 (7C)
+2012 &#x27;wave 201 start&#x27; hack: missing ROM 3 (4A), ROM 5 (5C), ROM 11 (7C)
+2015 &#x27;tie-die V2&#x27; hack: missing ROM 4 (5E), ROM 5 (5C), ROM 7 (6E), ROM 8 (6C),
+  ROM 10 (7A), ROM 11 (7C)
  0  BACK
 ROMS&gt; 0
 <!-- /gen:roms-list-screen --></pre>
-
-  <h2 id="logs">Repair logs</h2>
-  <p><code>LOGS</code> lists the repair logs kept with <code>S</code> in WATCH (<a href="watch.html#kinds">Other kinds of step</a>), in the <code>LOGS</code> folder on POD ROMS. With none kept yet:</p>
-  <pre class="readout"><!-- gen:roms-logs-empty -->READING LOGS ...
-
-LOGS
-LOGS: the repair logs S kept, in POD ROMS&#x27; LOGS folder (ROMS, DRIVE: copy them off).
-None yet. S in WATCH keeps one.
- 0  BACK
-LOGS&gt; 0
-<!-- /gen:roms-logs-empty --></pre>
-  <p>With one kept, a line each: the file, its size and the note typed with <code>S</code>. The file is named for the game's first four letters and numbered (<code>TAP_</code> here: no game was picked when it was kept). Copy the logs off with <code>DRIVE</code>.</p>
-  <pre class="readout"><!-- gen:roms-logs-saved -->READING LOGS ...
-
-LOGS
-LOGS: the repair logs S kept, in POD ROMS&#x27; LOGS folder (ROMS, DRIVE: copy them off).
-TAP_0001.TXT   3889 bytes  bench 3
- 0  BACK
-LOGS&gt; 0
-<!-- /gen:roms-logs-saved --></pre>
-
-  <h2 id="tap">In TAP</h2>
-  <p>TAP finds the version from the game's reads of D000-FFFF: the version on POD ROMS whose chips give those bytes. A bad chip doesn't stop the match; the <code>ROMS:</code> line gives how many chips disagree.</p>
-  <!-- gen:roms-clip --><figure class="clip">
-  <video src="clips/tap-roms.mp4" poster="clips/tap-roms.png" muted loop playsinline controls preload="none" aria-label="Robotron&#x27;s high score screen in attract mode, running normally"></video>
-  <img class="clipstill" src="clips/tap-roms.png" alt="Robotron&#x27;s high score screen in attract mode, running normally">
-  <figcaption>A Robotron board set, its ROM files on POD ROMS; the pod switched on at 0.1 s.</figcaption>
-  <ol class="podlines" aria-label="What the pod printed"><li data-t="0.135"><span class="t">0.1 s</span>WATCHING  ROM --  RAM ok  CPU waiting  0 faults</li><li data-t="0.235"><span class="t">0.2 s</span>ROMS: Robotron: 2084 (Release 5, solid blue label), from 421 reads at D000-FFFF.</li><li data-t="0.252"><span class="t">0.3 s</span>ROM CHECK: every ROM read right so far.</li><li data-t="0.252"><span class="t">0.3 s</span>WATCHING  ROM ok  RAM ok  CPU waiting  0 faults</li></ol>
-</figure><!-- /gen:roms-clip -->
+  <p class="cap">A partial version whose <code>.zip</code> holds only its own chips needs the release's <code>.zip</code> too.</p>
+  <p>Any computer works, with no driver.</p>
 
   <h2 id="dump">Dumping a ROM board</h2>
   <p>To save the chips off a ROM board, including a version the pod doesn't know (a prototype, a hack, an unknown revision):</p>
@@ -195,29 +136,18 @@ LOGS&gt; 0
     <li>Connect the ROM board alone to the pod's ROM RIBBON, and power it from your bench supply (<a href="test.html#rom">ROM BD</a>).</li>
     <li>Choose <b>4</b> <code>ROM BD</code> and the board set. The pod grounds it and checks every pin it will drive is free.</li>
     <li>Choose <code>DUMP</code>. The pod, as the board's CPU, reads every socket at its address, names the board from the chips at D000-FFFF, and writes each socket to <code>DUMPS</code> on POD ROMS with its checksum, and the version it is, or <code>not a known version</code>.</li>
-    <li>Then <code>NONE</code>, <code>ROMS</code>, <code>DRIVE</code> to copy them off.
-      <pre class="readout"><!-- gen:screen-no-board -->NO BOARD
- 1  PROBE      logic probe: level, rails, pulses
- 2  SELF TEST  the pod alone: LEDs, banks, probe input
- 3  INFO       firmware, chip, flash, serial number
- 4  ROMS       the POD ROMS drive: ROM files on, dumps off
- 5  SETTINGS   after setup, bell, log port, screen, colour
- 6  UPDATE     firmware, over USB
- 0  SETUP
-POD&gt; <!-- /gen:screen-no-board --></pre>
-      <pre class="readout"><!-- gen:screen-roms -->ROMS
- 1  DRIVE  POD ROMS on your computer
- 2  LIST   what&#x27;s on it
- 3  LOGS   the repair logs kept (S in WATCH)
- 0  BACK
-ROMS&gt; <!-- /gen:screen-roms --></pre></li>
+    <li>Choose <code>NONE</code>, <code>ROMS</code>, <code>COPY</code> and copy them off.</li>
   </ol>
   <pre class="readout"><!-- gen:roms-dump-screen -->SELECT BOARD SET
  1  STARGATE  Stargate, Robotron, Joust, Splat, Sinistar, Blaster
- 2  BUBBLES
- 3  DEFENDER
+ 2  BUBBLES   Bubbles
+ 3  DEFENDER  Defender
  0  BACK
 SET&gt; 1
+
+STARGATE: grounds ribbon pin 1 (Stargate family GND; pin 2 is /IRQ).
+THEN DRIVE CHECK: pulls each pin of the role HIGH, then LOW, at 2 mA, one pin at a time; refused if the board drives it.
+PROCEED? Y/N [Y]&gt; y
 
 FINDING GROUND ...
 
@@ -226,12 +156,15 @@ DRIVE CHECK ...
 ROM BD MODE
 GROUNDED: Stargate family: ground on header pin 1 (a ROM board alone: the picked set&#x27;s ground pin)
 FREE TO DRIVE: Stargate set, the pod as the CPU board (3 ms)
-Tests for this mode: not built yet. Typed commands work (help).
+Tests not in this menu: not built yet. Typed commands work (help).
  1  DUMP      every ROM to POD ROMS
- 2  PROBE
- 3  SETTINGS
+ 2  PROBE     logic probe: level, rails, pulses
+ 3  SETTINGS  after setup, bell, log port, screen, colour
  0  SETUP
 ROM&gt; 1
+
+DUMP: drives the ROM board&#x27;s address lines and reads every socket.
+PROCEED? Y/N [Y]&gt; y
 
 DUMPING EVERY ROM ...
 
@@ -249,14 +182,135 @@ ROM 9 (6A) 8000: CRC B124367B, Release 5, solid blue label.
 ROM 10 (7A) D000: CRC 13797024, Release 5, solid blue label.
 ROM 11 (7C) E000: CRC 7E3C1B87, Release 5, solid blue label.
 ROM 12 (7E) F000: CRC 645D543E, Release 5, solid blue label.
-Written. NONE, ROMS, DRIVE to copy them off.
+Written. NONE, ROMS, COPY to copy them off.
  0  BACK
 <!-- /gen:roms-dump-screen --></pre>
   <p class="cap">A Robotron ROM board, every chip the solid blue label's. A board the pod doesn't know is dumped with its set's first game's sockets, and the first line says so.</p>
   <p>A dump is read back as its own version (<code>your dump, DUMPS/ROBOTRON</code>), complete when every socket is there. In TAP a board's own dump matches it best, so the ROM check uses it. Dump a known-good board to check it against itself later. Keep the file names <code>DUMP</code> writes.</p>
 
+  <h2 id="games">Games</h2>
+  <!-- The games, versions, sockets and checksums come from the firmware's game table
+       (lib/firmware/williams/games_mame.c, generated from MAME's williams.cpp) through
+       ab-w80d/firmware/tools/manual_data.c. -->
+  <p>Choose your game: its board set, then each ROM's CRC-32 by version. A greyed chip is unchanged from the version before. <code>SET</code> is the board set to pick on the pod. Sound board ROMs aren't listed.</p>
+
+  <!-- gen:games-roms --><div class="gamesplit">
+  <nav class="gamenav" aria-label="Game">
+    <label class="gamesel" for="game-select">Game <select id="game-select"><option value="defender">Defender</option><option value="stargate">Stargate</option><option value="robotron">Robotron: 2084</option><option value="joust">Joust</option><option value="bubbles">Bubbles</option><option value="splat">Splat!</option><option value="sinistar">Sinistar</option><option value="blaster">Blaster</option></select></label>
+    <ul class="gamelist"><li><a href="#defender">Defender</a></li><li><a href="#stargate">Stargate</a></li><li><a href="#robotron">Robotron: 2084</a></li><li><a href="#joust">Joust</a></li><li><a href="#bubbles">Bubbles</a></li><li><a href="#splat">Splat!</a></li><li><a href="#sinistar">Sinistar</a></li><li><a href="#blaster">Blaster</a></li></ul>
+  </nav>
+  <div class="gamepanels">
+  <section class="gamepanel" id="defender" data-game="Defender">
+  <h3>Defender</h3>
+<h4>Board set</h4>
+<table class="chart boardset"><thead><tr><th></th><th><b>Defender, later boards</b></th><th><b>Defender, early boards</b></th></tr></thead><tbody><tr><th>SET</th><td><code>DEFENDER</code></td><td><code>DEFENDER</code></td></tr><tr><th>CPU board</th><td>R8570 (5770-09616)</td><td>D8356 (5770-09471)</td></tr><tr><th>ROM board</th><td>D-8572 (5771-09615)</td><td>D-8520 (5771-09472)</td></tr><tr><th>The pod&#x27;s ROM board pick</th><td><code>LATER</code>, the default</td><td><code>EARLY</code></td></tr><tr><th>TESTS in TAP</th><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code></td><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code></td></tr><tr><th>A ROM fault in TAP</th><td>Fault table: chip and pin (Defender CPU board R8570 p2; D-8572 ROM board p2)</td><td>Fault table: chip and pin (Defender CPU board D8356 p2; D-8520 ROM board p2)</td></tr></tbody></table>
+<p class="src">Board numbers: R8570: Defender CPU board schematic 5770-09616-X0; D-8572: Defender drawing set (later boards) p8, ROM board assembly drawing; D8356: Defender CPU board schematic 5770-09471-X4; D-8520: Defender drawing set (early boards) p14, ROM board assembly drawing. In brackets, the bare board's number.</p>
+<p>Two board sets with the same signals on the ribbon, so the pod asks which ROM board is on the bench (<a href="setup.html#rom-board">Defender's ROM board</a>): <code>LATER</code> for D-8572 (red label), <code>EARLY</code> for D-8520 (blue and green labels). Each has its own checksum table.</p>
+<p class="src">Source: Defender drawing sets, later p8 and early p14, ROM board assembly drawings: jumper chart.</p>
+<h4>Versions and checksums</h4>
+<h4>The 4K ROM board</h4>
+<p class="versions">26K of ROM. Two versions, numbered as the columns below:</p><ol class="vlist"><li>Red label</li><li>Green label</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="Red label">1</th><th title="Green label">2</th></tr></thead><tbody><tr><td>ROM 1</td><td class="ref">IC1</td><td class="ref">D000</td><td class="ref">2K</td><td class="ref crc">c3e52d7e</td><td class="ref crc">6111d74d</td></tr><tr><td>ROM 4</td><td class="ref">IC4</td><td class="ref">D800</td><td class="ref">2K</td><td class="ref crc">9a72348b</td><td class="ref crc">3cfc04ce</td></tr><tr><td>ROM 2</td><td class="ref">IC2</td><td class="ref">E000</td><td class="ref">4K</td><td class="ref crc">89b75984</td><td class="ref crc">d184ab6b</td></tr><tr><td>ROM 3</td><td class="ref">IC3</td><td class="ref">F000</td><td class="ref">4K</td><td class="ref crc">94f51e9b</td><td class="ref crc">788b76d7</td></tr><tr><td>ROM 9</td><td class="ref">IC9</td><td class="ref">C000 <small>bank 1</small></td><td class="ref">2K</td><td class="ref crc">6870e8a5</td><td class="ref crc">f57caa62</td></tr><tr><td>ROM 12</td><td class="ref">IC12</td><td class="ref">C800 <small>bank 1</small></td><td class="ref">2K</td><td class="ref crc">f1f88938</td><td class="ref crc">33db686f</td></tr><tr><td>ROM 8</td><td class="ref">IC8</td><td class="ref">C000 <small>bank 2</small></td><td class="ref">2K</td><td class="ref crc">b649e306</td><td class="ref crc">9a9eb3d2</td></tr><tr><td>ROM 11</td><td class="ref">IC11</td><td class="ref">C800 <small>bank 2</small></td><td class="ref">2K</td><td class="ref crc">9deaf6d9</td><td class="ref crc">5ca4e860</td></tr><tr><td>ROM 7</td><td class="ref">IC7</td><td class="ref">C000 <small>bank 3</small></td><td class="ref">2K</td><td class="ref crc">339e092e</td><td class="ref crc">545c3326</td></tr><tr><td>ROM 10</td><td class="ref">IC10</td><td class="ref">C800 <small>bank 3</small></td><td class="ref">2K</td><td class="ref crc">a543b167</td><td class="ref crc">941cf34e</td></tr><tr><td>ROM 6</td><td class="ref">IC6</td><td class="ref">C000 <small>bank 7</small></td><td class="ref">2K</td><td class="ref crc">65f4efd1</td><td class="ref crc">3af34c05</td></tr></tbody></table></div>
+<h4>2K/4K ROM board</h4>
+<p class="versions">26K of ROM. Three versions, numbered as the columns below:</p><ol class="vlist"><li>Blue label</li><li>White label</li><li>T.T Defender</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="Blue label">1</th><th title="White label">2</th><th title="T.T Defender">3</th></tr></thead><tbody><tr><td>ROM 1</td><td class="ref">IC1</td><td class="ref">D000</td><td class="ref">4K</td><td class="ref crc">0ee1019d</td><td class="ref crc">5af871e3</td><td class="ref crc">8c04602b</td></tr><tr><td>ROM 2</td><td class="ref">IC2</td><td class="ref">E000</td><td class="ref">4K</td><td class="ref crc">d184ab6b</td><td class="ref crc">1126adc9</td><td class="ref crc">89b75984</td></tr><tr><td>ROM 3</td><td class="ref">IC3</td><td class="ref">F000</td><td class="ref">4K</td><td class="ref crc">a732d649</td><td class="ref crc">4097b46b</td><td class="ref crc">94f51e9b</td></tr><tr><td>ROM 9</td><td class="ref">IC9</td><td class="ref">C000 <small>bank 1</small></td><td class="ref">2K</td><td class="ref crc">f57caa62</td><td class="ref crc">93012991</td><td class="ref crc">12e2bd1c</td></tr><tr><td>ROM 12</td><td class="ref">IC12</td><td class="ref">C800 <small>bank 1</small></td><td class="ref">2K</td><td class="ref crc">33db686f</td><td class="ref crc">4bdd8dc4</td><td class="ref crc">f1f88938</td></tr><tr><td>ROM 8</td><td class="ref">IC8</td><td class="ref">C000 <small>bank 2</small></td><td class="ref">2K</td><td class="ref crc">9a9eb3d2</td><td class="ref crc">5227fc0b</td><td class="ref crc">b649e306</td></tr><tr><td>ROM 11</td><td class="ref">IC11</td><td class="ref">C800 <small>bank 2</small></td><td class="ref">2K</td><td class="ref crc">5ca4e860</td><td class="ref crc">d068f0c5</td><td class="ref crc">9deaf6d9</td></tr><tr><td>ROM 7</td><td class="ref">IC7</td><td class="ref">C000 <small>bank 3</small></td><td class="ref">2K</td><td class="ref crc">545c3326</td><td class="ref crc">fef4cb77</td><td class="ref crc">339e092e</td></tr><tr><td>ROM 10</td><td class="ref">IC10</td><td class="ref">C800 <small>bank 3</small></td><td class="ref">2K</td><td class="ref crc">941cf34e</td><td class="ref crc">49b50b40</td><td class="ref crc">a543b167</td></tr><tr><td>ROM 6</td><td class="ref">IC6</td><td class="ref">C000 <small>bank 7</small></td><td class="ref">2K</td><td class="ref crc">3af34c05</td><td class="ref crc">43d42a1b</td><td class="ref crc">65f4efd1</td></tr></tbody></table></div>
+  </section>
+  <section class="gamepanel" id="stargate" data-game="Stargate">
+  <h3>Stargate</h3>
+<h4>Board set</h4>
+<table class="chart boardset"><tbody><tr><th>SET</th><td><code>STARGATE</code></td></tr><tr><th>CPU board</th><td>R8948 (5770-09656)</td></tr><tr><th>ROM board</th><td>D-8730</td></tr><tr><th>TESTS in TAP</th><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code></td></tr><tr><th>A ROM fault in TAP</th><td>Fault table: chip and pin (Stargate CPU board R8948 p2; Stargate drawing set p9)</td></tr></tbody></table>
+<p class="src">Board numbers: R8948: Stargate CPU board schematic 5770-09656-00; D-8730: Stargate drawing set p9, ROM board logic diagram 16-8808 rev C. In brackets, the bare board's number.</p>
+<h4>Versions and checksums</h4>
+<p class="versions">48K of ROM. One version, numbered as the columns below:</p><ol class="vlist"><li>Release</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="Release">1</th></tr></thead><tbody><tr><td>ROM 1</td><td class="ref">4E</td><td class="ref">0000</td><td class="ref">4K</td><td class="ref crc" colspan="1">88824d18</td></tr><tr><td>ROM 2</td><td class="ref">4C</td><td class="ref">1000</td><td class="ref">4K</td><td class="ref crc" colspan="1">afc614c5</td></tr><tr><td>ROM 3</td><td class="ref">4A</td><td class="ref">2000</td><td class="ref">4K</td><td class="ref crc" colspan="1">15077a9d</td></tr><tr><td>ROM 4</td><td class="ref">5E</td><td class="ref">3000</td><td class="ref">4K</td><td class="ref crc" colspan="1">a8b4bf0f</td></tr><tr><td>ROM 5</td><td class="ref">5C</td><td class="ref">4000</td><td class="ref">4K</td><td class="ref crc" colspan="1">2d306074</td></tr><tr><td>ROM 6</td><td class="ref">5A</td><td class="ref">5000</td><td class="ref">4K</td><td class="ref crc" colspan="1">53598dde</td></tr><tr><td>ROM 7</td><td class="ref">6E</td><td class="ref">6000</td><td class="ref">4K</td><td class="ref crc" colspan="1">23606060</td></tr><tr><td>ROM 8</td><td class="ref">6C</td><td class="ref">7000</td><td class="ref">4K</td><td class="ref crc" colspan="1">4ec490c7</td></tr><tr><td>ROM 9</td><td class="ref">6A</td><td class="ref">8000</td><td class="ref">4K</td><td class="ref crc" colspan="1">88187b64</td></tr><tr><td>ROM 10</td><td class="ref">7E</td><td class="ref">D000</td><td class="ref">4K</td><td class="ref crc" colspan="1">60b07ff7</td></tr><tr><td>ROM 11</td><td class="ref">7C</td><td class="ref">E000</td><td class="ref">4K</td><td class="ref crc" colspan="1">7d2c5daf</td></tr><tr><td>ROM 12</td><td class="ref">7A</td><td class="ref">F000</td><td class="ref">4K</td><td class="ref crc" colspan="1">a0396670</td></tr></tbody></table></div>
+  </section>
+  <section class="gamepanel" id="robotron" data-game="Robotron: 2084">
+  <h3>Robotron: 2084</h3>
+<h4>Board set</h4>
+<table class="chart boardset"><tbody><tr><th>SET</th><td><code>STARGATE</code></td></tr><tr><th>CPU board</th><td>R8731 rev B (5770-09656)</td></tr><tr><th>ROM board</th><td>D-9144 (5771-09840)</td></tr><tr><th>TESTS in TAP</th><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code>, <code>BLITTER</code></td></tr><tr><th>A ROM fault in TAP</th><td>Fault table: chip and pin (Robotron drawing set pp2, 9)</td></tr></tbody></table>
+<p class="src">Board numbers: R8731 rev B: Robotron CPU board schematic, rev B; D-9144: Robotron, Joust, Splat! and Bubbles drawing sets p8, ROM board assembly drawing. In brackets, the bare board's number.</p>
+<p>CPU board R8731 rev B. Revs B, C and D carry the same signals on the same ribbon pins.</p>
+<p class="src">Source: R8731 schematics rev B, C and D, p2 and p3.</p>
+<h4>Versions and checksums</h4>
+<p class="versions">48K of ROM, with the special chips (blitter). Seven versions, numbered as the columns below:</p><ol class="vlist"><li>Release 5, solid blue label</li><li>Release 4, yellow/orange label</li><li>Release 3, prototype</li><li>Unidesa license</li><li>1987 &#x27;shot-in-the-corner&#x27; bug fix</li><li>2012 &#x27;wave 201 start&#x27; hack</li><li>2015 &#x27;tie-die V2&#x27; hack</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="Release 5, solid blue label">1</th><th title="Release 4, yellow/orange label">2</th><th title="Release 3, prototype">3</th><th title="Unidesa license">4</th><th title="1987 &#x27;shot-in-the-corner&#x27; bug fix">5</th><th title="2012 &#x27;wave 201 start&#x27; hack">6</th><th title="2015 &#x27;tie-die V2&#x27; hack">7</th></tr></thead><tbody><tr><td>ROM 1</td><td class="ref">4E</td><td class="ref">0000</td><td class="ref">4K</td><td class="ref crc">66c7d3ef</td><td class="ref crc same">66c7d3ef</td><td class="ref crc">2e5433ee</td><td class="ref crc">66c7d3ef</td><td class="ref crc same">66c7d3ef</td><td class="ref crc same">66c7d3ef</td><td class="ref crc same">66c7d3ef</td></tr><tr><td>ROM 2</td><td class="ref">4C</td><td class="ref">1000</td><td class="ref">4K</td><td class="ref crc" colspan="7">5bc6c614 <small>every version</small></td></tr><tr><td>ROM 3</td><td class="ref">4A</td><td class="ref">2000</td><td class="ref">4K</td><td class="ref crc">e99a82be</td><td class="ref crc">67a369bc</td><td class="ref crc">37962af2</td><td class="ref crc">e99a82be</td><td class="ref crc same">e99a82be</td><td class="ref crc">85eb583e</td><td class="ref crc">e99a82be</td></tr><tr><td>ROM 4</td><td class="ref">5E</td><td class="ref">3000</td><td class="ref">4K</td><td class="ref crc">afb1c561</td><td class="ref crc">b0de677a</td><td class="ref crc">9c140843</td><td class="ref crc">afb1c561</td><td class="ref crc same">afb1c561</td><td class="ref crc same">afb1c561</td><td class="ref crc">e8238019</td></tr><tr><td>ROM 5</td><td class="ref">5C</td><td class="ref">4000</td><td class="ref">4K</td><td class="ref crc">62691e77</td><td class="ref crc">24726007</td><td class="ref crc same">24726007</td><td class="ref crc">62691e77</td><td class="ref crc">827cb5c9</td><td class="ref crc same">827cb5c9</td><td class="ref crc same">827cb5c9</td></tr><tr><td>ROM 6</td><td class="ref">5A</td><td class="ref">5000</td><td class="ref">4K</td><td class="ref crc">bd2c853d</td><td class="ref crc">028181a6</td><td class="ref crc">097e174d</td><td class="ref crc">bd2c853d</td><td class="ref crc same">bd2c853d</td><td class="ref crc same">bd2c853d</td><td class="ref crc same">bd2c853d</td></tr><tr><td>ROM 7</td><td class="ref">6E</td><td class="ref">6000</td><td class="ref">4K</td><td class="ref crc">49ac400c</td><td class="ref crc">4dfcceae</td><td class="ref crc">17a7ce34</td><td class="ref crc">8981a43b</td><td class="ref crc">49ac400c</td><td class="ref crc same">49ac400c</td><td class="ref crc">3ecf4620</td></tr><tr><td>ROM 8</td><td class="ref">6C</td><td class="ref">7000</td><td class="ref">4K</td><td class="ref crc">3a96e88c</td><td class="ref crc same">3a96e88c</td><td class="ref crc">b6e8dbb9</td><td class="ref crc">3a96e88c</td><td class="ref crc same">3a96e88c</td><td class="ref crc same">3a96e88c</td><td class="ref crc">752d7a46</td></tr><tr><td>ROM 9</td><td class="ref">6A</td><td class="ref">8000</td><td class="ref">4K</td><td class="ref crc">b124367b</td><td class="ref crc same">b124367b</td><td class="ref crc">e7b53345</td><td class="ref crc">b124367b</td><td class="ref crc same">b124367b</td><td class="ref crc same">b124367b</td><td class="ref crc same">b124367b</td></tr><tr><td>ROM 10</td><td class="ref">7A</td><td class="ref">D000</td><td class="ref">4K</td><td class="ref crc">13797024</td><td class="ref crc">4a9d5f52</td><td class="ref crc">1fb75828</td><td class="ref crc">13797024</td><td class="ref crc same">13797024</td><td class="ref crc same">13797024</td><td class="ref crc">952bea55</td></tr><tr><td>ROM 11</td><td class="ref">7C</td><td class="ref">E000</td><td class="ref">4K</td><td class="ref crc">7e3c1b87</td><td class="ref crc">2afc5e7f</td><td class="ref crc">ccfaf7da</td><td class="ref crc">7e3c1b87</td><td class="ref crc">e83a2eda</td><td class="ref crc same">e83a2eda</td><td class="ref crc">4c05fd3c</td></tr><tr><td>ROM 12</td><td class="ref">7E</td><td class="ref">F000</td><td class="ref">4K</td><td class="ref crc">645d543e</td><td class="ref crc">45da9202</td><td class="ref crc">cfdc9990</td><td class="ref crc">645d543e</td><td class="ref crc same">645d543e</td><td class="ref crc same">645d543e</td><td class="ref crc same">645d543e</td></tr></tbody></table></div>
+  </section>
+  <section class="gamepanel" id="joust" data-game="Joust">
+  <h3>Joust</h3>
+<h4>Board set</h4>
+<table class="chart boardset"><tbody><tr><th>SET</th><td><code>STARGATE</code></td></tr><tr><th>CPU board</th><td>R8731 rev C (5770-09656)</td></tr><tr><th>ROM board</th><td>D-9144 (5771-09840)</td></tr><tr><th>TESTS in TAP</th><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code>, <code>BLITTER</code></td></tr><tr><th>A ROM fault in TAP</th><td>Fault table: chip and pin (Joust CPU board R8731 Rev C p2; Robotron drawing set p9)</td></tr></tbody></table>
+<p class="src">Board numbers: R8731 rev C: Joust CPU board schematic, rev C; D-9144: Robotron, Joust, Splat! and Bubbles drawing sets p8, ROM board assembly drawing. In brackets, the bare board's number.</p>
+<p>CPU board R8731 rev C. Revs B, C and D carry the same signals on the same ribbon pins.</p>
+<p class="src">Source: R8731 schematics rev B, C and D, p2 and p3.</p>
+<h4>Versions and checksums</h4>
+<p class="versions">48K of ROM, with the special chips (blitter). Three versions, numbered as the columns below:</p><ol class="vlist"><li>Green label</li><li>Yellow label</li><li>Red label</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="Green label">1</th><th title="Yellow label">2</th><th title="Red label">3</th></tr></thead><tbody><tr><td>ROM 1</td><td class="ref">4E</td><td class="ref">0000</td><td class="ref">4K</td><td class="ref crc" colspan="3">fe41b2af <small>every version</small></td></tr><tr><td>ROM 2</td><td class="ref">4C</td><td class="ref">1000</td><td class="ref">4K</td><td class="ref crc" colspan="3">501c143c <small>every version</small></td></tr><tr><td>ROM 3</td><td class="ref">4A</td><td class="ref">2000</td><td class="ref">4K</td><td class="ref crc" colspan="3">43f7161d <small>every version</small></td></tr><tr><td>ROM 4</td><td class="ref">5E</td><td class="ref">3000</td><td class="ref">4K</td><td class="ref crc">db5571b6</td><td class="ref crc same">db5571b6</td><td class="ref crc">ab347170</td></tr><tr><td>ROM 5</td><td class="ref">5C</td><td class="ref">4000</td><td class="ref">4K</td><td class="ref crc" colspan="3">c686bb6b <small>every version</small></td></tr><tr><td>ROM 6</td><td class="ref">5A</td><td class="ref">5000</td><td class="ref">4K</td><td class="ref crc">fac5f2cf</td><td class="ref crc same">fac5f2cf</td><td class="ref crc">3d9a6fac</td></tr><tr><td>ROM 7</td><td class="ref">6E</td><td class="ref">6000</td><td class="ref">4K</td><td class="ref crc">81418240</td><td class="ref crc">e6f439c4</td><td class="ref crc">0a70b3d1</td></tr><tr><td>ROM 8</td><td class="ref">6C</td><td class="ref">7000</td><td class="ref">4K</td><td class="ref crc">ba5359ba</td><td class="ref crc same">ba5359ba</td><td class="ref crc">a7f01504</td></tr><tr><td>ROM 9</td><td class="ref">6A</td><td class="ref">8000</td><td class="ref">4K</td><td class="ref crc">39643147</td><td class="ref crc same">39643147</td><td class="ref crc">978687ad</td></tr><tr><td>ROM 10</td><td class="ref">7A</td><td class="ref">D000</td><td class="ref">4K</td><td class="ref crc">3f1c4f89</td><td class="ref crc">2039014a</td><td class="ref crc">c0c6e52a</td></tr><tr><td>ROM 11</td><td class="ref">7C</td><td class="ref">E000</td><td class="ref">4K</td><td class="ref crc">ea48b359</td><td class="ref crc same">ea48b359</td><td class="ref crc">ab11bcf9</td></tr><tr><td>ROM 12</td><td class="ref">7E</td><td class="ref">F000</td><td class="ref">4K</td><td class="ref crc">c710717b</td><td class="ref crc same">c710717b</td><td class="ref crc">ea14574b</td></tr></tbody></table></div>
+  </section>
+  <section class="gamepanel" id="bubbles" data-game="Bubbles">
+  <h3>Bubbles</h3>
+<h4>Board set</h4>
+<table class="chart boardset"><tbody><tr><th>SET</th><td><code>BUBBLES</code></td></tr><tr><th>CPU board</th><td>R9663</td></tr><tr><th>ROM board</th><td>D-9144 (5771-09840)</td></tr><tr><th>TESTS in TAP</th><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code>, <code>BLITTER</code></td></tr><tr><th>A ROM fault in TAP</th><td>Fault table: chip and pin (Bubbles drawing set 16-3012-103 pp5, 9)</td></tr></tbody></table>
+<p class="src">Board numbers: R9663: Bubbles drawing set p5, CPU logic sheet 1. In brackets, the bare board's number.</p>
+<h4>Versions and checksums</h4>
+<p class="versions">48K of ROM, with the special chips (blitter). Three versions, numbered as the columns below:</p><ol class="vlist"><li>Release</li><li>Solid Red label</li><li>prototype</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="Release">1</th><th title="Solid Red label">2</th><th title="prototype">3</th></tr></thead><tbody><tr><td>ROM 1</td><td class="ref">4E</td><td class="ref">0000</td><td class="ref">4K</td><td class="ref crc">8234f55c</td><td class="ref crc">dda4e782</td><td class="ref crc">6466a746</td></tr><tr><td>ROM 2</td><td class="ref">4C</td><td class="ref">1000</td><td class="ref">4K</td><td class="ref crc">4a188d6a</td><td class="ref crc">3c8fa7f5</td><td class="ref crc">cca04357</td></tr><tr><td>ROM 3</td><td class="ref">4A</td><td class="ref">2000</td><td class="ref">4K</td><td class="ref crc">7728f07f</td><td class="ref crc">f869bb9c</td><td class="ref crc">7aaff9e5</td></tr><tr><td>ROM 4</td><td class="ref">5E</td><td class="ref">3000</td><td class="ref">4K</td><td class="ref crc">040be7f9</td><td class="ref crc">0c65eaab</td><td class="ref crc">4e264f01</td></tr><tr><td>ROM 5</td><td class="ref">5C</td><td class="ref">4000</td><td class="ref">4K</td><td class="ref crc">0b5f29e0</td><td class="ref crc">7ece4e13</td><td class="ref crc">121b0be6</td></tr><tr><td>ROM 6</td><td class="ref">5A</td><td class="ref">5000</td><td class="ref">4K</td><td class="ref crc">4dd0450d</td><td class="ref crc same">4dd0450d</td><td class="ref crc">80e90b25</td></tr><tr><td>ROM 7</td><td class="ref">6E</td><td class="ref">6000</td><td class="ref">4K</td><td class="ref crc" colspan="3">e0a26ec0 <small>every version</small></td></tr><tr><td>ROM 8</td><td class="ref">6C</td><td class="ref">7000</td><td class="ref">4K</td><td class="ref crc">4fd23d8d</td><td class="ref crc">598b9bd6</td><td class="ref crc">96fb19c8</td></tr><tr><td>ROM 9</td><td class="ref">6A</td><td class="ref">8000</td><td class="ref">4K</td><td class="ref crc">b48559fb</td><td class="ref crc same">b48559fb</td><td class="ref crc">be7e1028</td></tr><tr><td>ROM 10</td><td class="ref">7A</td><td class="ref">D000</td><td class="ref">4K</td><td class="ref crc">26e7869b</td><td class="ref crc">8b396db0</td><td class="ref crc">89a565df</td></tr><tr><td>ROM 11</td><td class="ref">7C</td><td class="ref">E000</td><td class="ref">4K</td><td class="ref crc">5a5b572f</td><td class="ref crc">096af43e</td><td class="ref crc">5a0c36a7</td></tr><tr><td>ROM 12</td><td class="ref">7E</td><td class="ref">F000</td><td class="ref">4K</td><td class="ref crc">ce22d2e2</td><td class="ref crc">5c1244ef</td><td class="ref crc">2bfd3438</td></tr></tbody></table></div>
+  </section>
+  <section class="gamepanel" id="splat" data-game="Splat!">
+  <h3>Splat!</h3>
+<h4>Board set</h4>
+<table class="chart boardset"><tbody><tr><th>SET</th><td><code>STARGATE</code></td></tr><tr><th>CPU board</th><td>R8731 (5770-09656)</td></tr><tr><th>ROM board</th><td>D-9144 (5771-09840)</td></tr><tr><th>TESTS in TAP</th><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code>, <code>BLITTER</code></td></tr><tr><th>A ROM fault in TAP</th><td>Fault table: chip and pin (Joust CPU board R8731 Rev C p2; Robotron drawing set p9)</td></tr></tbody></table>
+<p class="src">Board numbers: R8731: Splat! drawing set p4, parts list; D-9144: Robotron, Joust, Splat! and Bubbles drawing sets p8, ROM board assembly drawing. In brackets, the bare board's number.</p>
+<p>CPU board R8731 rev D. Revs B, C and D carry the same signals on the same ribbon pins. Rev D's RAM read latches (1H, 3H, 4H) are 74LS373s where rev B and C have 74LS374s. TAP uses Joust's fault table for it.</p>
+<p class="src">Source: R8731 schematics rev B, C and D, p2 and p3; Splat! drawing set p4.</p>
+<h4>Versions and checksums</h4>
+<p class="versions">48K of ROM, with the special chips (blitter). One version, numbered as the columns below:</p><ol class="vlist"><li>Release</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="Release">1</th></tr></thead><tbody><tr><td>ROM 1</td><td class="ref">4E</td><td class="ref">0000</td><td class="ref">4K</td><td class="ref crc" colspan="1">1cf26e48</td></tr><tr><td>ROM 2</td><td class="ref">4C</td><td class="ref">1000</td><td class="ref">4K</td><td class="ref crc" colspan="1">ac0d4276</td></tr><tr><td>ROM 3</td><td class="ref">4A</td><td class="ref">2000</td><td class="ref">4K</td><td class="ref crc" colspan="1">74873e59</td></tr><tr><td>ROM 4</td><td class="ref">5E</td><td class="ref">3000</td><td class="ref">4K</td><td class="ref crc" colspan="1">70a7064e</td></tr><tr><td>ROM 5</td><td class="ref">5C</td><td class="ref">4000</td><td class="ref">4K</td><td class="ref crc" colspan="1">c6895221</td></tr><tr><td>ROM 6</td><td class="ref">5A</td><td class="ref">5000</td><td class="ref">4K</td><td class="ref crc" colspan="1">ea4ab7fd</td></tr><tr><td>ROM 7</td><td class="ref">6E</td><td class="ref">6000</td><td class="ref">4K</td><td class="ref crc" colspan="1">82fd8713</td></tr><tr><td>ROM 8</td><td class="ref">6C</td><td class="ref">7000</td><td class="ref">4K</td><td class="ref crc" colspan="1">7dded1b4</td></tr><tr><td>ROM 9</td><td class="ref">6A</td><td class="ref">8000</td><td class="ref">4K</td><td class="ref crc" colspan="1">71cbfe5a</td></tr><tr><td>ROM 10</td><td class="ref">7A</td><td class="ref">D000</td><td class="ref">4K</td><td class="ref crc" colspan="1">d1a1f632</td></tr><tr><td>ROM 11</td><td class="ref">7C</td><td class="ref">E000</td><td class="ref">4K</td><td class="ref crc" colspan="1">ca8cde95</td></tr><tr><td>ROM 12</td><td class="ref">7E</td><td class="ref">F000</td><td class="ref">4K</td><td class="ref crc" colspan="1">5bee3e60</td></tr></tbody></table></div>
+  </section>
+  <section class="gamepanel" id="sinistar" data-game="Sinistar">
+  <h3>Sinistar</h3>
+<h4>Board set</h4>
+<table class="chart boardset"><tbody><tr><th>SET</th><td><code>STARGATE</code></td></tr><tr><th>CPU board</th><td>R8731 rev D (5770-09656)</td></tr><tr><th>ROM board</th><td>D-9176 (5771-09859)</td></tr><tr><th>TESTS in TAP</th><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code>, <code>BLITTER</code>, <code>ROM BD RAM</code></td></tr><tr><th>A ROM fault in TAP</th><td>Fault table: chip and pin (Sinistar CPU board R8731 Rev D p2; Sinistar ROM board D-9176 p2)</td></tr></tbody></table>
+<p class="src">Board numbers: R8731 rev D: Sinistar CPU board schematic, rev D; D-9176: Sinistar ROM board schematic 5771-09859-00. In brackets, the bare board's number.</p>
+<p>CPU board R8731 rev D. Revs B, C and D carry the same signals on the same ribbon pins. Rev D's RAM read latches (1H, 3H, 4H) are 74LS373s where rev B and C have 74LS374s.</p>
+<p class="src">Source: R8731 schematics rev B, C and D, p2 and p3.</p>
+<h4>Versions and checksums</h4>
+<p class="versions">44K of ROM, with the special chips (blitter). Three versions, numbered as the columns below:</p><ol class="vlist"><li>revision 3, upright / revision 3, cockpit</li><li>revision 2, upright / revision 2, cockpit</li><li>AMOA-82 prototype</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="revision 3, upright / revision 3, cockpit">1</th><th title="revision 2, upright / revision 2, cockpit">2</th><th title="AMOA-82 prototype">3</th></tr></thead><tbody><tr><td>ROM 1</td><td class="ref">1D</td><td class="ref">0000</td><td class="ref">4K</td><td class="ref crc">f6f3a22c</td><td class="ref crc same">f6f3a22c</td><td class="ref crc">3810d7b8</td></tr><tr><td>ROM 2</td><td class="ref">1C</td><td class="ref">1000</td><td class="ref">4K</td><td class="ref crc" colspan="3">cab3185c <small>every version</small></td></tr><tr><td>ROM 3</td><td class="ref">1A</td><td class="ref">2000</td><td class="ref">4K</td><td class="ref crc">1ce1b3cc</td><td class="ref crc same">1ce1b3cc</td><td class="ref crc">7c984ca9</td></tr><tr><td>ROM 4</td><td class="ref">2D</td><td class="ref">3000</td><td class="ref">4K</td><td class="ref crc">6da632ba</td><td class="ref crc same">6da632ba</td><td class="ref crc">cc6c4f24</td></tr><tr><td>ROM 5</td><td class="ref">2C</td><td class="ref">4000</td><td class="ref">4K</td><td class="ref crc">b662e8fc</td><td class="ref crc same">b662e8fc</td><td class="ref crc">12285bfe</td></tr><tr><td>ROM 6</td><td class="ref">2A</td><td class="ref">5000</td><td class="ref">4K</td><td class="ref crc">2306183d</td><td class="ref crc same">2306183d</td><td class="ref crc">7a675f35</td></tr><tr><td>ROM 7</td><td class="ref">3D</td><td class="ref">6000</td><td class="ref">4K</td><td class="ref crc">e5dd918e</td><td class="ref crc same">e5dd918e</td><td class="ref crc">b0463243</td></tr><tr><td>ROM 8</td><td class="ref">3C</td><td class="ref">7000</td><td class="ref">4K</td><td class="ref crc">4785a787</td><td class="ref crc">d7ecee45</td><td class="ref crc">909040d4</td></tr><tr><td>ROM 9</td><td class="ref">3A</td><td class="ref">8000</td><td class="ref">4K</td><td class="ref crc">50cb63ad</td><td class="ref crc same">50cb63ad</td><td class="ref crc">cc949810</td></tr><tr><td>ROM 10</td><td class="ref">4C</td><td class="ref">E000</td><td class="ref">4K</td><td class="ref crc">3d670417</td><td class="ref crc same">3d670417</td><td class="ref crc">ea87a53f</td></tr><tr><td>ROM 11</td><td class="ref">4A</td><td class="ref">F000</td><td class="ref">4K</td><td class="ref crc">3162bc50</td><td class="ref crc">792c8b00</td><td class="ref crc">88d36e80</td></tr></tbody></table></div>
+  </section>
+  <section class="gamepanel" id="blaster" data-game="Blaster">
+  <h3>Blaster</h3>
+<h4>Board set</h4>
+<table class="chart boardset"><tbody><tr><th>SET</th><td><code>STARGATE</code></td></tr><tr><th>CPU board</th><td>D9917</td></tr><tr><th>ROM board</th><td>D-9919</td></tr><tr><th>TESTS in TAP</th><td><code>ROM</code>, <code>RAM</code>, <code>CMOS</code>, <code>I/O</code>, <code>BLITTER</code></td></tr><tr><th>A ROM fault in TAP</th><td>Fault table: chip and pin (Blaster manual p32 (CPU board D-9917), pp36-37 (ROM board D-9919))</td></tr></tbody></table>
+<p class="src">Board numbers: D9917: Blaster manual pp36-37; D-9919: Blaster manual p36. In brackets, the bare board's number.</p>
+<h4>Versions and checksums</h4>
+<p class="versions">224K of ROM, with the special chips (blitter). Three versions, numbered as the columns below:</p><ol class="vlist"><li>Release</li><li>location test</li><li>conversion kit</li></ol>
+<div class="scroll"><table class="roms"><thead><tr><th>Socket</th><th>Where</th><th>Address</th><th>Size</th><th title="Release">1</th><th title="location test">2</th><th title="conversion kit">3</th></tr></thead><tbody><tr><td>ROM 11</td><td class="ref">IC25</td><td class="ref">4000</td><td class="ref">8K</td><td class="ref crc">6371e62f</td><td class="ref crc">bc2d7eda</td><td class="ref crc">b7df4914</td></tr><tr><td>ROM 12</td><td class="ref">IC26</td><td class="ref">6000</td><td class="ref">8K</td><td class="ref crc">9804faac</td><td class="ref crc">8a215017</td><td class="ref crc">8b1e26ab</td></tr><tr><td>ROM 17</td><td class="ref">IC41</td><td class="ref">8000</td><td class="ref">4K</td><td class="ref crc">bf96182f</td><td class="ref crc">b308f0e5</td><td class="ref crc">577d1e9a</td></tr><tr><td>ROM 16</td><td class="ref">IC39</td><td class="ref">D000</td><td class="ref">4K</td><td class="ref crc">54a40b21</td><td class="ref crc">2db032d2</td><td class="ref crc">414b2abf</td></tr><tr><td>ROM 13</td><td class="ref">IC27</td><td class="ref">E000</td><td class="ref">8K</td><td class="ref crc">f4dae4c8</td><td class="ref crc">c99213c7</td><td class="ref crc">9c64db76</td></tr><tr><td>ROM 15</td><td class="ref">IC38</td><td class="ref">0000 <small>bank 0</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">1ad146a4 <small>every version</small></td></tr><tr><td>ROM 8</td><td class="ref">IC20</td><td class="ref">0000 <small>bank 1</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">f110bbb0 <small>every version</small></td></tr><tr><td>ROM 9</td><td class="ref">IC22</td><td class="ref">0000 <small>bank 2</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">5c5b0f8a <small>every version</small></td></tr><tr><td>ROM 10</td><td class="ref">IC24</td><td class="ref">0000 <small>bank 3</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">d47eb67f <small>every version</small></td></tr><tr><td>ROM 6</td><td class="ref">IC13</td><td class="ref">0000 <small>bank 4</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">47fc007e <small>every version</small></td></tr><tr><td>ROM 5</td><td class="ref">IC11</td><td class="ref">0000 <small>bank 5</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">15c1b94d <small>every version</small></td></tr><tr><td>ROM 14</td><td class="ref">IC35</td><td class="ref">0000 <small>bank 6</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">aea6b846 <small>every version</small></td></tr><tr><td>ROM 7</td><td class="ref">IC15</td><td class="ref">0000 <small>bank 7</small></td><td class="ref">16K</td><td class="ref crc">7a101181</td><td class="ref crc">a1c4db77</td><td class="ref crc">6fcc2153</td></tr><tr><td>ROM 1</td><td class="ref">IC1</td><td class="ref">0000 <small>bank 8</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">8d0ea9e7 <small>every version</small></td></tr><tr><td>ROM 2</td><td class="ref">IC3</td><td class="ref">0000 <small>bank 9</small></td><td class="ref">16K</td><td class="ref crc" colspan="3">03c4012c <small>every version</small></td></tr><tr><td>ROM 4</td><td class="ref">IC7</td><td class="ref">0000 <small>bank 10</small></td><td class="ref">16K</td><td class="ref crc">fc9d39fb</td><td class="ref crc">39d2a32c</td><td class="ref crc">f80e9ff5</td></tr><tr><td>ROM 3</td><td class="ref">IC6</td><td class="ref">0000 <small>bank 11</small></td><td class="ref">16K</td><td class="ref crc">253690fb</td><td class="ref crc">054c9f1c</td><td class="ref crc">20e851f9</td></tr></tbody></table></div>
+  </section>
+  </div>
+  </div>
+<script>
+(() => {
+  const panels = [...document.querySelectorAll(".gamepanel")];
+  const links = [...document.querySelectorAll(".gamelist a")];
+  const select = document.getElementById("game-select");
+  function show(id) {
+    if (!panels.some(p => p.id === id)) id = select.value || panels[0].id;
+    panels.forEach(p => p.hidden = p.id !== id);
+    links.forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + id));
+    select.value = id;
+  }
+  links.forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); history.replaceState(null, "", a.hash); show(a.hash.slice(1)); }));
+  select.addEventListener("change", () => { history.replaceState(null, "", "#" + select.value); show(select.value); });
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+})();
+</script><!-- /gen:games-roms -->
+
+  <p class="credit">Checksums: CRC-32, from MAME's <code>williams.cpp</code> (BSD-3-Clause).</p>
+
   
-  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="tests.html"><small>← 6</small> <b>Tests</b></a><span class="folio">7</span><a class="next" href="trouble.html"><b>Faults</b> <small>8 →</small></a></nav><p class="docstamp"><span>AB-W80D rev X1</span><span>doc 2026.12.09-b3d4795 · firmware 0.28.0</span></p><style>@page { @bottom-left { content: "AB-W80D rev X1\A doc 2026.12.09-b3d4795 · firmware 0.28.0"; } }</style><!-- /gen:pager -->
+  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="setup.html"><small>← 2</small> <b>Setup</b></a><span class="folio">3</span><a class="next" href="test.html"><b>Diagnostic modes</b> <small>4 →</small></a></nav><p class="docstamp"><span>AB-W80D rev X1</span><span>doc 2026.12.09-753a168 · firmware 0.32.1</span></p><style>@page { @bottom-left { content: "AB-W80D rev X1\A doc 2026.12.09-753a168 · firmware 0.32.1"; } }</style><!-- /gen:pager -->
 </main>
 </body>
 </html>

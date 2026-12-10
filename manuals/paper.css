@@ -435,35 +435,26 @@ body:has(> .bench) .railwrap { background: var(--paper); backdrop-filter: none; 
 }
 @media print { .bench, .panebox { display: none !important; } }
 
-/* "In this section": a long page's sections run in under the lede, as a manual's chapter opening lists them */
-.insection { margin: 22px 0 0; padding: 10px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
-  display: flex; gap: 6px 16px; align-items: baseline; flex-wrap: wrap; }
-.insection b { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.insection ol { display: flex; flex-wrap: wrap; gap: 0 4px; list-style: none; margin: 0; padding: 0; }
-.insection li { max-width: none; }
-.insection li + li::before { content: "·"; color: var(--muted); margin-right: 4px; }
-.insection a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 15px; }
+/* "On this page": a long page's sections run in under the lede, as a manual's chapter opening lists them; on a
+   phone in columns of rows; on paper as on a wide screen */
+.insection { margin: 22px 0 0; padding: 10px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.insection b { display: block; margin-bottom: 4px; font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.insection ol { list-style: none; margin: 0; padding: 0; line-height: 2.1; }
+.insection li { display: inline-block; max-width: none; margin: 0; }
+.insection li:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 10px 0 8px; }
+.insection li.hassub { display: block; }
+.insection li.hassub::after { content: none; }
+.insection li ol { display: inline; margin-left: 12px; font-size: 14px; }
+.insection a { color: var(--ink); text-decoration: none; font-size: 15px; }
 .insection a:hover { color: var(--mask); text-decoration: underline; }
-.insection .n { font: 600 13px var(--mono); color: var(--muted); }
-@media print { .insection { display: none; } }
+.insection .n { font: 600 13px var(--mono); color: var(--muted); margin-right: 6px; }
 @media screen and (max-width: 640px) {
-  .insection { display: block; }
-  .insection ol { display: block; } .insection li + li::before { content: none; }
-  .insection li { border-top: 1px solid var(--rule); } .insection li:first-child { border-top: 0; }
-}
-@media screen and (min-width: 641px) {
-  .insection { display: block; }
-  .insection b { display: block; margin-bottom: 4px; }
-  .insection ol { display: block; line-height: 2.1; }
-  .insection li { display: inline; white-space: nowrap; }
-  .insection li + li::before { margin: 0 8px 0 6px; }
-  .insection a { display: inline; min-height: 0; }
-  .insection .n { margin-right: 6px; }
-}
-@media screen and (min-width: 641px) { .insection li { display: inline-block; } }
-@media screen and (min-width: 641px) {
-  .insection li + li::before { content: none; }
-  .insection li:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 10px 0 8px; }
+  .insection ol { columns: 140px; column-gap: 16px; line-height: 1.3; }
+  .insection li { display: block; break-inside: avoid; border-top: 1px solid var(--rule); }
+  .insection li::after { content: none !important; }
+  .insection li.hassub { column-span: all; }
+  .insection a { display: flex; align-items: center; min-height: 44px; }
+  .insection li ol { display: block; margin-left: 20px; }
 }
 
 /* Board: each zone's picture across the sheet, then its text and charts */

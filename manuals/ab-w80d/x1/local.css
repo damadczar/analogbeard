@@ -26,6 +26,9 @@ table.roms td.same { color: var(--muted); }
 table.roms small { color: var(--muted); font: 400 12px var(--body); }
 .gamepanel h4 { margin: 22px 0 0; font: 600 17px var(--body); }
 .gamepanel .versions { margin-top: 8px; }
+table.boardset th, table.boardset td { vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+table.chart.boardset th { white-space: normal; letter-spacing: .06em; }
+table.chart.boardset tbody th { width: 28%; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); }
 .credit { margin-top: 28px; font-size: 14px; color: var(--muted); }
 table.roms td:first-child { white-space: nowrap; }
 ol.vlist { margin: 6px 0 12px; padding-left: 26px; max-width: 66ch; }
@@ -84,3 +87,8 @@ section.inuse p, section.inuse ol, section.inuse ul { max-width: 66ch; }
 .p32tag.tA { background: #35c8ff; } .p32tag.tB { background: #fff; } .p32tag.tC { background: #ff6a55; }
 .p32tag.tX { background: #ff4fc3; }
 p.src { font-size: 14px; color: var(--muted); max-width: 66ch; }
+
+table.chart.boardset tbody tr:last-child th { border-bottom: 0; }
+
+/* Games and ROMs: a section that opens on its steps keeps clear of its heading */
+h2 + ol.steps { margin-top: 20px; }
