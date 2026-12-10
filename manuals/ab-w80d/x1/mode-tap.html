@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>TAP in use · AB-W80D Manual</title>
-<meta name="manual-search" content="search-index.js?v=1db1e533">
+<meta name="manual-search" content="search-index.js?v=c97ef3fb">
 <link rel="icon" type="image/png" sizes="32x32" href="../../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
@@ -16,13 +16,13 @@
 <script>document.documentElement.classList.add("js")</script>
 <!-- /gen:head --></head>
 <body>
-<!-- gen:nav --><aside class="bench" aria-label="Manual"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.10-c29ee9a</span><span>firmware 0.33.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html"><span class="n">3</span>Games and ROMs</a></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html" aria-current="page"><span class="n">5</span>TAP in use</a><ol class="sidesecs"><li><a href="#start">Start to finish</a></li><li><a href="#wrong">If something goes wrong</a></li><li><a href="#prompts">The prompts</a></li><li><a href="#tap-menu">The TAP menu</a></li><li><a href="#halt">Halting to test</a></li><li><a href="#probing">Probing while it runs</a></li><li><a href="#cycles">The cycles around a finding</a></li><li><a href="#clip-tap-rom12">Example: a ROM fails while the game runs</a></li><li><a href="#clip-tap-probe">Example: the probe on a good chip</a></li><li><a href="#clip-tap-wiggle">Example: a loose contact</a></li></ol></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.33.0.zip" download>Download firmware 0.33.0</a></li></ul></aside>
+<!-- gen:nav --><aside class="bench" aria-label="Manual"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.10-3be2c5e</span><span>firmware 0.35.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html"><span class="n">3</span>Games and ROMs</a></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html" aria-current="page"><span class="n">5</span>TAP in use</a><ol class="sidesecs"><li><a href="#start">Start to finish</a></li><li><a href="#wrong">If something goes wrong</a></li><li><a href="#prompts">The prompts</a></li><li><a href="#tap-menu">The TAP menu</a></li><li><a href="#halt">Halting to test</a></li><li><a href="#probing">Probing while it runs</a></li><li><a href="#cycles">The cycles around a finding</a></li><li><a href="#clip-tap-rom12">Example: a ROM fails while the game runs</a></li><li><a href="#clip-tap-probe">Example: the probe on a good chip</a></li><li><a href="#clip-tap-wiggle">Example: a loose contact</a></li><li><a href="#example-skipped">Example: no probe point reachable</a></li><li><a href="#example-repaired">Example: a repair that didn&#x27;t take</a></li></ol></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.35.0.zip" download>Download firmware 0.35.0</a></li></ul></aside>
 <nav class="thumbs" aria-label="Pages"><a href="index.html"><span class="n">0</span><span class="t">Intro</span></a><a href="how.html"><span class="n">1</span><span class="t">Theory</span></a><a href="setup.html"><span class="n">2</span><span class="t">Setup</span></a><a href="roms.html"><span class="n">3</span><span class="t">Games</span></a><a href="test.html"><span class="n">4</span><span class="t">Modes</span></a><a href="mode-tap.html" aria-current="page"><span class="n">5</span><span class="t">TAP</span></a><a href="mode-cpu-socket.html"><span class="n">6</span><span class="t">CPU BD: SOCKET</span></a><a href="tests.html"><span class="n">7</span><span class="t">Tests</span></a><a href="trouble.html"><span class="n">8</span><span class="t">Faults</span></a><a href="watch.html"><span class="n">A</span><span class="t">Watch</span></a><a href="pin32.html"><span class="n">B</span><span class="t">Pin 32</span></a><a href="changelog.html"><span class="n">C</span><span class="t">Changes</span></a><a href="commands.html"><span class="n">D</span><span class="t">Tech</span></a></nav>
 <header class="topbar slim">
   <div class="bar">
     <a class="home" href="index.html"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="docname">AB-W80D Manual</span></span></a>
     <nav class="tabs" aria-label="Manual"><a href="index.html">Intro</a><a href="how.html">Theory</a><a href="setup.html">Setup</a><a href="roms.html">Games</a><a href="test.html">Modes</a><a href="mode-tap.html" aria-current="page">TAP</a><a href="mode-cpu-socket.html">CPU BD: SOCKET</a><a href="tests.html">Tests</a><a href="trouble.html">Faults</a><a href="watch.html">Watch</a><a href="pin32.html">Pin 32</a><a href="changelog.html">Changes</a><a href="commands.html">Tech</a><form class="search intabs" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form></nav>
-    <details class="pagemenu"><summary aria-label="Menu"><b class="cur"><span>5</span>TAP in use</b><b class="short">Menu</b><i aria-hidden="true">☰</i></summary><div class="panebox"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.10-c29ee9a</span><span>firmware 0.33.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html"><span class="n">3</span>Games and ROMs</a></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html" aria-current="page"><span class="n">5</span>TAP in use</a><ol class="sidesecs"><li><a href="#start">Start to finish</a></li><li><a href="#wrong">If something goes wrong</a></li><li><a href="#prompts">The prompts</a></li><li><a href="#tap-menu">The TAP menu</a></li><li><a href="#halt">Halting to test</a></li><li><a href="#probing">Probing while it runs</a></li><li><a href="#cycles">The cycles around a finding</a></li><li><a href="#clip-tap-rom12">Example: a ROM fails while the game runs</a></li><li><a href="#clip-tap-probe">Example: the probe on a good chip</a></li><li><a href="#clip-tap-wiggle">Example: a loose contact</a></li></ol></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.33.0.zip" download>Download firmware 0.33.0</a></li></ul></div></details>
+    <details class="pagemenu"><summary aria-label="Menu"><b class="cur"><span>5</span>TAP in use</b><b class="short">Menu</b><i aria-hidden="true">☰</i></summary><div class="panebox"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.10-3be2c5e</span><span>firmware 0.35.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html"><span class="n">1</span>Theory of operation</a></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html"><span class="n">3</span>Games and ROMs</a></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html" aria-current="page"><span class="n">5</span>TAP in use</a><ol class="sidesecs"><li><a href="#start">Start to finish</a></li><li><a href="#wrong">If something goes wrong</a></li><li><a href="#prompts">The prompts</a></li><li><a href="#tap-menu">The TAP menu</a></li><li><a href="#halt">Halting to test</a></li><li><a href="#probing">Probing while it runs</a></li><li><a href="#cycles">The cycles around a finding</a></li><li><a href="#clip-tap-rom12">Example: a ROM fails while the game runs</a></li><li><a href="#clip-tap-probe">Example: the probe on a good chip</a></li><li><a href="#clip-tap-wiggle">Example: a loose contact</a></li><li><a href="#example-skipped">Example: no probe point reachable</a></li><li><a href="#example-repaired">Example: a repair that didn&#x27;t take</a></li></ol></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.35.0.zip" download>Download firmware 0.35.0</a></li></ul></div></details>
   </div>
 </header>
 <script src="../../manual-search.js?v=fe9882d8" defer></script>
@@ -34,7 +34,7 @@
     <p class="lede"><!-- gen:mode-tap-lede -->TAP: the pod between the CPU board and the ROM board, the game running. What TAP can find: <a href="tests.html">Tests</a>.<!-- /gen:mode-tap-lede --></p>
   </div>
   <!-- This page is tools/gen_pod_manual.py MODE_PAGE["TAP"]; modes.toml lists the modes that have one. -->
-  <!-- gen:in-section --><nav class="insection" aria-label="On this page"><b>On this page</b><ol><li><a href="#start">Start to finish</a></li><li><a href="#wrong">If something goes wrong</a></li><li><a href="#prompts">The prompts</a></li><li><a href="#tap-menu">The TAP menu</a></li><li><a href="#halt">Halting to test</a></li><li><a href="#probing">Probing while it runs</a></li><li><a href="#cycles">The cycles around a finding</a></li><li><a href="#clip-tap-rom12">Example: a ROM fails while the game runs</a></li><li><a href="#clip-tap-probe">Example: the probe on a good chip</a></li><li><a href="#clip-tap-wiggle">Example: a loose contact</a></li></ol></nav><!-- /gen:in-section -->
+  <!-- gen:in-section --><nav class="insection" aria-label="On this page"><b>On this page</b><ol><li><a href="#start">Start to finish</a></li><li><a href="#wrong">If something goes wrong</a></li><li><a href="#prompts">The prompts</a></li><li><a href="#tap-menu">The TAP menu</a></li><li><a href="#halt">Halting to test</a></li><li><a href="#probing">Probing while it runs</a></li><li><a href="#cycles">The cycles around a finding</a></li><li><a href="#clip-tap-rom12">Example: a ROM fails while the game runs</a></li><li><a href="#clip-tap-probe">Example: the probe on a good chip</a></li><li><a href="#clip-tap-wiggle">Example: a loose contact</a></li><li><a href="#example-skipped">Example: no probe point reachable</a></li><li><a href="#example-repaired">Example: a repair that didn&#x27;t take</a></li></ol></nav><!-- /gen:in-section -->
 
   <!-- gen:mode-tap -->
 <section class="inuse">
@@ -218,7 +218,7 @@ TAP&gt; </pre>
 <section class="inuse">
   <h2 id="wrong">If something goes wrong</h2>
   <p><b><code>SWITCH THE GAME ON</code> stays after the board set is on.</b> Check the ribbon is plugged in at the CPU board and the board set has power. Press Enter, then <code>RETRY</code>.</p>
-  <p><b><code>NOT GROUNDED</code></b> No clock on the ribbon. Check the ribbons and the power, then <code>RETRY</code>. <code>SET</code> to pick the board set yourself; <code>SETUP</code> to start again. With the board set picked, <code>POWER CHECK</code> leads: a probe walk that reads ground at the ribbon (1J4 pin 1), through the pod's 1 kOhm ground on that pin while the walk runs, then +5V, -5V and +12V at a 4116 and, where one is off, at 1J1, to tell the board from the supply and harness. Each step shows the volts read and the limits; a reading within 3% of a limit says <code>NEAR THE LIMIT: METER it</code>: the probe is good to a few percent, a meter to better. Then <code>CLOCK CHECK</code>: a probe walk from E at the 6809E (1E pin 34) back through 7F, 7G, 7K and 7J to the 12 MHz crystal. Each line names a pin; put the probe on it and type <code>STEP</code>. The last line names the first part that's wrong; a clock at the wrong rate reads <code>WRONG RATE (n Hz, m wanted)</code>. Robotron's CPU board (R8731 rev B) for now: name the game with <code>GAME</code>.</p>
+  <p><b><code>NOT GROUNDED</code></b> No clock on the ribbon. Check the ribbons and the power, then <code>RETRY</code>. <code>SET</code> to pick the board set yourself; <code>SETUP</code> to start again. With the board set picked, <code>POWER CHECK</code> leads: a probe walk that reads ground at the ribbon (1J4 pin 1), through the pod's 1 kOhm ground on that pin while the walk runs, then +5V, -5V and +12V at a 4116 and, where one is off, at 1J1, to tell the board from the supply and harness. Each step shows the volts read and the limits; a reading within 3% of a limit says <code>NEAR THE LIMIT: METER it</code>: the probe is good to a few percent, a meter to better. Then <code>CLOCK CHECK</code>: a probe walk from E at the 6809E (1E pin 34) back through 7F, 7G, 7K and 7J to the 12 MHz crystal. Each line names a pin; put the probe on it: LOW, HIGH, PULSING and a rail's volts are taken once the tip holds still one second, Space takes FLOAT, <code>N</code> passes over a pin you can't reach. The last line names the first part that's wrong; a clock at the wrong rate reads <code>WRONG RATE (n Hz, m wanted)</code>. Robotron's CPU board (R8731 rev B) for now: name the game with <code>GAME</code>.</p>
   <pre class="readout">NOT GROUNDED
  1  RETRY
  2  SET    select the board set
@@ -240,7 +240,7 @@ GROUND&gt; </pre>
  0  BACK
 SET&gt; </pre>
   <p><b><code>Game running before watching began</code></b> The board set was on before you typed 1. Press the board's reset button, or switch it off and on, with the pod watching.</p>
-  <p><b><code>ROM off</code> on the second row</b> No ROM files for this game on the pod. Copy them on: <a href="roms.html#copy">Games and ROMs</a>.</p>
+  <p><b><code>ROM off</code> on the second row</b> No complete version of this game's ROMs on the pod. Copy them on; <code>LIST</code> shows what is missing: <a href="roms.html#list">Games and ROMs</a>.</p>
   <p><b><code>under 80 x 24: printing lines.</code></b> The terminal window is too small for the full screen. Make it bigger and choose <code>WATCH</code> again, or read the lines: <a href="watch.html#lines">As lines</a>.</p>
   <p><b>The screen is garbled.</b> Press Ctrl-L.</p>
 
@@ -382,7 +382,7 @@ RAM CHECK: every RAM read right so far.
  7  SETTINGS   after setup, bell, log port, screen, colour
  0  SETUP
 TAP&gt; </pre>
-  <ul><li><code>RESET CHECK</code>: only when <code>/RESET</code> was held low or the board keeps resetting, at the top: a probe walk from the 6809E's RESET pin back through the reset circuit and the watchdog to the part. Each line names a pin; put the probe on it and type <code>STEP</code> (<code>SKIP</code> if you can't reach it). The last line names the part, or what to meter. Robotron's CPU board (R8731 rev B) for now: pick the game first.</li><li><code>SOCKET CHECK</code>: only when the clock and <code>/RESET</code> are good and the watchdog isn't fed, at the top: the next step is the pod in the 6809E's socket. Switch the board set off, fit the AB-W80DS in place of the 6809E, and run CPU BD: SOCKET's <code>ROM</code> test (<a href="mode-cpu-socket.html#socket-rom">The ROM test</a>).</li><li><code>TEST SEEN</code>: only after a fault, at the top: the test for that fault.</li><li><code>RUN ALL</code>: every test. It halts the game.</li><li><code>TESTS</code>: one test at a time (<a href="tests.html">Tests</a>).</li><li><code>WATCH</code>: watching again, a line on each change, until you press Enter.</li><li><code>PROBE</code>: the probe on its own: <code>HIGH</code>, <code>LOW</code>, <code>FLOAT</code> or <code>PULSING</code> on the tip, printed on change.</li><li><code>GAME</code>: <code>DETECT</code> watches again for the game, <code>SELECT</code> sets it by hand, <code>FORGET</code> clears it.</li><li><code>SETTINGS</code>: what TAP does after setup, and the bell (<a href="setup.html#settings">Setup</a>).</li></ul>
+  <ul><li><code>RESET CHECK</code>: only when <code>/RESET</code> was held low or the board keeps resetting, at the top: a probe walk from the 6809E's RESET pin back through the reset circuit and the watchdog to the part. Each line names a pin; put the probe on it: LOW, HIGH and PULSING are taken once the tip holds still one second, Space takes FLOAT, <code>N</code> passes over a pin you can't reach. The last line names the part, or what to meter. Robotron's CPU board (R8731 rev B) for now: pick the game first.</li><li><code>HALT CHECK</code>: only when <code>/HALT</code> is held low and the watchdog isn't fed, at the top: a probe walk from the 6809E's HALT pin through its answer (BA and BS) and the grant to the ROM board, to the part holding the CPU halted. Probed as <code>RESET CHECK</code>.</li><li><code>SOCKET CHECK</code>: only when the clock and <code>/RESET</code> are good and the watchdog isn't fed, at the top: the next step is the pod in the 6809E's socket. Switch the board set off, fit the AB-W80DS in place of the 6809E, and run CPU BD: SOCKET's <code>ROM</code> test (<a href="mode-cpu-socket.html#socket-rom">The ROM test</a>).</li><li><code>TEST SEEN</code>: only after a fault, at the top: the test for that fault.</li><li><code>RUN ALL</code>: every test. It halts the game.</li><li><code>TESTS</code>: one test at a time (<a href="tests.html">Tests</a>).</li><li><code>WATCH</code>: watching again, a line on each change, until you press Enter.</li><li><code>PROBE</code>: the probe on its own: <code>HIGH</code>, <code>LOW</code>, <code>FLOAT</code> or <code>PULSING</code> on the tip, printed on change.</li><li><code>GAME</code>: <code>DETECT</code> watches again for the game, <code>SELECT</code> sets it by hand, <code>FORGET</code> clears it.</li><li><code>SETTINGS</code>: what TAP does after setup, and the bell (<a href="setup.html#settings">Setup</a>).</li></ul>
   <p>The RAM test runs from <code>TESTS</code>, <code>RAM</code>; <code>RUN ALL</code>; and <code>TEST SEEN</code> after a RAM fault (<a href="#halt">Halting to test</a>). <code>ROM</code>, <code>CMOS</code> and <code>I/O</code> print <code>NOT BUILT YET</code>:</p>
   <pre class="readout">NOT BUILT YET
 This test: not built yet.
@@ -496,13 +496,142 @@ RESULTS&gt;</pre>
 </section>
 <section class="inuse">
   <h2 id="clip-tap-wiggle">Example: a loose contact</h2>
-  <p>D3 broken at the CPU board's end of the ribbon, made good, then broken again, (a loose plug). <code>LINES</code> names the pin; <code>CLEAR</code>, with when it was seen, when a look shows D3 carrying both levels again (not merely when the break stops showing); <code>AGAIN (2nd time)</code> when it breaks again. The bell sounds at each <code>CLEAR</code> and <code>AGAIN</code>. The <code>RAM CHECK</code> lines are the same break seen from the RAM's side: under <code>LINES</code> while it stands, and, since the RAM check counts from when watching began, still there after the mend.</p>
+  <p>D3 open at the CPU board's end of the ribbon, closed, then open again (a loose plug). <code>LINES</code> names the ribbon pin. <code>CLEAR</code>, with the span it was seen, follows the first look in which D3 carries both levels again; a look with no data for D3 doesn't clear it. <code>AGAIN (2nd time)</code> follows the next break. The bell sounds at each <code>CLEAR</code> and <code>AGAIN</code>. The <code>RAM CHECK</code> lines are the same break seen from the RAM's side: under <code>LINES</code> while it stands, and, since the RAM check counts from when watching began, still there after the mend.</p>
   <figure class="clip">
   <video src="clips/tap-wiggle.mp4" poster="clips/tap-wiggle.png" muted loop playsinline controls preload="none" aria-label="Robotron&#x27;s high score screen in attract mode; the picture freezes when D3 opens, the game restarts through its power-up checks when it&#x27;s mended, and freezes again"></video>
   <img class="clipstill" src="clips/tap-wiggle.png" alt="Robotron&#x27;s high score screen in attract mode; the picture freezes when D3 opens, the game restarts through its power-up checks when it&#x27;s mended, and freezes again">
   <figcaption>Robotron, the pod between CPU and ROM boards: D3 opened at the CPU board's end of the ribbon at 0 s, mended at 3 s, opened again at 7 s.</figcaption>
   <ol class="podlines" aria-label="What the pod printed"><li data-t="0.0"><span class="t">0.0 s</span>WATCHING  ROM ok  RAM ok  CPU waiting  0 faults</li><li data-t="0.153"><span class="t">0.2 s</span>FAULT  RAM CHECK: RAM 1N (bank 1, D3): stuck high, 10 errors at A9E2, A9E3, A9E4 and more. CHECK: 1N, its socket; then latch 1H pin 2.</li><li data-t="0.153"><span class="t">0.2 s</span>then: WATCHDOG: CBFF not fed in 140 ms, CPU stopped.</li><li data-t="0.153"><span class="t">0.2 s</span>FAULT  RAM CHECK: RAM 2N (bank 2, D3): stuck high, 77 errors at 9810, 980A, 9802 and more. CHECK: 2N, its socket; then latch 3H pin 2.</li><li data-t="0.153"><span class="t">0.2 s</span>WATCHING  ROM ok  RAM FAULT  CPU paused  2 faults</li><li data-t="0.294"><span class="t">0.3 s</span>FAULT  LINES: D3 high in CPU writes and CPU board reads, both levels in ROM board reads. CHECK: 1J4 pin 35, the ribbon&#x27;s CPU board end, its cable; not the chips.</li><li data-t="0.294"><span class="t">0.3 s</span>then: WATCHDOG: CBFF not fed in 140 ms, CPU stopped.</li><li data-t="0.294"><span class="t">0.3 s</span>then: RAM CHECK: RAM 1N (bank 1, D3): stuck high, 10 errors at A9E2, A9E3, A9E4 and more. CHECK: 1N, its socket; then latch 1H pin 2.</li><li data-t="0.294"><span class="t">0.3 s</span>then: RAM CHECK: RAM 2N (bank 2, D3): stuck high, 77 errors at 9810, 980A, 9802 and more. CHECK: 2N, its socket; then latch 3H pin 2.</li><li data-t="0.294"><span class="t">0.3 s</span>then: CPU CHECK: lost at the reset vector: expected read F000, got read F808 (04). CHECK: CPU board side of the pod.</li><li data-t="0.294"><span class="t">0.3 s</span>WATCHING  ROM ok  RAM FAULT  CPU LOST  1 fault</li><li data-t="0.435"><span class="t">0.4 s</span>then: RESETS: the board keeps resetting, /RESET on each of the last 3 looks (3 since watching began). (after LINES)</li><li data-t="3.08"><span class="t">3.1 s</span>FAULT  RAM CHECK: RAM D3 bad in every bank (1N 2N 3N). CHECK: the D3 path, not the chips.</li><li data-t="3.08"><span class="t">3.1 s</span>then: RESETS: the board keeps resetting, /RESET on each of the last 22 looks (22 since watching began).</li><li data-t="3.08"><span class="t">3.1 s</span>then: CPU CHECK: lost at the reset vector: expected read F000, got read F808 (04). CHECK: CPU board side of the pod.</li><li data-t="3.08"><span class="t">3.1 s</span>CLEAR  WATCHDOG  seen 0:04-0:07</li><li data-t="3.08"><span class="t">3.1 s</span>now: WATCHDOG: CBFF fed, CPU running.</li><li data-t="3.08"><span class="t">3.1 s</span>CLEAR  LINES  seen 0:04-0:07</li><li data-t="3.087"><span class="t">3.1 s</span>CLEAR  RESETS  seen 0:04-0:07</li><li data-t="3.087"><span class="t">3.1 s</span>now: RESETS: /RESET pulled, the 22nd time since watching began.</li><li data-t="7.153"><span class="t">7.2 s</span>then: WATCHDOG: CBFF not fed in 140 ms, CPU stopped. (after RAM CHECK)</li><li data-t="7.294"><span class="t">7.3 s</span>AGAIN (2nd time)  LINES: D3 high in CPU writes and CPU board reads, both levels in ROM board reads. CHECK: 1J4 pin 35, the ribbon&#x27;s CPU board end, its cable; not the chips.</li><li data-t="7.294"><span class="t">7.3 s</span>then: WATCHDOG: CBFF not fed in 140 ms, CPU stopped.</li><li data-t="7.294"><span class="t">7.3 s</span>then: RAM CHECK: RAM D3 bad in every bank (1N 2N 3N). CHECK: the D3 path, not the chips.</li><li data-t="7.294"><span class="t">7.3 s</span>then: CPU CHECK: lost at the reset vector: expected read F000, got read F808 (04). CHECK: CPU board side of the pod.</li><li data-t="7.435"><span class="t">7.4 s</span>then: RESETS: the board keeps resetting, /RESET on each of the last 3 looks (25 since watching began). (after LINES)</li></ol>
 </figure>
+</section>
+<section class="inuse">
+  <h2 id="example-skipped">Example: no probe point reachable</h2>
+  <p>8E pin 17 (ROM 12's select) open on a Robotron board set, neither probe point reachable. <code>N</code> twice: a LOOK at 7E.</p>
+  <pre class="readout">AB-W80D  TAP   Robotron: 2084 (Release 5, solid blue  WATCHING 0:08  8.6M cycles
+CLOCK ok   BUS LINES ok   ROM FAULT   RAM ok   CPU paused   GAME resetting
+--------------------------------------------------------------------------------
+FAULT   ROM 12 (7E): FF at every address                              4 suspects
+then    WATCHDOG, RESETS                                              D: details
+
+[-] SKIPPED 7E pin 20
+[-] SKIPPED 8E pin 17
+[&gt;] STEP 1  LOOK 7E
+        pin 1 at the notch, every leg in its socket, none folded under or
+        cracked.
+NOW                                                         Y: SEEN  Space: FINE
+IF      [ ] SEEN     7E dead or missing or 7E pin 20 open
+        [ ] FINE     nothing ruled out: the next step
+READ    8E pin 17, on the chip&#x27;s leg (/ROM 7E) passed over.
+
+--------------------------------------------------------------------------------
+ G ISOLATE  I INFO  L LOG  D DETAILS  ? HELP  N SKIP  Y SEEN  Space FINE  Q MENU</pre>
+  <p>Space (FINE): a LOOK at 8E.</p>
+  <pre class="readout">AB-W80D  TAP   Robotron: 2084 (Release 5, solid blue  WATCHING 0:09  9.0M cycles
+CLOCK ok   BUS LINES ok   ROM FAULT   RAM ok   CPU paused   GAME resetting
+--------------------------------------------------------------------------------
+FAULT   ROM 12 (7E): FF at every address                              4 suspects
+then    WATCHDOG, RESETS                                              D: details
+
+[x] STEP 1  LOOK 7E: FINE                                     -&gt; 4 suspects left
+[-] SKIPPED 7E pin 20
+[-] SKIPPED 8E pin 17
+[&gt;] STEP 2  LOOK 8E
+        pin 1 at the notch, every leg in its socket, none folded under or
+        cracked.
+NOW                                                         Y: SEEN  Space: FINE
+IF      [ ] SEEN     8E pin 17 open
+        [ ] FINE     nothing ruled out: the next step
+
+--------------------------------------------------------------------------------
+ G ISOLATE  I INFO  L LOG  D DETAILS  ? HELP  N SKIP  Y SEEN  Space FINE  Q MENU</pre>
+  <p><code>Y</code> (SEEN): one fault left, its <code>CAUSE</code> and <code>DO</code>, then POWER.</p>
+  <pre class="readout">AB-W80D  TAP   Robotron: 2084 (Release 5, solid blue  WATCHING 0:09  9.9M cycles
+CLOCK ok   BUS LINES ok   ROM FAULT   RAM ok   CPU paused   GAME resetting
+--------------------------------------------------------------------------------
+FAULT   8E pin 17 open
+then    ROM CHECK, WATCHDOG, RESETS                                   D: details
+
+[x] STEPS 1-2  LOOK 7E: FINE, LOOK 8E: SEEN                    -&gt; 8E pin 17 open
+[-] SKIPPED 7E pin 20
+[-] SKIPPED 8E pin 17
+
+CAUSE   8E pin 17 open: the leg, its socket contact, or its joint.
+DO      1. Power off.
+        2. Inspect 8E pin 17: folded leg, dirty contact, cracked joint.
+        3. Meter leg to 7E pin 20: &lt;1 ohm. Clean, reseat, re-solder.
+        4. Power on, pod watching: read RECHECK.
+
+[&gt;] POWER   off, the repair (DO), on: the pod watches
+NOW     clock running
+
+--------------------------------------------------------------------------------
+ G ISOLATE  I INFO  L LOG  D DETAILS  ? HELP  S SAVE  Q MENU</pre>
+  <p>With <code>N</code> at every step instead, the pod names the mode that settles it: ROM BD, 7E dumped and compared with its file (<a href="test.html#rom">ROM BD</a>).</p>
+  <pre class="readout">AB-W80D  TAP   Robotron: 2084 (Release 5, solid blu  WATCHING 0:10  10.9M cycles
+CLOCK ok   BUS LINES ok   ROM FAULT   RAM ok   CPU paused   GAME resetting
+--------------------------------------------------------------------------------
+FAULT   ROM 12 (7E): FF at every address                              4 suspects
+then    WATCHDOG, RESETS                                              D: details
+
+[-] SKIPPED 7E pin 20, 8E pin 17
+[-] SKIPPED LOOK 7E
+[-] SKIPPED LOOK 8E
+CHECK   chip missing or dead, its select.
+READ    LOOK 8E passed over.
+
+[&gt;] MODE    ROM BD, the ROM board on its own
+            DUMP 7E (ROM 12) and compare it with its file.
+
+--------------------------------------------------------------------------------
+ G ISOLATE  I INFO  L LOG  D DETAILS  ? HELP  S SAVE  Q MENU</pre>
+</section>
+<section class="inuse">
+  <h2 id="example-repaired">Example: a repair that didn't take</h2>
+  <p>The same fault, the power cycled with nothing repaired: ROM 12 still reads FF. <code>RECHECK</code> counts the wrong reads, <code>REPAIRED</code> leaves out the fault <code>CAUSE</code> named, and the steps start again with the three suspects left; the probe points passed over before stay passed over.</p>
+  <pre class="readout">AB-W80D  TAP   Robotron: 2084 (Release 5, solid blu  WATCHING 0:20  19.9M cycles
+CLOCK ok   BUS LINES ok   ROM FAULT   RAM ok   CPU paused   GAME resetting
+--------------------------------------------------------------------------------
+FAULT   ROM 12 (7E): FF at every address                              3 suspects
+then    WATCHDOG, RESETS                                              D: details
+RECHECK ROM 12 (7E)  483568 reads  476724 wrong  since power-on 0:12
+REPAIRED  8E pin 17 open                              still wrong after power-on
+
+[x] POWER   off 0:12, on 0:12                                         -&gt; RECHECK
+[-] SKIPPED 7E pin 20
+[-] SKIPPED 8E pin 17
+[&gt;] STEP 1  LOOK 7E
+        pin 1 at the notch, every leg in its socket, none folded under or
+        cracked.
+NOW                                                         Y: SEEN  Space: FINE
+IF      [ ] SEEN     7E dead or missing or 7E pin 20 open
+        [ ] FINE     nothing ruled out: the next step
+READ    LOGS/ROBO0001.TXT, 3987 bytes, note: bench.
+
+--------------------------------------------------------------------------------
+ G ISOLATE  I INFO  L LOG  D DETAILS  ? HELP  N SKIP  Y SEEN  Space FINE  Q MENU</pre>
+  <p>After a repair to the connection, the same: <code>D</code>, then End, gives each fault left out and why (<code>ALSO</code>), and how each reading is taken.</p>
+  <pre class="readout">...
+STEP 1 Game running, put the PROBE on 7E pin 20, on the chip&#x27;s leg (/ROM 7E).
+                             +---U---+
+                             :       :
+7E                        4 -|       |- 21
+                          5 -|       |- 20  &lt;-- PROBE
+                          6 -|       |- 19      right side, 5th from notch
+                             :       :
+       LOW, HIGH, PULSING: the pod takes it itself once the tip holds still one
+       second. FLOAT: press Space, the tip on the pin.
+
+       HIGH: /ROM 7E stuck high.
+       PULSING: 7E dead or missing.
+       SOURCE: Robotron drawing set pp2, 9.
+
+ALSO   REPAIRED: 7E pin 20 open, still wrong reads after the power cycle: left
+       out, the next suspect.
+       REPAIRED: 8E pin 17 open, still wrong reads after the power cycle: left
+       out, the next suspect.
+lines 8-25 of 25   Up Down PgUp PgDn
+--------------------------------------------------------------------------------
+ G ISOLATE  I INFO  L LOG  D DETAILS  ? HELP  N SKIP  S SAVE  Q MENU</pre>
 </section>
 <script>(() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -520,7 +649,7 @@ RESULTS&gt;</pre>
 })();</script>
 <!-- /gen:mode-tap -->
 
-  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="test.html"><small>← 4</small> <b>Diagnostic modes</b></a><span class="folio">5</span><a class="next" href="mode-cpu-socket.html"><b>CPU BD: SOCKET in use</b> <small>6 →</small></a></nav><p class="docstamp"><span>AB-W80D rev X1</span><span>doc 2026.12.10-c29ee9a · firmware 0.33.0</span></p><style>@page { @bottom-left { content: "AB-W80D rev X1\A doc 2026.12.10-c29ee9a · firmware 0.33.0"; } }</style><!-- /gen:pager -->
+  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="test.html"><small>← 4</small> <b>Diagnostic modes</b></a><span class="folio">5</span><a class="next" href="mode-cpu-socket.html"><b>CPU BD: SOCKET in use</b> <small>6 →</small></a></nav><p class="docstamp"><span>AB-W80D rev X1</span><span>doc 2026.12.10-3be2c5e · firmware 0.35.0</span></p><style>@page { @bottom-left { content: "AB-W80D rev X1\A doc 2026.12.10-3be2c5e · firmware 0.35.0"; } }</style><!-- /gen:pager -->
 </main>
 </body>
 </html>

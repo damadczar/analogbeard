@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Theory of operation · AB-W80D Manual</title>
-<meta name="manual-search" content="search-index.js?v=1db1e533">
+<meta name="manual-search" content="search-index.js?v=c97ef3fb">
 <link rel="icon" type="image/png" sizes="32x32" href="../../brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Saira:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
@@ -16,13 +16,13 @@
 <script>document.documentElement.classList.add("js")</script>
 <!-- /gen:head --></head>
 <body>
-<!-- gen:nav --><aside class="bench" aria-label="Manual"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.10-c29ee9a</span><span>firmware 0.33.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html" aria-current="page"><span class="n">1</span>Theory of operation</a><ol class="sidesecs"><li><a href="#idea">What the pod does</a></li><li><a href="#board">The board</a></li><li><a href="#safe">Isolation and grounding</a></li><li><a href="#watching">Watching a game</a></li><li><a href="#menu">The menu</a></li><li><a href="#power">Power</a></li></ol></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html"><span class="n">3</span>Games and ROMs</a></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">5</span>TAP in use</a></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.33.0.zip" download>Download firmware 0.33.0</a></li></ul></aside>
+<!-- gen:nav --><aside class="bench" aria-label="Manual"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.10-3be2c5e</span><span>firmware 0.35.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html" aria-current="page"><span class="n">1</span>Theory of operation</a><ol class="sidesecs"><li><a href="#idea">What the pod does</a></li><li><a href="#board">The board</a></li><li><a href="#cpu">The processor and its pins</a></li><li><a href="#safe">Isolation and grounding</a></li><li><a href="#listen">Listening: the sample instant</a></li><li><a href="#watching">Watching: the two cores</a></li><li><a href="#drive">Driving the bus</a></li><li><a href="#probe">The probe</a></li><li><a href="#power">Power</a></li></ol></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html"><span class="n">3</span>Games and ROMs</a></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">5</span>TAP in use</a></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.35.0.zip" download>Download firmware 0.35.0</a></li></ul></aside>
 <nav class="thumbs" aria-label="Pages"><a href="index.html"><span class="n">0</span><span class="t">Intro</span></a><a href="how.html" aria-current="page"><span class="n">1</span><span class="t">Theory</span></a><a href="setup.html"><span class="n">2</span><span class="t">Setup</span></a><a href="roms.html"><span class="n">3</span><span class="t">Games</span></a><a href="test.html"><span class="n">4</span><span class="t">Modes</span></a><a href="mode-tap.html"><span class="n">5</span><span class="t">TAP</span></a><a href="mode-cpu-socket.html"><span class="n">6</span><span class="t">CPU BD: SOCKET</span></a><a href="tests.html"><span class="n">7</span><span class="t">Tests</span></a><a href="trouble.html"><span class="n">8</span><span class="t">Faults</span></a><a href="watch.html"><span class="n">A</span><span class="t">Watch</span></a><a href="pin32.html"><span class="n">B</span><span class="t">Pin 32</span></a><a href="changelog.html"><span class="n">C</span><span class="t">Changes</span></a><a href="commands.html"><span class="n">D</span><span class="t">Tech</span></a></nav>
 <header class="topbar slim">
   <div class="bar">
     <a class="home" href="index.html"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><span class="name"><span class="ab">Analog Beard</span><span class="docname">AB-W80D Manual</span></span></a>
     <nav class="tabs" aria-label="Manual"><a href="index.html">Intro</a><a href="how.html" aria-current="page">Theory</a><a href="setup.html">Setup</a><a href="roms.html">Games</a><a href="test.html">Modes</a><a href="mode-tap.html">TAP</a><a href="mode-cpu-socket.html">CPU BD: SOCKET</a><a href="tests.html">Tests</a><a href="trouble.html">Faults</a><a href="watch.html">Watch</a><a href="pin32.html">Pin 32</a><a href="changelog.html">Changes</a><a href="commands.html">Tech</a><form class="search intabs" role="search"><input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form></nav>
-    <details class="pagemenu"><summary aria-label="Menu"><b class="cur"><span>1</span>Theory of operation</b><b class="short">Menu</b><i aria-hidden="true">☰</i></summary><div class="panebox"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.10-c29ee9a</span><span>firmware 0.33.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html" aria-current="page"><span class="n">1</span>Theory of operation</a><ol class="sidesecs"><li><a href="#idea">What the pod does</a></li><li><a href="#board">The board</a></li><li><a href="#safe">Isolation and grounding</a></li><li><a href="#watching">Watching a game</a></li><li><a href="#menu">The menu</a></li><li><a href="#power">Power</a></li></ol></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html"><span class="n">3</span>Games and ROMs</a></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">5</span>TAP in use</a></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.33.0.zip" download>Download firmware 0.33.0</a></li></ul></div></details>
+    <details class="pagemenu"><summary aria-label="Menu"><b class="cur"><span>1</span>Theory of operation</b><b class="short">Menu</b><i aria-hidden="true">☰</i></summary><div class="panebox"><a class="sidehome" href="https://analogbeard.com/" title="analogbeard.com"><img class="mark" src="../../brand/analogbeard_lit.svg?v=91f772d2" data-festive="../../brand/analogbeard_lit_festive.svg?v=44467546" alt="" width="56" height="74"><img class="word" src="../../brand/analogbeard_name_stacked_dark.svg?v=61fc5ae4" alt="Analog Beard (analogbeard.com)" width="144" height="67"></a><form class="search" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search the manual" autocomplete="off" spellcheck="false"><ol class="hits" hidden></ol></form><div class="panetitle"><p class="name">Williams Diagnostics Pod</p></div><p class="stamp"><span>doc 2026.12.10-3be2c5e</span><span>firmware 0.35.0</span></p><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./../../">Manuals</a></li><li><a href="./../">AB-W80D</a></li><li><a href="index.html">rev X1</a></li></ol></nav><nav class="panenav" aria-label="Contents"><ol class="panepages"><li><a href="index.html"><span class="n">0</span>Intro</a></li><li><a href="how.html" aria-current="page"><span class="n">1</span>Theory of operation</a><ol class="sidesecs"><li><a href="#idea">What the pod does</a></li><li><a href="#board">The board</a></li><li><a href="#cpu">The processor and its pins</a></li><li><a href="#safe">Isolation and grounding</a></li><li><a href="#listen">Listening: the sample instant</a></li><li><a href="#watching">Watching: the two cores</a></li><li><a href="#drive">Driving the bus</a></li><li><a href="#probe">The probe</a></li><li><a href="#power">Power</a></li></ol></li><li><a href="setup.html"><span class="n">2</span>Setup</a></li><li><a href="roms.html"><span class="n">3</span>Games and ROMs</a></li><li><a href="test.html"><span class="n">4</span>Diagnostic modes</a></li><li><a href="mode-tap.html"><span class="n">5</span>TAP in use</a></li><li><a href="mode-cpu-socket.html"><span class="n">6</span>CPU BD: SOCKET in use</a></li><li><a href="tests.html"><span class="n">7</span>Tests</a></li><li><a href="trouble.html"><span class="n">8</span>Faults</a></li></ol><h2 class="panehead">Appendices</h2><ol class="panepages"><li><a href="watch.html"><span class="n">A</span>Reading WATCH</a></li><li><a href="pin32.html"><span class="n">B</span>The pin 32 switch</a></li><li><a href="changelog.html"><span class="n">C</span>Changelog</a></li><li><a href="commands.html"><span class="n">D</span>Technician&#x27;s commands</a></li></ol></nav><ul class="panefoot"><li><a href="print.html">Print the whole manual</a></li><li><a href="abw80d-0.35.0.zip" download>Download firmware 0.35.0</a></li></ul></div></details>
   </div>
 </header>
 <script src="../../manual-search.js?v=fe9882d8" defer></script>
@@ -31,20 +31,28 @@
 <main class="wrap"><!-- gen:runhead --><div class="runhead"><a href="index.html">Williams Diagnostics Pod · Operation manual</a><span>1 Theory of operation</span></div><!-- /gen:runhead -->
   <div class="pagehead">
     <h1><span class="num">1</span>Theory of operation</h1>
-    <p class="lede">The pod takes the place of one board in a set, or connects between two of them.</p>
+    <p class="lede">The pod takes the place of one board in a set, or connects between two of them: an RP2350B whose PIO state machines sample or drive the 6809E bus once per E cycle, behind bus switches that keep it off the board until it is grounded and checked.</p>
   </div>
-  <!-- gen:in-section --><nav class="insection" aria-label="On this page"><b>On this page</b><ol><li><a href="#idea">What the pod does</a></li><li><a href="#board">The board</a></li><li><a href="#safe">Isolation and grounding</a></li><li><a href="#watching">Watching a game</a></li><li><a href="#menu">The menu</a></li><li><a href="#power">Power</a></li></ol></nav><!-- /gen:in-section -->
+  <!-- gen:in-section --><nav class="insection" aria-label="On this page"><b>On this page</b><ol><li><a href="#idea">What the pod does</a></li><li><a href="#board">The board</a></li><li><a href="#cpu">The processor and its pins</a></li><li><a href="#safe">Isolation and grounding</a></li><li><a href="#listen">Listening: the sample instant</a></li><li><a href="#watching">Watching: the two cores</a></li><li><a href="#drive">Driving the bus</a></li><li><a href="#probe">The probe</a></li><li><a href="#power">Power</a></li></ol></nav><!-- /gen:in-section -->
   <!-- Facts: docs/mini-pod-study.md ("The positions", "The isolation switch", "Ground and orientation on the ribbon",
        "The certain drive check", "Power", "One connection active at a time"), lib/firmware/pod/ground.h,
-       lib/blocks/minipod.py. -->
+       lib/firmware/pod/podboard.c (the pin plan), lib/firmware/pod/listen.h (the sample instant),
+       lib/firmware/pod/drivecheck.pio, lib/firmware/pod/halt_pod.c, docs/design/firmware-theory.md §3-4,
+       lib/blocks/minipod.py (the probe front end, the switches), docs/williams-design.md "Series-resistor positions";
+       watchdog: docs/boards/R8570.toml watchdog.timeout (Defender Theory, later printing, p10-11). -->
 
   <h2 id="idea">What the pod does</h2>
-  <p>A Williams board set is a few boards joined by cables: a CPU board, a ROM board, a sound board and a widget (interface) board. The pod plugs in where one board of the set plugs in:</p>
-  <ul>
-    <li><b>Stands in for a board.</b> On the CPU board's ROM ribbon, with the ROM board unplugged, the pod is the ROM board. On the ROM board's ribbon, it's the CPU board. A board is tested on its own.</li>
-    <li><b>Sits between two.</b> In TAP mode the pod goes between the CPU board and the ROM board of a game that runs. Its two ribbon headers are wired pin for pin, so the boards stay connected. While watching, the pod only reads the bus (<a href="#watching">Watching a game</a>, below).</li>
-  </ul>
-  <p>The processor is an RP2354B: a Raspberry Pi RP2350 with 2 MB of flash inside. Its PIO state machines follow the 6809E's 1 MHz bus cycle by cycle. One CPU core runs the menu and the tests; the other checks the bus while a game runs.</p>
+  <p>A Williams board set is a few boards joined by ribbon cables: a CPU board, a ROM board, a sound board and a
+    widget (interface) board. The pod connects at the CPU board's ROM ribbon (1J4; Defender 1J1), at a CPU socket
+    through the AB-W80DS adapter, or at the widget header, in one of three roles:</p>
+  <table class="chart stack closed">
+    <thead><tr><th>Role</th><th>Modes</th><th>The pod</th></tr></thead>
+    <tbody>
+      <tr><th>Listener</th><td data-l="Modes"><code>TAP</code></td><td data-l="The pod">Between the CPU and ROM boards of a running game. Its two ribbon headers are wired pin for pin; every pod pin is an input.</td></tr>
+      <tr><th>Bus master</th><td data-l="Modes"><code>CPU BD: SOCKET</code>, <code>ROM BD</code>, TAP's halted tests</td><td data-l="The pod">Generates the 6809E's bus cycles: from the CPU socket, or on the ribbon with the CPU halted.</td></tr>
+      <tr><th>ROM board</th><td data-l="Modes"><code>CPU BD: ROM</code></td><td data-l="The pod">Answers the CPU board's ROM-board cycles on the ribbon, the ROM board unplugged.</td></tr>
+    </tbody>
+  </table>
 
   <h2 id="board">The board</h2>
   <div class="split">
@@ -54,49 +62,131 @@
     </div>
   </div>
 
+  <h2 id="cpu">The processor and its pins</h2>
+  <p>An RP2354B: the RP2350B die (QFN-80) with 2 MB of flash in the package, at 150 MHz. Two Cortex-M33 cores, three
+    PIO blocks of four state machines each, 48 GPIOs.</p>
+  <table class="chart stack closed">
+    <thead><tr><th>GPIO</th><th>Connects to</th></tr></thead>
+    <tbody>
+      <tr><th>0–39</th><td data-l="Connects to">The 40 ribbon pins, one each, through a 0 Ω position of a resistor array (RN50–RN59) and the ribbon bus switches. No line is multiplexed. Which pin goes to which GPIO is the firmware's pin plan; the board's netlist is generated from it.</td></tr>
+      <tr><th>40</th><td data-l="Connects to">The probe's level input, ADC0</td></tr>
+      <tr><th>41</th><td data-l="Connects to">The probe's edge input</td></tr>
+      <tr><th>46, 47</th><td data-l="Connects to">The ribbon and widget bank enables (high: on)</td></tr>
+    </tbody>
+  </table>
+
   <h2 id="safe">Isolation and grounding</h2>
-  <p>The pod checks each connection before it uses it, every time, in this order:</p>
-  <ol class="steps">
-    <li><b>Nothing is connected at power-up.</b> The 40 ribbon pins pass through two SN74CBT16211C bus switches (U2, U3), and the widget header's 18 signals through a third (U4). Each bank's enable is pulled to its off state and switched on through a 2N7002 (Q7 for the ribbon, Q8 for the widget) whose gate has a 100 kΩ pull-down. Both banks are open at power-up, and while the processor is unpowered or in reset. Until you choose a mode, no pod pin connects to any header pin.</li>
-    <li><b>It finds the ground first.</b> No ribbon pin is ground on every Williams board: the Stargate set has ground on pin 1 and /IRQ on pin 2, Bubbles has 4MS IRQ on pin 1 and ground on pin 2, Defender has ground on both. So the pod grounds the candidate pin through 1 kΩ first (R35 and Q1 for pin 1, R36 and Q3 for pin 2): on a wrong pin, at most 5 mA flows from a 5 V signal. It closes the direct ground (Q2 or Q4) only when every check for that board set passes. Otherwise it stops with a G code.</li>
-    <li><b>It checks before it drives.</b> Before the pod drives a line, it checks nothing else is already driving it, with test pulses of about 2 mA. If any line fails, the pod drives none of them and names each failing pin (D codes).</li>
-    <li><b>One bank at a time.</b> The widget header uses some of the same GPIOs as the ribbon headers, through its own switch (U4). The firmware never enables both banks.</li>
-    <li><b>Closing the terminal disconnects the pod.</b> When the USB serial connection closes, the firmware opens both banks and releases the ground switches. Going back to setup does the same.</li>
-  </ol>
+  <p>The RP2350's GPIO 0–39 take a 5 V signal only while their I/O supply is at 3.3 V; unpowered, their limit is
+    3.63 V (RP2350 datasheet p1331). A board set switched on with the pod unplugged from USB would otherwise put 5 V
+    into an unpowered chip. So every ribbon and widget line passes through a bus switch, open unless the pod is
+    running and has closed it:</p>
+  <table class="chart stack closed">
+    <tbody>
+      <tr><th>Switches</th><td>Three SN74CBT16211C: U2 and U3 the 40 ribbon lines, U4 the widget header's 18 signals</td></tr>
+      <tr><th>On-resistance</th><td>3 Ω typical, 6 Ω maximum (TI SCDS116C p3)</td></tr>
+      <tr><th>Added delay</th><td>0.15 ns at 5 V (p4)</td></tr>
+      <tr><th>Added load</th><td>14.5 pF a line, switch on (p3); a ribbon line is some 65 pF</td></tr>
+      <tr><th>Off, pod unpowered</th><td>10 µA at most a pin, 0–5.5 V (p3)</td></tr>
+      <tr><th>Enable</th><td>Each bank's /OE is pulled to +5V through 10 kΩ (off). A 2N7002 (Q7 ribbon, Q8 widget) pulls it low; its gate has a 100 kΩ pull-down (R20, R24), so both banks are off at power-up, in reset and with the RP2350 unpowered.</td></tr>
+    </tbody>
+  </table>
+  <p>The RIBBON and WIDGET lights sit on the /OE lines. The firmware never enables both banks: the widget header shares GPIOs with the ribbon.</p>
+  <p><b>Ground.</b> No ribbon pin is ground on every board set: the Stargate set has ground on pin 1 and /IRQ on pin 2,
+    Bubbles has 4MS IRQ on pin 1 and ground on pin 2, Defender has ground on both. The pod first joins the candidate
+    pin to its own ground through 1 kΩ (R35 and Q1 for pin 1, R36 and Q3 for pin 2): on a wrong pin, at most 5 mA
+    flows from a 5 V output. The hard ground is an AO3400A (Q2 for pin 1, Q4 for pin 2), under 48 mΩ at 2.5 V gate
+    drive, closed only when every check for the board set passes; otherwise the pod stops with a G code. It is the
+    only ground between the pod and the board set.</p>
+  <p><b>The drive check.</b> Before the pod drives any line, it tests each one alone with a PIO program at the RP2350's
+    2 mA drive setting: pull high until the pad reads high, release and watch it stay high; pull low, release and time
+    the rise. A line a board output holds doesn't follow, or comes back at once. Any held line stops the mode before
+    anything is driven, and each one is named (D codes). The check is needed because nothing else limits a fight:
+    with the 0 Ω positions fitted, a pod low against a TTL high draws up to the gate's short-circuit current,
+    57 mA (DM74154 data sheet, I<sub>OS</sub>). 100 Ω fitted in RN50–RN59 would limit that to 16 mA and add about 6 ns to an edge.</p>
+  <p>When the USB serial connection closes, or setup starts again, the firmware opens both banks and releases the
+    ground switches.</p>
 
-  <h2 id="watching">Watching a game</h2>
-  <p>In TAP mode the pod drives nothing. A PIO state machine samples the ribbon once a bus cycle, 933 ns after E falls,
-    when the address, R/W and the byte on the data lines are all settled, and a DMA channel streams every sample into
-    memory. A second state machine reads the probe input at the same instant. The second CPU core takes each cycle and
-    runs the checks on it:</p>
+  <h2 id="listen">Listening: the sample instant</h2>
+  <p>In TAP every ribbon GPIO is an input. One PIO block runs three state machines from one program:</p>
   <ul>
-    <li><b>ROM check.</b> The pod builds its own copy of the ROM board from your ROM files, with its ROM select and bank
-      latches set as the game sets them. For each ROM read it knows which chip answers and what byte it should give.</li>
-    <li><b>RAM check.</b> It keeps a copy of the game's RAM from the writes it sees, and checks every read of a byte it
-      saw written. A wrong bit names its 4116 by bank and data bit.</li>
-    <li><b>CPU check.</b> From a reset it runs a copy of the 6809E's instruction behaviour beside the real one, fed the bytes
-      from the ribbon. A CPU that received those bytes makes the same bus cycles. A different cycle means the CPU received a different byte: the fault is between the pod and the CPU.</li>
-    <li><b>Data lines.</b> It counts each line's levels in three kinds of byte: the CPU's writes, the CPU board's reads
-      and the ROM board's reads. A line stuck in some kinds and not the others shows which side of the pod it's broken on.</li>
-    <li><b>Probe.</b> It compares the tip with every bus line, cycle by cycle, to find the line it's on.</li>
+    <li><b>WATCH</b>: one sample of GPIO 0–31 (every board set's bus, clock and /RESET) per bus cycle.</li>
+    <li><b>COUNT</b>: counts the clock's cycles, and raises a flag at WATCH's sample instant.</li>
+    <li><b>RESET</b>: one word each time /RESET falls and stays low 64 ticks (427 ns).</li>
   </ul>
-  <p>Every 140 ms (one watchdog period) the second core writes a summary, a <i>look</i>; <code>WATCH</code> prints <code>looks</code> in its lines. The first core
-    prints it and keeps the menu. <a href="watch.html"><span data-page="watch">Appendix A</span></a> explains every line.</p>
+  <p>A fourth, <b>PROBE</b>, in the next block, samples the probe's edge input on COUNT's flag: each bus sample has the
+    probe's level from the same instant. The clock is the ribbon's /E (Stargate family pin 20, Bubbles pin 22) or E
+    (Defender pin 34).</p>
+  <p>One instant per cycle must hold the address, R/W and the data of reads and writes alike (MC6809E data sheet
+    DS9846-R2 p3; the CPU board's buffers, Robotron CPU board R8731 rev B):</p>
+  <table class="chart stack closed">
+    <thead><tr><th>At the ribbon</th><th>Valid from</th><th>Held until</th></tr></thead>
+    <tbody>
+      <tr><th>Read data</th><td data-l="Valid from">t<sub>DSR</sub> 80 ns + the 74LS245's 12 ns before E falls</td><td data-l="Held until">t<sub>DHR</sub> 10 ns after</td></tr>
+      <tr><th>Write data</th><td data-l="Valid from">Q rise + t<sub>DDQ</sub> 200 ns + the buffer: 462 ns into the cycle</td><td data-l="Held until">t<sub>DHW</sub> 30 ns after E falls</td></tr>
+      <tr><th>Address, R/W</th><td data-l="Valid from">t<sub>AD</sub> 200 ns + the 8T97's 13 ns</td><td data-l="Held until">t<sub>AH</sub> 20 ns after E falls</td></tr>
+    </tbody>
+  </table>
+  <p>Every signal is valid from 908 to 1000 ns after the previous E fall. WATCH samples 140 PIO ticks (6.67 ns each)
+    after the clock edge, at 933 ns: 25 ns after the window opens, 67 ns before it closes. The 67 ns is the margin for
+    the ribbon's clock arriving late against the CPU's own E.</p>
 
-  <h2 id="menu">The menu</h2>
-  <p>The pod has no screen or buttons of its own: its menu is in your terminal (see <a href="setup.html#terminal">Setup</a>). It always starts with setup:</p>
-  <ol class="steps">
-    <li><b>Which mode?</b> The board you're testing.</li>
-    <li><b>Which board set?</b> Asked only when the board's clock doesn't show it.</li>
-    <li><b>The ground and the drive check</b>, as above.</li>
-    <li>Then that mode's own menu.</li>
-  </ol>
-  <p>Setup runs each time the terminal opens, and again whenever you return to it: the pod doesn't reuse an earlier ground or drive check. Your last answers are offered as the defaults. When it stops, it prints a code such as <code>[G03]</code>, what happened and what to check. Every code has its own entry in <a href="trouble.html">Faults</a>.</p>
+  <h2 id="watching">Watching: the two cores</h2>
+  <p>A DMA channel copies WATCH's words into a ring of 8,192 words (8 ms of bus) with no core involved; the probe's
+    bits go into a second ring, 32 cycles a word. Both cores read the ring, each from its own position:</p>
+  <table class="chart stack closed">
+    <thead><tr><th></th><th>Core 1</th><th>Core 0</th></tr></thead>
+    <tbody>
+      <tr><th>Checks</th><td data-l="Core 1">ROM, RAM, the data-line census, the probe</td><td data-l="Core 0">CPU</td></tr>
+      <tr><th>Also</th><td data-l="Core 1">The cycles kept around each first finding</td><td data-l="Core 0">The menu, USB, the /RESET count, the findings in words</td></tr>
+      <tr><th>Time per bus cycle</th><td data-l="Core 1">645 ns</td><td data-l="Core 0">729 ns</td></tr>
+    </tbody>
+  </table>
+  <p>The times were measured on the pod at 150 MHz over 16,384 recorded Robotron cycles (2026-12-07), against the
+    1000 ns a bus cycle lasts. A core that falls more than three quarters of the ring behind skips forward and records
+    a gap; no check judges across a gap.</p>
+  <ul>
+    <li><b>ROM check.</b> A model of the ROM board built from your ROM files, its ROM select and bank latches tracked
+      from the game's writes: for each ROM read, the chip that answers and the byte it should give.</li>
+    <li><b>RAM check.</b> A shadow of the 48K of RAM, filled from the writes seen; every read of a byte seen written is
+      compared. A wrong bit names its 4116 by bank and data bit.</li>
+    <li><b>CPU check.</b> From a /RESET, a model of the 6809E fed the bytes the ribbon carried. A CPU that received those
+      bytes makes the same next cycle; a different cycle means it received a different byte, so the fault is between
+      the pod and the 6809E.</li>
+    <li><b>Data-line census.</b> Each data line's levels counted in three kinds of cycle: CPU writes, CPU-board reads (RAM,
+      I/O) and ROM-board reads. A line held in some kinds and not the others is held on one side of the pod.</li>
+    <li><b>Probe.</b> The tip's level each cycle, compared with every bus line to name the line it's on.</li>
+  </ul>
+  <p>Core 1 closes a <i>look</i> every 140,000 cycles (140 ms, a little over the watchdog's 133 ms timeout: Defender
+    Theory, later printing, p10-11), or sooner when the CPU goes round a short loop. The look's counts and findings
+    pass to core 0, which prints them: <code>WATCH</code> (<a href="watch.html"><span data-page="watch">Appendix A</span></a>).</p>
+
+  <h2 id="drive">Driving the bus</h2>
+  <p>In <code>CPU BD: SOCKET</code>, <code>ROM BD</code> and TAP's halted tests the pod is the bus master. A PIO program
+    generates each 6809E cycle (address and R/W out; data out on a write, sampled on a read) in step with the board's E
+    and Q, to the 6809E's timing (MC6809E data sheet DS9846-R2 p3, p6, p8 Figure 7). The cores only feed it cycle words.</p>
+  <ul>
+    <li><b>On the ribbon</b> (TAP's halted tests), the pod pulls /HALT, then waits for the CPU board's BA·BS line, ribbon
+      pin 32, to show the halted level on two E falls in a row before it drives. On the blitter games rev X1 needs the
+      pin 32 switch (<a href="pin32.html"><span data-page="pin32">Appendix B</span></a>).</li>
+    <li><b>From the CPU socket</b>, the pod is the 6809E: it drives BA, BS and AVMA as the CPU does, so the CPU board's
+      buffers follow it.</li>
+  </ul>
+  <p>The first screen and the order setup runs in are in <a href="setup.html#first">Setup</a>.</p>
+
+  <h2 id="probe">The probe</h2>
+  <p>One red 4 mm lead; its ground is the board set's, through the ribbon. The tip feeds two inputs:</p>
+  <ul>
+    <li><b>Edge</b>: 1 kΩ (R51), a BAT54S clamp to +5V and ground, an SN74LVC1G17 Schmitt buffer at 3.3 V, GPIO 41.
+      PROBE samples it once a bus cycle: <code>LOW</code>, <code>HIGH</code>, <code>PULSING</code>.</li>
+    <li><b>Level</b>: 100 kΩ (R52) into 33 kΩ (R53) to ground and 49.9 kΩ (R54) to +3.3V, 10 nF (C63), a BAT54S clamp, ADC0
+      (GPIO 40). An open tip sits at 1.31 V. Calculated from those values, 0 V on the tip gives 1.10 V at the ADC and
+      5 V gives 1.92 V, so <code>FLOAT</code> reads apart from both levels.</li>
+  </ul>
 
   <h2 id="power">Power</h2>
   <p>The pod runs from USB VBUS and takes no power from the board set (the ribbon carries ground but no supply). The one exception is a widget board tested on its own: it needs +5V on widget pin 10, so the pod supplies it. The <b>WIDGET 5V</b> jumper (JP1) selects the source: <b>USB</b>, <b>OFF</b>, or <b>EXT</b> from the <b>EXT +5V</b> plug (J5). The feed passes through a current-limited switch, a TPS2553 (U6) set to 234–303 mA, which can only be enabled while the widget bank is on.</p>
 
-  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="index.html"><small>← 0</small> <b>Intro</b></a><span class="folio">1</span><a class="next" href="setup.html"><b>Setup</b> <small>2 →</small></a></nav><p class="docstamp"><span>AB-W80D rev X1</span><span>doc 2026.12.10-c29ee9a · firmware 0.33.0</span></p><style>@page { @bottom-left { content: "AB-W80D rev X1\A doc 2026.12.10-c29ee9a · firmware 0.33.0"; } }</style><!-- /gen:pager -->
+  <!-- gen:pager --><nav class="pager runfoot" aria-label="Pages"><a class="prev" href="index.html"><small>← 0</small> <b>Intro</b></a><span class="folio">1</span><a class="next" href="setup.html"><b>Setup</b> <small>2 →</small></a></nav><p class="docstamp"><span>AB-W80D rev X1</span><span>doc 2026.12.10-3be2c5e · firmware 0.35.0</span></p><style>@page { @bottom-left { content: "AB-W80D rev X1\A doc 2026.12.10-3be2c5e · firmware 0.35.0"; } }</style><!-- /gen:pager -->
 </main>
 </body>
 </html>
